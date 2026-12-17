@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#1e2a6e">
+  <meta name="description" content="WAARI : gestion de stock, ventes et crédits pour les commerçants du Mali.">
+  <title>WAARI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="WAARI">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span id="shop">WAARI</span>
+    <button type="button" id="lock" hidden></button>
+  </header>
+  <button type="button" id="update" hidden>Nouvelle version prête. Touchez pour actualiser.</button>
+  <main id="view"></main>
+  <nav aria-label="Menu principal">
+    <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>Accueil</a>
+    <a href="#stock" data-tab="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>Stock</a>
+    <a href="#vendre" data-tab="vendre" class="main-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Vendre</a>
+    <a href="#dettes" data-tab="dettes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4zM9 8h6M9 12h6"/></svg>Dettes</a>
+    <a href="#plus" data-tab="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</a>
+  </nav>
+  <div id="toast" role="status"></div>
+  <pre id="print"></pre>
+  <noscript>Activez JavaScript pour utiliser WAARI.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
