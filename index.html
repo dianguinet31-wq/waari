@@ -2869,9 +2869,9 @@ run();
   }
   function refreshCard(){
     var p=document.getElementById('wsa-status');
-    if(p)p.textContent=statusText();
+    if(p){var t=statusText();if(p.textContent!==t)p.textContent=t}
     var b=document.getElementById('wsa-main-btn');
-    if(b)b.textContent=(identity()&&identity().consent)?'Envoyer une copie maintenant':'Activer la sauvegarde automatique';
+    if(b){var bt=(identity()&&identity().consent)?'Envoyer une copie maintenant':'Activer la sauvegarde automatique';if(b.textContent!==bt)b.textContent=bt}
   }
   function plusCard(){
     var h=[].find.call(document.querySelectorAll('h1'),function(x){return x.textContent.trim()==='Plus'});
@@ -2919,7 +2919,12 @@ run();
   }
 
   window.waariAutoBackup={send:function(){return sendBackup(true)},activate:activateForm,restore:restoreForm};
-  new MutationObserver(function(){plusCard()}).observe(document.documentElement,{childList:true,subtree:true});
+  var plusScheduled=false;
+  function schedulePlus(){
+    if(plusScheduled)return;plusScheduled=true;
+    requestAnimationFrame(function(){plusScheduled=false;plusCard()});
+  }
+  new MutationObserver(schedulePlus).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener('online',function(){sendBackup(false)});
   document.addEventListener('visibilitychange',function(){if(document.hidden)sendBackup(false)});
   setTimeout(function(){sendBackup(false);maybePrompt()},3500);
