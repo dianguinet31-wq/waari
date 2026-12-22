@@ -2687,5 +2687,246 @@ run();
 })();
 </script>
 
+
+<script id="waari-sauvegarde-auto">
+(function(){
+  var API='https://waari-sauvegarde.dianguinetraore223.workers.dev';
+  var KEY='waari_standalone_v1', IDKEY='waari_sauvegarde_auto_v1';
+  var sending=false, prompted=false;
+
+  function identity(){try{return JSON.parse(localStorage.getItem(IDKEY)||'null')}catch(e){return null}}
+  function saveIdentity(id){try{localStorage.setItem(IDKEY,JSON.stringify(id))}catch(e){}}
+  function state(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+  function digits(v){return String(v||'').replace(/\D/g,'')}
+  function phone(v){var d=digits(v);if(d.indexOf('00')===0)d=d.slice(2);if(d.length===8)d='223'+d;return d}
+  function phoneOk(d){return /^[0-9]{9,15}$/.test(d)}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function genCode(){
+    var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';
+    var r=new Uint8Array(12);crypto.getRandomValues(r);
+    for(var i=0;i<12;i++){if(i&&i%4===0)out+='-';out+=a[r[i]%a.length]}
+    return out;
+  }
+  function cleanData(){
+    var s=state(),copy;
+    try{copy=JSON.parse(JSON.stringify(s))}catch(e){copy={}}
+    if(Array.isArray(copy.products))copy.products.forEach(function(p){if(p)delete p.image});
+    if(Array.isArray(copy.demandes))copy.demandes.forEach(function(d){if(d)delete d.jeton});
+    return copy;
+  }
+  function hashText(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)+':'+t.length}
+  function meaningful(){
+    var s=state();
+    return !!((s.products&&s.products.length)||(s.sales&&s.sales.length)||(s.debts&&s.debts.length)||s.subscriptionExpiresAt);
+  }
+  function knownPhone(){
+    var s=state(),list=(s.demandes||[]).concat(s.subscriptionPayments||[]);
+    for(var i=list.length-1;i>=0;i--){if(list[i]&&list[i].payerPhone)return list[i].payerPhone}
+    return '';
+  }
+  function overlay(html){
+    closeOverlay();
+    var o=document.createElement('div');o.id='wsa-ov';
+    o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;align-items:flex-end;justify-content:center';
+    o.innerHTML='<div style="background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit">'+html+'</div>';
+    o.onclick=function(e){if(e.target===o)closeOverlay()};
+    document.body.appendChild(o);return o;
+  }
+  function closeOverlay(){var o=document.getElementById('wsa-ov');if(o)o.remove()}
+  var BTN='display:block;width:100%;border:0;border-radius:999px;padding:15px;margin:9px 0;font:inherit;font-weight:900;font-size:16px;text-align:center;cursor:pointer';
+  var GREEN=BTN+';background:var(--green,#087a3d);color:#fff';
+  var SOFT=BTN+';background:#f1f1e6;color:#10231a';
+  var INPUT='width:100%;font:inherit;font-size:18px;padding:14px;border:1.5px solid #ccd6cc;border-radius:14px;margin:7px 0 12px;box-sizing:border-box';
+
+  function showCode(id,message){
+    overlay('<h3 style="margin:0 0 8px;font-size:23px">☁️ Sauvegarde automatique</h3>'+
+      '<p style="line-height:1.55;color:#43534a">'+esc(message)+'</p>'+
+      '<p style="margin:16px 0 6px"><b>Votre code de récupération</b></p>'+
+      '<div style="background:#eaf6ee;border:2px dashed #087a3d;border-radius:16px;padding:16px;text-align:center;font-size:24px;font-weight:900;letter-spacing:1px">'+esc(id.codeSecret)+'</div>'+
+      '<p style="line-height:1.55;color:#43534a">Gardez ce code en capture d’écran. Il servira si vous changez de téléphone. Ne le donnez à personne d’autre.</p>'+
+      '<button id="wsa-copy" style="'+GREEN+'">Copier le code</button>'+
+      '<button id="wsa-ok" style="'+SOFT+'">J’ai gardé le code</button>');
+    document.getElementById('wsa-copy').onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(id.codeSecret);
+      this.textContent='Code copié ✓';
+    };
+    document.getElementById('wsa-ok').onclick=closeOverlay;
+  }
+
+  function activateForm(){
+    var id=identity()||{};
+    overlay('<h3 style="margin:0 0 8px;font-size:23px">☁️ Sauvegarde automatique</h3>'+
+      '<p style="line-height:1.55;color:#43534a">WAARI gardera une copie de vos <b>produits, ventes, dettes et abonnement</b> chez le propriétaire. Si le téléphone est perdu, on pourra vous aider à les retrouver.</p>'+
+      '<p style="line-height:1.55;color:#43534a">Les photos des produits ne sont pas envoyées, pour garder l’app rapide.</p>'+
+      '<label><b>Votre numéro WhatsApp</b></label>'+
+      '<input id="wsa-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. 90 56 12 79" value="'+esc(id.telephone||knownPhone())+'" style="'+INPUT+'">'+
+      '<p id="wsa-msg" style="font-weight:800;color:#087a3d"></p>'+
+      '<button id="wsa-activate" style="'+GREEN+'">Activer la sauvegarde</button>'+
+      '<button id="wsa-restore-open" style="'+SOFT+'">J’ai déjà un code de récupération</button>'+
+      '<button id="wsa-later" style="'+SOFT+'">Plus tard</button>');
+    document.getElementById('wsa-later').onclick=function(){
+      saveIdentity({snoozeUntil:Date.now()+3*864e5});closeOverlay();
+    };
+    document.getElementById('wsa-restore-open').onclick=restoreForm;
+    document.getElementById('wsa-activate').onclick=async function(){
+      var tel=phone(document.getElementById('wsa-tel').value);
+      var msg=document.getElementById('wsa-msg');
+      if(!phoneOk(tel)){msg.textContent='Écrivez un numéro de téléphone valide.';return}
+      var old=identity();
+      var next={
+        telephone:tel,
+        codeSecret:(old&&old.telephone===tel&&old.codeSecret)?old.codeSecret:genCode(),
+        consent:true,lastSentAt:0,lastHash:''
+      };
+      saveIdentity(next);
+      msg.textContent='Activation en cours…';
+      var r=await sendBackup(true);
+      if(r==='ok')showCode(next,'C’est activé ✓ Votre première copie est déjà gardée. Après, WAARI enverra les nouvelles copies toute seule quand il y a internet.');
+      else if(r==='conflit'){
+        overlay('<h3 style="margin:0 0 8px;font-size:23px">Numéro déjà enregistré</h3>'+
+          '<p style="line-height:1.55;color:#43534a">Ce numéro a déjà une sauvegarde avec un autre code. Si c’est votre ancien téléphone, utilisez votre code de récupération. Sinon, contactez WAARI sur WhatsApp au 90 56 12 79.</p>'+
+          '<button id="wsa-restore2" style="'+GREEN+'">Entrer mon code de récupération</button>'+
+          '<button id="wsa-close2" style="'+SOFT+'">Fermer</button>');
+        document.getElementById('wsa-restore2').onclick=restoreForm;
+        document.getElementById('wsa-close2').onclick=closeOverlay;
+      }else{
+        showCode(next,'C’est activé sur ce téléphone. La première copie partira toute seule dès qu’il y aura internet.');
+      }
+      refreshCard();
+    };
+  }
+
+  function restoreForm(){
+    var id=identity()||{};
+    overlay('<h3 style="margin:0 0 8px;font-size:23px">Récupérer mes données</h3>'+
+      '<p style="line-height:1.55;color:#43534a">Écrivez le numéro et le code de récupération de l’ancien téléphone. Les données de ce téléphone seront remplacées par la copie gardée.</p>'+
+      '<label><b>Numéro WhatsApp</b></label>'+
+      '<input id="wsa-rtel" type="tel" inputmode="tel" placeholder="Ex. 90 56 12 79" value="'+esc(id.telephone||'')+'" style="'+INPUT+'">'+
+      '<label><b>Code de récupération</b></label>'+
+      '<input id="wsa-rcode" type="text" autocapitalize="characters" placeholder="Ex. ABCD-EFGH-JKLM" style="'+INPUT+'">'+
+      '<p id="wsa-rmsg" style="font-weight:800;color:#087a3d"></p>'+
+      '<button id="wsa-restore" style="'+GREEN+'">Récupérer maintenant</button>'+
+      '<button id="wsa-rclose" style="'+SOFT+'">Fermer</button>');
+    document.getElementById('wsa-rclose').onclick=closeOverlay;
+    document.getElementById('wsa-restore').onclick=async function(){
+      var tel=phone(document.getElementById('wsa-rtel').value);
+      var code=document.getElementById('wsa-rcode').value.trim().toUpperCase();
+      var msg=document.getElementById('wsa-rmsg');
+      if(!phoneOk(tel)||code.replace(/\W/g,'').length<10){msg.textContent='Vérifiez le numéro et le code.';return}
+      if(!confirm('Remplacer les données de ce téléphone par la copie gardée ?'))return;
+      msg.textContent='Récupération en cours…';
+      try{
+        var r=await fetch(API+'/api/sauvegarde/restaurer',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({telephone:tel,codeSecret:code})
+        });
+        var d=await r.json().catch(function(){return{}});
+        if(!r.ok||!d.donnees)throw new Error(d.erreur||'erreur');
+        localStorage.setItem(KEY,JSON.stringify(d.donnees));
+        localStorage.setItem(KEY+'_snap',JSON.stringify(d.donnees));
+        saveIdentity({telephone:tel,codeSecret:code,consent:true,lastSentAt:Date.now(),lastHash:''});
+        msg.textContent='Données récupérées ✓ WAARI va se rouvrir.';
+        setTimeout(function(){location.reload()},900);
+      }catch(e){
+        msg.textContent='Numéro ou code incorrect, ou pas de connexion internet.';
+      }
+    };
+  }
+
+  async function sendBackup(force){
+    var id=identity();
+    if(!id||!id.consent||!id.telephone||!id.codeSecret||sending)return 'non';
+    if(!navigator.onLine)return 'offline';
+    var data=cleanData();
+    var payload={
+      telephone:id.telephone,codeSecret:id.codeSecret,
+      nom:(data.settings&&data.settings.ownerName)||'',
+      boutique:(data.settings&&data.settings.shopName)||'',
+      donnees:data
+    };
+    var text=JSON.stringify(payload),h=hashText(text);
+    if(!force&&id.lastHash===h&&Date.now()-(id.lastSentAt||0)<12*3600e3)return 'deja';
+    sending=true;
+    try{
+      var r=await fetch(API+'/api/sauvegarde',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:text,keepalive:true
+      });
+      var d=await r.json().catch(function(){return{}});
+      if(r.status===409){id.blocked=true;saveIdentity(id);refreshCard();return 'conflit'}
+      if(!r.ok)throw new Error(d.erreur||'erreur');
+      id.lastSentAt=Date.now();id.lastHash=h;id.blocked=false;saveIdentity(id);refreshCard();
+      return 'ok';
+    }catch(e){return 'offline'}
+    finally{sending=false}
+  }
+
+  function statusText(){
+    var id=identity();
+    if(!id||!id.consent)return 'Pas encore activée. Activez-la pour que WAARI garde une copie chez le propriétaire.';
+    if(id.blocked)return '⚠️ Ce numéro a déjà une autre sauvegarde. Contactez WAARI au 90 56 12 79.';
+    var when=id.lastSentAt?new Date(id.lastSentAt).toLocaleString('fr-FR'):'pas encore envoyée';
+    return 'Activée pour le '+id.telephone+'. Dernière copie : '+when+'.';
+  }
+  function refreshCard(){
+    var p=document.getElementById('wsa-status');
+    if(p)p.textContent=statusText();
+    var b=document.getElementById('wsa-main-btn');
+    if(b)b.textContent=(identity()&&identity().consent)?'Envoyer une copie maintenant':'Activer la sauvegarde automatique';
+  }
+  function plusCard(){
+    var h=[].find.call(document.querySelectorAll('h1'),function(x){return x.textContent.trim()==='Plus'});
+    var old=document.getElementById('waari-auto-backup-card');
+    if(!h){if(old)old.remove();return}
+    if(old){refreshCard();return}
+    var c=document.createElement('section');c.id='waari-auto-backup-card';
+    c.style.cssText='margin-top:16px;border-radius:24px;background:#fff;border:1.5px solid #cfe6d6;padding:20px;box-shadow:0 10px 26px rgba(16,35,26,.08)';
+    c.innerHTML='<h2 style="margin:0;font-size:20px;font-weight:900">☁️ Sauvegarde automatique</h2>'+
+      '<p id="wsa-status" style="margin:9px 0 0;line-height:1.5;color:#43534a;font-weight:650"></p>';
+    var main=document.createElement('button');main.id='wsa-main-btn';main.type='button';
+    main.style.cssText=GREEN;
+    main.onclick=async function(){
+      var id=identity();
+      if(!id||!id.consent){activateForm();return}
+      main.textContent='Envoi en cours…';
+      var r=await sendBackup(true);
+      main.textContent=r==='ok'?'Copie envoyée ✓':(r==='conflit'?'Numéro déjà enregistré':'Pas de connexion, réessayez');
+      setTimeout(refreshCard,2200);
+    };
+    var restore=document.createElement('button');restore.type='button';
+    restore.style.cssText=SOFT;restore.textContent='Récupérer mes données';
+    restore.onclick=restoreForm;
+    c.appendChild(main);c.appendChild(restore);
+    var id=identity();
+    if(id&&id.telephone==='22390561279'){
+      var owner=document.createElement('button');owner.type='button';
+      owner.style.cssText=BTN+';background:#10231a;color:#fff';
+      owner.textContent='Voir les sauvegardes des clients';
+      owner.onclick=function(){window.open(API+'/admin','_blank')};
+      c.appendChild(owner);
+    }
+    var backup=document.getElementById('waari-backup-card');
+    if(backup)backup.insertAdjacentElement('afterend',c);
+    else h.insertAdjacentElement('afterend',c);
+    refreshCard();
+  }
+  function maybePrompt(){
+    if(prompted||document.hidden||document.getElementById('wsa-ov')||document.getElementById('wx'))return;
+    var id=identity();
+    if(id&&id.consent)return;
+    if(id&&id.snoozeUntil&&id.snoozeUntil>Date.now())return;
+    if(!meaningful())return;
+    prompted=true;activateForm();
+  }
+
+  window.waariAutoBackup={send:function(){return sendBackup(true)},activate:activateForm,restore:restoreForm};
+  new MutationObserver(function(){plusCard()}).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('online',function(){sendBackup(false)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)sendBackup(false)});
+  setTimeout(function(){sendBackup(false);maybePrompt()},3500);
+  setInterval(function(){sendBackup(false);maybePrompt()},45000);
+  plusCard();
+})();
+</script>
+
 </body>
 </html>
