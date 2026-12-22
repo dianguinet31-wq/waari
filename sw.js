@@ -1,6 +1,6 @@
 // WAARI - mise a jour automatique
-// Version : 2026-12-22-4
-var CACHE = 'waari-2026-12-22-4';
+// Version : 2026-12-22-5
+var CACHE = 'waari-2026-12-22-5';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
