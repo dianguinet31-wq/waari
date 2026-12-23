@@ -2743,12 +2743,17 @@ run();
       '<p style="line-height:1.55;color:#43534a">'+esc(message)+'</p>'+
       '<p style="margin:16px 0 6px"><b>Votre code de récupération</b></p>'+
       '<div style="background:#eaf6ee;border:2px dashed #087a3d;border-radius:16px;padding:16px;text-align:center;font-size:24px;font-weight:900;letter-spacing:1px">'+esc(id.codeSecret)+'</div>'+
-      '<p style="line-height:1.55;color:#43534a">Gardez ce code en capture d’écran. Il servira si vous changez de téléphone. Ne le donnez à personne d’autre.</p>'+
+      '<p style="line-height:1.55;color:#43534a">Faites une capture d’écran, et envoyez aussi ce code sur WhatsApp à vous-même ou à une personne de confiance. Il servira si vous perdez le téléphone.</p>'+
       '<button id="wsa-copy" style="'+GREEN+'">Copier le code</button>'+
+      '<button id="wsa-share" style="'+SOFT+'">Garder le code sur WhatsApp</button>'+
       '<button id="wsa-ok" style="'+SOFT+'">J’ai gardé le code</button>');
     document.getElementById('wsa-copy').onclick=function(){
       if(navigator.clipboard)navigator.clipboard.writeText(id.codeSecret);
       this.textContent='Code copié ✓';
+    };
+    document.getElementById('wsa-share').onclick=function(){
+      var texte='Mon code de récupération WAARI : '+id.codeSecret+'\nNuméro de sauvegarde : '+id.telephone+'\nJe garde ce code si je perds mon téléphone.';
+      location.href='https://wa.me/?text='+encodeURIComponent(texte);
     };
     document.getElementById('wsa-ok').onclick=closeOverlay;
   }
@@ -2806,8 +2811,16 @@ run();
       '<input id="wsa-rcode" type="text" autocapitalize="characters" placeholder="Ex. ABCD-EFGH-JKLM" style="'+INPUT+'">'+
       '<p id="wsa-rmsg" style="font-weight:800;color:#087a3d"></p>'+
       '<button id="wsa-restore" style="'+GREEN+'">Récupérer maintenant</button>'+
+      '<button id="wsa-lost" style="'+SOFT+'">J’ai perdu mon code</button>'+
       '<button id="wsa-rclose" style="'+SOFT+'">Fermer</button>');
     document.getElementById('wsa-rclose').onclick=closeOverlay;
+    document.getElementById('wsa-lost').onclick=function(){
+      var tel=phone(document.getElementById('wsa-rtel').value);
+      var s=state();
+      var boutique=(s.settings&&s.settings.shopName)||'';
+      var texte='Bonjour WAARI, j’ai perdu mon téléphone et mon code de récupération.\nMon numéro de sauvegarde : '+(tel||'(écrire le numéro)')+(boutique?'\nMa boutique : '+boutique:'')+'\nAidez-moi à récupérer mes données, s’il vous plaît.';
+      location.href='https://wa.me/22390561279?text='+encodeURIComponent(texte);
+    };
     document.getElementById('wsa-restore').onclick=async function(){
       var tel=phone(document.getElementById('wsa-rtel').value);
       var code=document.getElementById('wsa-rcode').value.trim().toUpperCase();
@@ -3172,7 +3185,7 @@ run();
 
     function freePrice(){ return Math.max(0, Number(String(freePriceF.input.value).replace(/\D/g,'')) || 0); }
     function total(){
-      var s = freePrice() > 0 ? freePrice() : 0;
+      var s = freePriceF.input.value && freeNameF.input.value.trim() ? freePrice() : 0;
       products.forEach(function(p, i){ s += qty[i] * Number(p.price || 0); });
       return s;
     }
