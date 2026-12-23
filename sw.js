@@ -1,63 +1,60 @@
-// WAARI - mise a jour automatique
-// Version : 2026-12-23-3
-var CACHE = 'waari-2026-12-23-3';
-var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+/* WAARI - mise a jour automatique + fonctionnement hors ligne */
+const CACHE = 'waari-cache-2026.12.23.2';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
-self.addEventListener('install', function (event) {
-  event.waitUntil(
-    caches.open(CACHE).then(function (cache) {
-      return Promise.all(CORE.map(function (url) {
-        return cache.add(url).catch(function () {});
-      }));
-    }).then(function () { return self.skipWaiting(); })
-  );
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(CORE.map((url) => cache.add(url)));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (key) {
-        return key === CACHE ? null : caches.delete(key);
-      }));
-    }).then(function () { return self.clients.claim(); })
-  );
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', function (event) {
-  var req = event.request;
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
   if (req.method !== 'GET') return;
-  var url;
-  try { url = new URL(req.url); } catch (e) { return; }
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  var isPage = req.mode === 'navigate' || /\/(index|client)\.html$/.test(url.pathname) || url.pathname.endsWith('/waari/') || url.pathname.endsWith('/waari');
-
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isPage) {
-    // Page : toujours essayer la nouvelle version en ligne d'abord.
-    // Sans internet, on ouvre la copie gardee dans le telephone.
-    event.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (cached) {
-          return cached || caches.match('./index.html');
-        });
-      })
-    );
+    /* Page : internet d'abord, donc la nouvelle version arrive tout de suite.
+       Sans internet : la derniere version gardee sur l'appareil s'ouvre. */
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const fresh = await fetch(req.url, { cache: 'no-store', credentials: 'same-origin' });
+        if (fresh && fresh.ok) cache.put('./index.html', fresh.clone());
+        return fresh;
+      } catch (err) {
+        return (await cache.match(req, { ignoreSearch: true }))
+          || (await cache.match('./index.html'))
+          || Response.error();
+      }
+    })());
     return;
   }
 
-  // Icones et autres fichiers : copie rapide, mise a jour en arriere-plan.
-  event.respondWith(
-    caches.match(req).then(function (cached) {
-      var network = fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
-    })
-  );
+  /* Autres fichiers du site : copie locale rapide, mise a jour en arriere-plan. */
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(req, { ignoreSearch: true });
+    const network = fetch(req).then((res) => {
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
+    }).catch(() => cached);
+    return cached || network;
+  })());
 });

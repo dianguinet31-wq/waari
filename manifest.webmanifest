@@ -1,13 +1,13 @@
 {
-  "name": "WAARI",
+  "name": "WAARI - Gestion de boutique",
   "short_name": "WAARI",
-  "description": "Gestion de boutique sur téléphone : stock, ventes, dettes et dépenses.",
+  "description": "WAARI : gestion de boutique, stock, ventes, dettes et caisse, sur téléphone, tablette, PC et Mac.",
   "lang": "fr",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f1f1e6",
+  "orientation": "any",
+  "background_color": "#f7f7ef",
   "theme_color": "#007a33",
   "icons": [
     {
@@ -21,6 +21,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
