@@ -61,7 +61,7 @@ act:async function(){msg('Vérification en cours…');msg(await W.verif());if(EX
 verif:async function(){st=load();var ds=st.demandes.filter(function(d){return d.status==='en_attente'});if(!ds.length)ds=st.demandes.slice(-1);if(!ds.length)return 'Aucune demande à vérifier sur ce téléphone.';var d=ds[ds.length-1],rep;try{rep=await rf(API+'/api/demandes/'+encodeURIComponent(d.sid)+'?jeton='+encodeURIComponent(d.jeton))}catch(e){return 'Pas de connexion internet. Réessayez avec la connexion.'}var r=await rep.json().catch(function(){return{}});if(!rep.ok)return 'Demande introuvable sur le serveur. Contactez WAARI sur WhatsApp au '+NUM+'.';d.status=r.statut;d.fin=r.finActivation||null;var p=st.subscriptionPayments.find(function(x){return x.sid===d.sid});if(p)p.status=r.statut==='confirme'?'confirmed':r.statut==='refuse'?'rejected':'pending';save();await calc();bn();if(r.statut==='confirme')return 'Abonnement activé ✓ Merci !';if(r.statut==='refuse')return 'Paiement refusé. Vérifiez le code SMS ou contactez WAARI sur WhatsApp au '+NUM+'.';return 'Demande bien reçue. En attente de confirmation par WAARI. Réessayez dans quelques minutes.'},
 _act:async function(c){st=load();c=T(c);if(!c)return 'Collez le code.';await calc();var v=await ver(c);if(!v)return 'Code invalide pour cet appareil.';if(st.codes.some(function(x){return x.n===v.n}))return 'Ce code a déjà été utilisé.';st.codes.push({code:c,n:v.n,at:Date.now()});var p=st.subscriptionPayments.find(function(x){return x.status==='pending'&&x.months===v.m});if(p)p.status='confirmed';save();await calc();return 'Abonnement activé ✓'},
 proof:function(){st=load();var p=st.subscriptionPayments.filter(function(x){return x.status==='pending'}).sort(function(a,b){return b.id-a.id})[0]||st.subscriptionPayments.slice().sort(function(a,b){return b.id-a.id})[0];var t;if(p){var shop=(st.settings&&st.settings.shopName)?'\nBoutique : '+st.settings.shopName:'';t='Bonjour, je viens de payer l\'abonnement WAARI.'+shop+'\nNom : '+(p.payerName||'')+'\nNuméro qui a payé : '+(p.payerPhone||'')+'\nAbonnement : '+((PL[p.plan]&&PL[p.plan].label)||p.plan||'')+'\nMontant : '+Number(p.amount||0).toLocaleString('fr-FR')+' FCFA\nMoyen de paiement : '+(MD[p.method]||p.method||'')+'\nCode SMS / référence : '+(p.reference||'')+'\nIdentifiant WAARI : '+(st.did||'')+'\nJe vous envoie la capture de la preuve juste après ce message.'}else{t='Bonjour, je viens de payer l\'abonnement WAARI.\nJe vous envoie la capture de la preuve juste après ce message.\nIdentifiant WAARI : '+(st.did||'')}window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')},
-backup:function(){st=load();ov('<h3 style="margin:0 0 6px">Exporter en CSV</h3><p style="color:var(--muted)">La sauvegarde de votre boutique est automatique. Ici, vous pouvez seulement exporter vos chiffres en fichier CSV.</p><button style="'+S+'" onclick="waari.csv(\'stock\')">📦 Exporter le stock (CSV)</button><button style="'+S+'" onclick="waari.csv(\'ventes\')">📄 Exporter les ventes (CSV)</button><button style="'+S+'" onclick="waari.csv(\'dettes\')">📒 Exporter les dettes (CSV)</button><button style="'+S+'" onclick="waari.csv(\'depenses\')">🧾 Exporter les dépenses (CSV)</button>')},
+backup:function(){st=load();ov('<h3 style="margin:0 0 6px">Exporter en CSV</h3><p style="color:var(--muted)">La sauvegarde de votre boutique est automatique. Ici, vous pouvez seulement exporter vos chiffres en fichier CSV.</p><button style="'+S+'" onclick="waari.csv(\'stock\')">📦 Exporter le stock (CSV)</button><button style="'+S+'" onclick="waari.csv(\'ventes\')">📄 Exporter les ventes (CSV)</button><button style="'+S+'" onclick="waari.csv(\'dettes\')">📒 Exporter les dettes (CSV)</button><button style="'+S+'" onclick="waari.csv(\'depenses\')">🧾 Exporter les dépenses (CSV)</button>'),
 mail:async function(){st=load();var e=T(document.getElementById('we').value);if(!/^\S+@\S+\.\S+$/.test(e))return msg('Écrivez un email valide.');st.settings.email=e;var f=bk();st.lastBk=Date.now();save();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sauvegarde WAARI',text:'Sauvegarde WAARI'});return bn()}catch(x){if(x.name==='AbortError')return}}dl(f);location.href='mailto:'+e+'?subject='+encodeURIComponent('Sauvegarde WAARI')+'&body='+encodeURIComponent('Joignez le fichier WAARI-sauvegarde téléchargé, puis envoyez.')},
 file:function(){st=load();dl(bk());st.lastBk=Date.now();save();bn();msg('Fichier enregistré dans les téléchargements ✓')},
 csv:function(kind){st=load();kind=kind||'ventes';var q=function(v){return'"'+String(v==null?'':v).replace(/"/g,'""')+'"'},rows,file;if(kind==='stock'){rows=[['Produit','Type','Détail','Quantité','Unité','Prix d’achat','Prix de vente','Alerte stock','Photo']].concat(st.products.map(function(p){return[p.name,p.category||'',p.detail||'',p.quantity,p.unit||'pièce',p.costPrice,p.price,p.threshold,p.image?'Oui':'Non']}));file='WAARI-stock.csv'}else if(kind==='dettes'){rows=[['Client','Téléphone','Montant dû','Déjà payé','Reste à payer','Note','Date']].concat(st.debts.map(function(d){return[d.customer,d.phone||'',d.amount,d.paidAmount,Math.max(0,d.amount-d.paidAmount),d.note||'',d.createdAt]}));file='WAARI-dettes.csv'}else if(kind==='depenses'){rows=[['Date','Description','Catégorie','Montant']].concat(st.expenses.map(function(e){return[e.createdAt,e.label,e.category,e.amount]}));file='WAARI-depenses.csv'}else{rows=[['Date','Produit','Quantité','Montant','Paiement','Client']].concat(st.sales.map(function(s){return[s.createdAt,s.label,s.quantity,s.amount,s.payment,s.customer]}));file='WAARI-ventes.csv'}dl(new File(['\uFEFF'+rows.map(function(r){return r.map(q).join(',')}).join('\n')],file,{type:'text/csv'}))}, imp:function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader;r.onload=function(){try{var o=JSON.parse(r.result);o=o.data||o;if(!Array.isArray(o.products)||!Array.isArray(o.sales))throw 0;if(confirm('Remplacer les données actuelles par cette sauvegarde ('+o.products.length+' produits, '+o.sales.length+' ventes) ?')){localStorage.setItem(K,JSON.stringify(norm(o)));location.reload()}}catch(x){msg('Fichier de sauvegarde invalide.')}};r.readAsText(f)},
@@ -2945,7 +2945,7 @@ run();
     var phone=sale.customerPhone||'';
     if(!phone){try{var st=JSON.parse(localStorage.getItem('waari_standalone_v1')||'{}');var d=(st.debts||[]).find(function(x){return x.saleId===sale.id});if(d)phone=d.phone||''}catch(e){}}
     var boutique=(settings&&settings.shopName)||'';
-    var lines=['Bonjour'+(sale.customer?' '+sale.customer:'')+', merci pour votre achat'+(boutique?' chez '+boutique:'')+'.','', 'Facture WAARI','Produit : '+sale.label+(sale.quantity>1?' × '+sale.quantity:''),'Montant : '+money(sale.amount),'Paiement : '+payLabel(sale.payment)];
+    var lines=['Bonjour'+(sale.customer?' '+sale.customer:'')+', merci pour votre achat'+(boutique?' chez '+boutique:'')+'.','', '🧾 Ticket de vente WAARI','Produit : '+sale.label+(sale.quantity>1?' × '+sale.quantity:''),'Montant : '+money(sale.amount),'Paiement : '+payLabel(sale.payment)];
     if(sale.payment==='credit')lines.push('À payer plus tard : la dette est enregistrée.');
     if(sale.createdAt)lines.push('Date : '+dateFr(sale.createdAt));
     lines.push('','Aw ni baraka ! Merci de votre confiance.');
@@ -2966,5 +2966,332 @@ run();
   };
 })();
 </script>
+
+<script id="waari-whatsapp-logo-devis">
+(function(){
+  var LOGO = '<svg viewBox="0 0 448 512" width="21" height="21" fill="currentColor" aria-hidden="true" style="display:block"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.4 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63-28.2-97.7 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49.7 16.9 66.6 14.1 10.7-1.6 32.8-13.9 37.4-27.4 4.6-13.5 4.6-25.1 3.2-27.8-1.3-2.7-5-4.4-10.5-7.1z"/></svg>';
+  var DEVIS_KEY = 'waari_devis_v1';
+
+  function money(n){ return Number(n||0).toLocaleString('fr-FR') + ' FCFA'; }
+  function phoneWa(p){
+    var d = String(p||'').replace(/\D/g,'');
+    if (d.indexOf('00223') === 0) d = d.slice(2);
+    if (d.length === 8) d = '223' + d;
+    return d.length >= 8 ? d : '';
+  }
+  function openWa(phone, text){
+    var n = phoneWa(phone);
+    location.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(text);
+  }
+  function state(){
+    try { return JSON.parse(localStorage.getItem('waari_standalone_v1') || '{}'); }
+    catch(e){ return {}; }
+  }
+  function logoSpan(){
+    var s = document.createElement('span');
+    s.className = 'waari-wa-logo';
+    s.style.cssText = 'display:inline-flex;flex:none;align-items:center';
+    s.innerHTML = LOGO;
+    return s;
+  }
+
+  /* ---------- Logo WhatsApp sur tous les boutons WhatsApp ---------- */
+  var LABELS = [
+    ['Envoyer la facture sur WhatsApp', 'Envoyer le ticket sur WhatsApp'],
+    ['Envoyer sur WhatsApp', 'Rappeler sur WhatsApp']
+  ];
+  function decorate(){
+    var btns = document.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (!b.textContent || b.textContent.indexOf('WhatsApp') < 0) continue;
+      for (var j = 0; j < b.childNodes.length; j++) {
+        var node = b.childNodes[j];
+        if (node.nodeType !== 3) continue;
+        for (var k = 0; k < LABELS.length; k++) {
+          if (node.nodeValue.indexOf(LABELS[k][0]) >= 0) {
+            node.nodeValue = node.nodeValue.replace(LABELS[k][0], LABELS[k][1]);
+          }
+        }
+      }
+      if (!b.querySelector('.waari-wa-logo')) {
+        b.insertBefore(logoSpan(), b.firstChild);
+        var full = (' ' + (b.className || '') + ' ').indexOf(' w-full ') >= 0;
+        b.style.display = full ? 'flex' : 'inline-flex';
+        b.style.alignItems = 'center';
+        b.style.justifyContent = 'center';
+        b.style.gap = '9px';
+      }
+    }
+  }
+
+  /* ---------- Devis ---------- */
+  function devisList(){
+    try { return JSON.parse(localStorage.getItem(DEVIS_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveDevis(d){
+    var list = devisList();
+    list.unshift(d);
+    try { localStorage.setItem(DEVIS_KEY, JSON.stringify(list.slice(0, 20))); } catch(e){}
+  }
+
+  function refreshLast(card){
+    var btn = card.querySelector('.waari-devis-last');
+    if (!btn) return;
+    var last = devisList()[0];
+    var sig = last ? String(last.id) : '';
+    if (btn.dataset.sig === sig) return;
+    btn.dataset.sig = sig;
+    btn.innerHTML = '';
+    if (!last) { btn.style.display = 'none'; return; }
+    btn.style.display = 'flex';
+    btn.appendChild(logoSpan());
+    var t = document.createElement('span');
+    t.textContent = 'Renvoyer le dernier devis' + (last.client ? ' · ' + last.client : '') + ' · ' + money(last.total);
+    btn.appendChild(t);
+  }
+
+  function devisCard(){
+    var h = null;
+    var hs = document.querySelectorAll('h1');
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i].textContent.trim() === 'Ventes') { h = hs[i]; break; }
+    }
+    var old = document.getElementById('waari-devis-card');
+    if (!h) { if (old) old.remove(); return; }
+    if (old) { refreshLast(old); return; }
+
+    var card = document.createElement('section');
+    card.id = 'waari-devis-card';
+    card.style.cssText = 'margin-top:16px;border-radius:22px;background:#fff;padding:16px;box-shadow:0 6px 20px rgba(16,35,26,.08)';
+
+    var title = document.createElement('h2');
+    title.style.cssText = 'margin:0;font-size:19px;font-weight:900';
+    title.textContent = '🧾 Devis client';
+    card.appendChild(title);
+
+    var txt = document.createElement('p');
+    txt.style.cssText = 'margin:6px 0 0;line-height:1.45;color:#5b6b60;font-weight:650';
+    txt.textContent = 'Le client demande le prix ? Fais le devis et envoie-le sur WhatsApp, sans vendre d’abord.';
+    card.appendChild(txt);
+
+    var main = document.createElement('button');
+    main.type = 'button';
+    main.style.cssText = 'margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;background:#25D366;color:#fff;padding:15px;font-size:17px;font-weight:900;cursor:pointer';
+    main.appendChild(logoSpan());
+    var mt = document.createElement('span');
+    mt.textContent = 'Faire un devis sur WhatsApp';
+    main.appendChild(mt);
+    main.onclick = openDevis;
+    card.appendChild(main);
+
+    var last = document.createElement('button');
+    last.type = 'button';
+    last.className = 'waari-devis-last';
+    last.style.cssText = 'margin-top:10px;width:100%;display:none;align-items:center;justify-content:center;gap:9px;border:2px solid #25D366;border-radius:999px;background:#e9fbeF;color:#128C4B;padding:12px;font-size:15px;font-weight:900;cursor:pointer';
+    last.onclick = function(){
+      var d = devisList()[0];
+      if (d) openWa(d.phone, d.text);
+    };
+    card.appendChild(last);
+
+    var header = h.parentElement && h.parentElement.parentElement;
+    if (header) header.insertAdjacentElement('afterend', card);
+    else h.insertAdjacentElement('afterend', card);
+    refreshLast(card);
+  }
+
+  function field(labelText, placeholder, type){
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-top:12px';
+    var lab = document.createElement('label');
+    lab.style.cssText = 'display:block;font-weight:800;margin-bottom:6px';
+    lab.textContent = labelText;
+    var inp = document.createElement('input');
+    inp.type = type || 'text';
+    inp.placeholder = placeholder || '';
+    inp.style.cssText = 'width:100%;box-sizing:border-box;border:1.5px solid #d8e2da;border-radius:14px;padding:13px;font-size:16px;font-weight:650;outline:none;background:#fff';
+    wrap.appendChild(lab);
+    wrap.appendChild(inp);
+    wrap.input = inp;
+    return wrap;
+  }
+
+  function openDevis(){
+    var old = document.getElementById('waari-devis-ov');
+    if (old) old.remove();
+    var st = state();
+    var products = (st.products || []).slice().sort(function(a,b){
+      return String(a.name||'').localeCompare(String(b.name||''));
+    });
+    var qty = products.map(function(){ return 0; });
+
+    var ov = document.createElement('div');
+    ov.id = 'waari-devis-ov';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(16,35,26,.55);display:flex;align-items:flex-end;justify-content:center';
+
+    var sheet = document.createElement('div');
+    sheet.style.cssText = 'width:100%;max-width:430px;max-height:94vh;overflow:auto;background:#f7f7ef;border-radius:26px 26px 0 0;padding:20px 18px 24px;box-sizing:border-box';
+    ov.appendChild(sheet);
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+
+    var head = document.createElement('div');
+    head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px';
+    var h2 = document.createElement('h2');
+    h2.style.cssText = 'margin:0;font-size:22px;font-weight:900';
+    h2.textContent = '🧾 Devis pour le client';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '✕';
+    close.style.cssText = 'width:40px;height:40px;border:0;border-radius:999px;background:#ecece0;font-size:17px;font-weight:900;cursor:pointer';
+    close.onclick = function(){ ov.remove(); };
+    head.appendChild(h2);
+    head.appendChild(close);
+    sheet.appendChild(head);
+
+    var intro = document.createElement('p');
+    intro.style.cssText = 'margin:8px 0 0;color:#5b6b60;font-weight:650;line-height:1.45';
+    intro.textContent = 'Choisis les produits avec le bouton +, puis envoie le devis sur WhatsApp.';
+    sheet.appendChild(intro);
+
+    var clientF = field('Nom du client (si tu veux)', 'Ex. Moussa Diarra');
+    sheet.appendChild(clientF);
+    var phoneF = field('Téléphone WhatsApp du client', 'Ex. 76 00 00 00', 'tel');
+    phoneF.input.inputMode = 'tel';
+    sheet.appendChild(phoneF);
+
+    var listTitle = document.createElement('p');
+    listTitle.style.cssText = 'margin:18px 0 8px;font-weight:900;font-size:17px';
+    listTitle.textContent = 'Produits du stock';
+    sheet.appendChild(listTitle);
+
+    var totalEl = document.createElement('p');
+    var err = document.createElement('p');
+    err.style.cssText = 'display:none;margin:12px 0 0;background:#fdecec;color:#b3261e;border-radius:14px;padding:12px;font-weight:800';
+
+    function freePrice(){ return Math.max(0, Number(String(freePriceF.input.value).replace(/\D/g,'')) || 0); }
+    function total(){
+      var s = freePrice() > 0 ? freePrice() : 0;
+      products.forEach(function(p, i){ s += qty[i] * Number(p.price || 0); });
+      return s;
+    }
+    function refreshTotal(){
+      totalEl.textContent = 'Total du devis : ' + money(total());
+    }
+
+    if (!products.length) {
+      var none = document.createElement('p');
+      none.style.cssText = 'background:#fff;border-radius:16px;padding:14px;font-weight:700;color:#5b6b60;line-height:1.45';
+      none.textContent = 'Aucun produit dans le stock. Tu peux quand même écrire une ligne libre ci-dessous, par exemple une installation.';
+      sheet.appendChild(none);
+    }
+
+    products.forEach(function(p, i){
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px;margin-top:8px';
+      var info = document.createElement('div');
+      info.style.cssText = 'flex:1;min-width:0';
+      var name = document.createElement('div');
+      name.style.cssText = 'font-weight:900;overflow-wrap:anywhere';
+      name.textContent = p.name + (p.detail ? ' · ' + p.detail : '');
+      var sub = document.createElement('div');
+      sub.style.cssText = 'color:#5b6b60;font-weight:700;font-size:13px;margin-top:2px';
+      sub.textContent = money(p.price) + ' · en stock : ' + Number(p.quantity || 0);
+      info.appendChild(name);
+      info.appendChild(sub);
+      row.appendChild(info);
+
+      var minus = document.createElement('button');
+      minus.type = 'button';
+      minus.textContent = '−';
+      minus.style.cssText = 'width:38px;height:38px;flex:none;border:0;border-radius:999px;background:#ecece0;font-size:20px;font-weight:900;cursor:pointer';
+      var q = document.createElement('span');
+      q.style.cssText = 'min-width:26px;text-align:center;font-size:18px;font-weight:900';
+      q.textContent = '0';
+      var plus = document.createElement('button');
+      plus.type = 'button';
+      plus.textContent = '+';
+      plus.style.cssText = 'width:38px;height:38px;flex:none;border:0;border-radius:999px;background:#00963f;color:#fff;font-size:20px;font-weight:900;cursor:pointer';
+      minus.onclick = function(){ if (qty[i] > 0) qty[i]--; q.textContent = qty[i]; refreshTotal(); };
+      plus.onclick = function(){ qty[i]++; q.textContent = qty[i]; refreshTotal(); };
+      row.appendChild(minus);
+      row.appendChild(q);
+      row.appendChild(plus);
+      sheet.appendChild(row);
+    });
+
+    var freeNameF = field('Autre chose (si tu veux)', 'Ex. Installation, transport, main-d’œuvre');
+    sheet.appendChild(freeNameF);
+    var freePriceF = field('Prix de cette autre chose', 'Ex. 15000', 'number');
+    freePriceF.input.inputMode = 'numeric';
+    sheet.appendChild(freePriceF);
+    freeNameF.input.addEventListener('input', refreshTotal);
+    freePriceF.input.addEventListener('input', refreshTotal);
+
+    totalEl.style.cssText = 'margin:18px 0 0;background:#e6f6ec;color:#007a33;border-radius:16px;padding:15px;font-size:20px;font-weight:900;text-align:center';
+    sheet.appendChild(totalEl);
+    sheet.appendChild(err);
+    refreshTotal();
+
+    var send = document.createElement('button');
+    send.type = 'button';
+    send.style.cssText = 'margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;background:#25D366;color:#fff;padding:16px;font-size:17px;font-weight:900;cursor:pointer';
+    send.appendChild(logoSpan());
+    var stx = document.createElement('span');
+    stx.textContent = 'Envoyer le devis sur WhatsApp';
+    send.appendChild(stx);
+    send.onclick = function(){
+      var lines = [];
+      products.forEach(function(p, i){
+        if (qty[i] > 0) {
+          lines.push('• ' + p.name + (p.detail ? ' · ' + p.detail : '') + ' × ' + qty[i] + ' = ' + money(qty[i] * Number(p.price || 0)));
+        }
+      });
+      var freeName = freeNameF.input.value.trim();
+      if (freeName && freePrice() > 0) lines.push('• ' + freeName + ' = ' + money(freePrice()));
+      if (!lines.length) {
+        err.textContent = 'Choisis au moins un produit avec le bouton +, ou écris une autre chose avec son prix.';
+        err.style.display = 'block';
+        return;
+      }
+      var client = clientF.input.value.trim();
+      var phone = phoneF.input.value.trim();
+      var boutique = (st.settings && st.settings.shopName) || '';
+      var msg = [
+        'Bonjour' + (client ? ' ' + client : '') + ', voici votre devis' + (boutique ? ' chez ' + boutique : '') + '.',
+        '',
+        '🧾 *DEVIS WAARI*'
+      ].concat(lines).concat([
+        '',
+        '*Total : ' + money(total()) + '*',
+        'Date : ' + new Date().toLocaleString('fr-FR'),
+        '',
+        'Dites-moi si ça vous convient, on peut commencer.',
+        'Aw ni baraka ! Merci de votre confiance.'
+      ]).join('\n');
+      saveDevis({ id: Date.now(), client: client, phone: phone, total: total(), text: msg });
+      ov.remove();
+      openWa(phone, msg);
+    };
+    sheet.appendChild(send);
+
+    document.body.appendChild(ov);
+  }
+
+  var scheduled = false;
+  function run(){
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function(){
+      scheduled = false;
+      try { decorate(); devisCard(); } catch(e){}
+    });
+  }
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+  run();
+})();
+</script>
+
 </body>
 </html>
