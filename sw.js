@@ -1,5 +1,5 @@
 /* WAARI - mise a jour automatique + fonctionnement hors ligne */
-const CACHE = 'waari-cache-2026.12.24.4';
+const CACHE = 'waari-cache-2026.12.24.5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -27,6 +27,13 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith('/version.json')) {
+    /* Signal de version : toujours frais, jamais garde en copie. */
+    event.respondWith(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
+      .catch(() => new Response('{}', { status: 503, headers: { 'content-type': 'application/json' } })));
+    return;
+  }
 
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isPage) {

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Publier WAARI</title>
+<style>
+  :root{--green:#00963f;--green-dark:#00632e;--green-soft:#e6f6ec;--orange:#ff8a00;--ink:#10231a;--muted:#5b6b60;--line:#dfe8e1;--red:#b3261e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fffef8;color:var(--ink)}
+  main{width:min(640px,100%);margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;gap:14px}
+  .logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(0,99,46,.25)}
+  h1{margin:0;font-size:27px;letter-spacing:-.02em}
+  .sub{margin:3px 0 0;color:var(--muted);font-weight:650;line-height:1.4}
+  section{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(16,35,26,.07)}
+  h2{margin:0;font-size:19px;display:flex;align-items:center;gap:10px}
+  .num{width:30px;height:30px;flex:none;border-radius:999px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:900}
+  p{line-height:1.55;font-weight:600;color:#33463a}
+  .small{font-size:14px;color:var(--muted)}
+  label{display:block;font-weight:850;margin:14px 0 6px}
+  input[type=password],input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+  input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,150,63,.16)}
+  button,.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;margin-top:12px;font:inherit;font-size:16px;font-weight:900;text-align:center;cursor:pointer;text-decoration:none}
+  .green{background:var(--green);color:#fff}
+  .dark{background:var(--ink);color:#fff}
+  .soft{background:#f1f1e6;color:var(--ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:active,.btn:active{transform:scale(.985)}
+  .ok{background:var(--green-soft);color:var(--green-dark);border-radius:14px;padding:12px 14px;font-weight:850}
+  .warn{background:#fff4e0;color:#7a4a00;border-radius:14px;padding:12px 14px;font-weight:750}
+  .err{background:#fdecea;color:var(--red);border-radius:14px;padding:12px 14px;font-weight:850}
+  ol{margin:10px 0 0;padding-left:22px;line-height:1.65;font-weight:600;color:#33463a}
+  a{color:var(--green-dark);font-weight:850}
+  #files{margin-top:12px;display:grid;gap:8px}
+  .file{display:flex;justify-content:space-between;gap:10px;background:#f7faf7;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:800}
+  .file span:last-child{color:var(--muted);font-weight:700;flex:none}
+  #progress{margin-top:12px;display:grid;gap:8px;font-weight:800}
+  .step{color:var(--muted)}
+  .step.done{color:var(--green-dark)}
+  .step.fail{color:var(--red)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">W</div>
+    <div>
+      <h1>Publier WAARI</h1>
+      <p class="sub">Un seul geste : la mise à jour part partout, et chaque client la reçoit automatiquement.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">1</span> Ta clé d'envoi</h2>
+    <div id="key-status"></div>
+    <div id="key-form">
+      <p>À faire <b>une seule fois</b>. Cette clé reste gardée sur cet appareil seulement. Ne l'envoie jamais à personne, même pas sur WhatsApp.</p>
+      <ol>
+        <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">créer la clé GitHub</a></li>
+        <li>Nom : <b>WAARI</b></li>
+        <li>Repository access : <b>Only select repositories</b>, puis choisis <b>waari</b></li>
+        <li>Repository permissions : <b>Contents</b> → <b>Read and write</b></li>
+        <li>Touche <b>Generate token</b>, copie la clé, colle-la ici</li>
+      </ol>
+      <label for="token">Colle ta clé ici</label>
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+      <button class="green" id="save-key" type="button">Garder la clé sur cet appareil</button>
+    </div>
+    <button class="soft hidden" id="clear-key" type="button">Effacer la clé de cet appareil</button>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Le fichier de mise à jour</h2>
+    <p>Choisis le <b>zip WAARI</b> reçu. Tu peux aussi choisir directement <b>index.html</b>, <b>sw.js</b> et <b>version.json</b>.</p>
+    <label class="btn soft" for="picker" style="margin-top:0">Choisir le zip WAARI</label>
+    <input id="picker" type="file" accept=".zip,.html,.js,.json" multiple class="hidden">
+    <div id="files"></div>
+    <div id="file-msg"></div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Envoyer partout</h2>
+    <p>Après l'envoi, chaque client reçoit la nouvelle version tout seul : à l'ouverture de WAARI, quand internet revient, ou au plus tard en 3 minutes. Personne n'a de bouton à toucher.</p>
+    <button class="dark" id="send" type="button" disabled>Envoyer partout</button>
+    <div id="progress"></div>
+    <div id="result"></div>
+  </section>
+
+  <p class="small" style="margin-top:18px;text-align:center">Adresse officielle : dianguinet31-wq.github.io/waari</p>
+</main>
+
+<script>
+(function(){
+  var OWNER='dianguinet31-wq', REPO='waari', BRANCH='main';
+  var KEY='waari_publish_token';
+  var wanted=['sw.js','index.html','version.json','publier-waari.html'];
+  var chosen={}; // nom -> Uint8Array
+  var version='';
+
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function token(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+  function refreshKey(){
+    var has=!!token();
+    $('key-status').innerHTML=has?'<p class="ok">Clé gardée sur cet appareil. Tu n\'as plus à la remettre.</p>':'';
+    $('key-form').classList.toggle('hidden',has);
+    $('clear-key').classList.toggle('hidden',!has);
+    refreshSend();
+  }
+  $('save-key').onclick=function(){
+    var v=$('token').value.trim();
+    if(v.length<20){$('key-status').innerHTML='<p class="err">Cette clé semble incomplète. Copie-la en entier.</p>';return}
+    try{localStorage.setItem(KEY,v)}catch(e){}
+    $('token').value='';
+    refreshKey();
+  };
+  $('clear-key').onclick=function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    refreshKey();
+  };
+
+  function baseName(name){return String(name||'').split('/').pop()}
+  function textOf(bytes){return new TextDecoder('utf-8').decode(bytes)}
+  function detectVersion(){
+    version='';
+    if(chosen['version.json']){
+      try{version=String(JSON.parse(textOf(chosen['version.json'])).version||'')}catch(e){}
+    }
+    if(!version&&chosen['index.html']){
+      var m=textOf(chosen['index.html']).match(/name=["']waari-version["'][^>]*content=["']([^"']+)["']/i);
+      if(m)version=m[1];
+    }
+    if(version&&!chosen['version.json']){
+      chosen['version.json']=new TextEncoder().encode(JSON.stringify({app:'waari',version:version})+'\n');
+    }
+  }
+  function refreshFiles(){
+    detectVersion();
+    var names=wanted.filter(function(n){return chosen[n]});
+    $('files').innerHTML=names.map(function(n){
+      return '<div class="file"><span>'+esc(n)+'</span><span>'+Math.max(1,Math.round(chosen[n].length/1024))+' Ko</span></div>';
+    }).join('');
+    var missing=['index.html','sw.js'].filter(function(n){return !chosen[n]});
+    $('file-msg').innerHTML=names.length
+      ?(missing.length
+        ?'<p class="warn">Il manque : '+esc(missing.join(', '))+'. Choisis le zip complet.</p>'
+        :'<p class="ok">Prêt à envoyer'+(version?' · version '+esc(version):'')+'.</p>')
+      :'';
+    refreshSend();
+  }
+  function refreshSend(){
+    $('send').disabled=!(token()&&chosen['index.html']&&chosen['sw.js']);
+  }
+
+  async function inflate(bytes){
+    if(typeof DecompressionStream==='undefined')throw new Error('Ce navigateur ne peut pas ouvrir le zip. Choisis index.html, sw.js et version.json directement.');
+    var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    var buf=await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+  async function readZip(buf){
+    var view=new DataView(buf), bytes=new Uint8Array(buf), pos=0, found=0;
+    while(pos+30<=buf.byteLength){
+      if(view.getUint32(pos,true)!==0x04034b50)break;
+      var method=view.getUint16(pos+8,true);
+      var compSize=view.getUint32(pos+18,true);
+      var nameLen=view.getUint16(pos+26,true);
+      var extraLen=view.getUint16(pos+28,true);
+      var nameStart=pos+30, dataStart=nameStart+nameLen+extraLen;
+      var name=textOf(bytes.slice(nameStart,nameStart+nameLen));
+      var data=bytes.slice(dataStart,dataStart+compSize);
+      var base=baseName(name);
+      if(wanted.indexOf(base)>=0&&compSize>0){
+        chosen[base]=method===8?await inflate(data):data;
+        found++;
+      }
+      if(compSize===0&&nameLen===0)break;
+      pos=dataStart+compSize;
+    }
+    if(!found)throw new Error('Aucun fichier WAARI trouvé dans ce zip.');
+  }
+  $('picker').addEventListener('change',async function(ev){
+    chosen={};
+    $('result').innerHTML='';$('progress').innerHTML='';
+    try{
+      for(var i=0;i<ev.target.files.length;i++){
+        var f=ev.target.files[i];
+        var buf=await f.arrayBuffer();
+        if(/\.zip$/i.test(f.name))await readZip(buf);
+        else{
+          var base=baseName(f.name);
+          if(wanted.indexOf(base)>=0)chosen[base]=new Uint8Array(buf);
+        }
+      }
+    }catch(e){
+      $('file-msg').innerHTML='<p class="err">'+esc(e.message||'Fichier illisible.')+'</p>';
+    }
+    refreshFiles();
+  });
+
+  function b64(bytes){
+    var out='',chunk=0x8000;
+    for(var i=0;i<bytes.length;i+=chunk){
+      out+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+    }
+    return btoa(out);
+  }
+  async function api(path,opts){
+    opts=opts||{};
+    var r=await fetch('https://api.github.com'+path,{
+      method:opts.method||'GET',
+      headers:{
+        'Authorization':'Bearer '+token(),
+        'Accept':'application/vnd.github+json',
+        'X-GitHub-Api-Version':'2022-11-28',
+        'Content-Type':'application/json'
+      },
+      body:opts.body?JSON.stringify(opts.body):undefined
+    });
+    var data=null;
+    try{data=await r.json()}catch(e){}
+    return{status:r.status,data:data};
+  }
+  async function putFile(name){
+    var path='/repos/'+OWNER+'/'+REPO+'/contents/'+encodeURIComponent(name);
+    var cur=await api(path+'?ref='+BRANCH);
+    if(cur.status===401||cur.status===403)throw new Error('Clé refusée. Vérifie que la clé donne Contents : Read and write sur le dépôt waari.');
+    var body={
+      message:'WAARI '+(version||'mise à jour'),
+      content:b64(chosen[name]),
+      branch:BRANCH
+    };
+    if(cur.status===200&&cur.data&&cur.data.sha)body.sha=cur.data.sha;
+    var res=await api(path,{method:'PUT',body:body});
+    if(res.status!==200&&res.status!==201){
+      throw new Error('Envoi de '+name+' refusé ('+res.status+'). '+(res.data&&res.data.message?res.data.message:''));
+    }
+  }
+  $('send').onclick=async function(){
+    $('send').disabled=true;
+    $('result').innerHTML='';
+    var order=wanted.filter(function(n){return chosen[n]});
+    $('progress').innerHTML=order.map(function(n){
+      return '<div class="step" id="step-'+esc(n)+'">○ '+esc(n)+'</div>';
+    }).join('');
+    try{
+      for(var i=0;i<order.length;i++){
+        var name=order[i], el=$('step-'+name);
+        el.textContent='… Envoi de '+name;
+        await putFile(name);
+        el.className='step done';
+        el.textContent='✓ '+name+' envoyé';
+      }
+      $('result').innerHTML='<p class="ok">Envoyé partout'+(version?' · version '+esc(version):'')+'. Les clients reçoivent la mise à jour automatiquement, sans rien toucher.</p>'
+        +'<a class="btn green" href="https://dianguinet31-wq.github.io/waari/" target="_blank" rel="noopener">Ouvrir WAARI</a>';
+    }catch(e){
+      $('result').innerHTML='<p class="err">'+esc(e.message||'Envoi impossible. Vérifie internet puis réessaie.')+'</p>';
+    }finally{
+      refreshSend();
+    }
+  };
+
+  refreshKey();
+  refreshFiles();
+})();
+</script>
+</body>
+</html>
