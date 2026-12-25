@@ -8511,7 +8511,7 @@ function opportunitiesAnswer(){
  return resultAdv('🚀 Opportunités pour gagner plus :\n'+out.slice(0,4).map(function(x,i){return (i+1)+'. '+x}).join('\n'),'opportunite',['ventes','stock'],['Plan du jour','Écris une promo WhatsApp','Produit le plus rentable']);
 }
 function capabilitiesAnswer(){
- return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et préparer des enregistrements, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\nJe prépare, tu confirmes, WAARI enregistre.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
+ return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et **saisir directement dans WAARI à ta place**, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\n• « change la langue en anglais » · « ouvre le stock » · « va dans les dettes »\n• Après une saisie : « non, quantité 3 » je corrige · « annule » je retire\nTu parles, je saisis **directement** dans WAARI, comme si c’était toi. Si je me trompe, dis « annule » ou corrige-moi.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
 }
 function advancedAnswer(q,raw){
  var mem=memoryAnswer(q,raw);if(mem)return mem;
@@ -8652,7 +8652,7 @@ function premiumAnswer(q,raw){
  if(/(autre pays|cote d ivoire|senegal|guinee|devise|indicatif)/.test(q))
   return R('WAARI marche dans ton pays 🌍\n\nVa dans Plus, puis Pays et devise : choisis ton pays, ou Autre pays si tu ne le vois pas. WAARI change la devise, l’indicatif téléphone, le fuseau et les paiements du pays, par exemple M-Pesa au Kenya, Alipay et WeChat Pay en Chine, Pix au Brésil.\n\nLe Mali reste le réglage par défaut.',['premium:pays'],['Rapport du jour','Vente rapide']);
  var expMatch=String(raw||'').match(/^\s*(transport|loyer|electricite|électricité|carburant|essence|repas|depense|dépense)\s+([\d\s.,]+)\s*(fcfa|f)?\s*$/i);
- if(expMatch)return R('Je comprends une dépense rapide ✍️\n\nÉcris-la ici avec le montant, par exemple « transport 2 000 ». Je prépare, tu confirmes, rien ne s’enregistre sans ton accord.',[],['Dépense rapide','Résumé de ma boutique']);
+ if(expMatch)return R('Je comprends une dépense rapide ✍️\n\nÉcris-la ici avec le montant, par exemple « transport 2 000 ». Je la saisis directement dans WAARI. Si je me trompe, dis « annule ».',[],['Dépense rapide','Résumé de ma boutique']);
  return null;
 }
 /* ---------- IA hors ligne : réponse utile sans internet ---------- */
@@ -8900,7 +8900,7 @@ function paymentSummary(info,total){
  var parts=(info.payments||[]).map(function(p){return payLabel(p.method)+' '+money(p.amount)});
  if(info.credit>0)parts.push('reste à crédit '+money(info.credit));
  if(!parts.length&&info.method)return payLabel(info.method);
- return parts.join(' + ');
+ return parts.join(' + ')+(info.assumed?' (je mets espèces, corrige-moi si c’est autre chose)':'');
 }
 function productCandidates(q){
  var list=arr(state(),'products').map(function(p){
@@ -8998,11 +8998,11 @@ function actionResult(text,extra){
 var actionDryRun=false;
 function proposalResult(kind,endpoint,body,data,summary){
  if(actorRole()==='choisir'){
-  return actionResult('Avant d’enregistrer, choisis d’abord **Patron** ou **Vendeur** avec ton code PIN dans WAARI.\n\nAprès, réécris la même phrase et je préparerai l’action.',{followups:['Résumé de ma boutique']});
+  return actionResult('Avant d’enregistrer, choisis d’abord **Patron** ou **Vendeur** avec ton code PIN dans WAARI.\n\nAprès, réécris la même phrase et je la saisirai directement.',{followups:['Résumé de ma boutique']});
  }
  var proposal={id:'ia-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind:kind,endpoint:endpoint,body:body,data:data||{},summary:summary,createdAt:Date.now(),expiresAt:Date.now()+10*60*1000};
  if(!actionDryRun)remember({pendingAction:proposal,pendingDraft:null});
- return actionResult(summary+'\n\nRien n’est encore enregistré. Tu confirmes ?', {proposal:proposal});
+ return actionResult(summary,{proposal:proposal,autoExecute:!actionDryRun});
 }
 function draftResult(kind,data,missing,text,followups,choices){
  var draft={kind:kind,data:data||{},missing:missing,choices:choices||null,createdAt:Date.now(),expiresAt:Date.now()+10*60*1000};
@@ -9015,7 +9015,7 @@ function buildSale(data){
  if(data.productId!=null)product=arr(st,'products').find(function(p){return String(p.id)===String(data.productId)});
  if(!product){
   var names=arr(st,'products').slice(0,4).map(function(p){return productLabel(p)});
-  return draftResult('sale',data,'product','D’accord, je prépare la vente. **C’est quel produit ?**\n\nÉcris le nom du produit, par exemple « riz » ou « huile 1L ».',names);
+  return draftResult('sale',data,'product','D’accord, je saisis la vente. **C’est quel produit ?**\n\nÉcris le nom du produit, par exemple « riz » ou « huile 1L ».',names);
  }
  var qte=num(data.quantity);
  if(!(qte>0)){
@@ -9042,6 +9042,7 @@ function buildSale(data){
  }
  var net=window.__waariRoundMoney(gross-discount);
  var info=data.paymentInfo;
+ if(info&&info.assumed){info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info}
  if(info&&info.explicit&&!info.needAmounts){
   var paid0=(info.payments||[]).reduce(function(a,x){return a+num(x.amount)},0);
   if(!paid0&&info.methods&&info.methods.length===1&&!info.creditMention){
@@ -9056,7 +9057,8 @@ function buildSale(data){
   data.paymentInfo=info;
  }
  if(!info||!info.explicit){
-  return draftResult('sale',data,'payment','Vente : **'+qty(qte)+' × '+productLabel(product)+'**\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
+  if(data.clientName)return draftResult('sale',data,'payment','Vente : **'+qty(qte)+' × '+productLabel(product)+'**\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
+  info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info;
  }
  if(info.needAmounts){
   return draftResult('sale',data,'payment','Total : **'+money(net)+'**.\n\nDis-moi les montants, par exemple : « 20 000 espèces et le reste Orange Money » ou « moitié espèces, moitié Orange Money ».',['Moitié espèces, moitié Orange Money','Tout en espèces']);
@@ -9077,7 +9079,7 @@ function buildSale(data){
  if(info.payments&&info.payments.length)body.payments=info.payments;
  if(num(data.discountPercent)>0)body.discountPercent=num(data.discountPercent);
  else if(discount>0)body.discountAmount=discount;
- var lines=['🧺 **Je prépare cette vente**','• Produit : '+productLabel(product),'• Quantité : '+qty(qte)+' '+(product.unit||'pièce'),'• Prix unitaire : '+money(gross/qte)];
+ var lines=['🧺 **Je saisis cette vente**','• Produit : '+productLabel(product),'• Quantité : '+qty(qte)+' '+(product.unit||'pièce'),'• Prix unitaire : '+money(gross/qte)];
  if(discount>0)lines.push('• Remise : -'+money(discount));
  lines.push('• Total à payer : **'+money(net)+'**');
  lines.push('• Paiement : '+paymentSummary(info,net));
@@ -9096,7 +9098,7 @@ function expenseCategory(label){
 function buildExpense(data){
  data=data||{};
  if(!data.label){
-  return draftResult('expense',data,'label','D’accord, je prépare la dépense. **C’est quelle dépense ?**\n\nPar exemple : transport, loyer, électricité, carburant.',['Transport','Loyer','Électricité','Carburant']);
+  return draftResult('expense',data,'label','D’accord, je saisis la dépense. **C’est quelle dépense ?**\n\nPar exemple : transport, loyer, électricité, carburant.',['Transport','Loyer','Électricité','Carburant']);
  }
  if(!(num(data.amount)>0)){
   return draftResult('expense',data,'amount','Dépense : **'+data.label+'**\n\n**C’est combien ?**',[]);
@@ -9104,13 +9106,13 @@ function buildExpense(data){
  var payment=data.payment||'especes';
  data.category=data.category||expenseCategory(data.label);
  var body={label:data.label,amount:window.__waariRoundMoney(num(data.amount)),category:data.category,payment:payment};
- var summary='✍️ **Je prépare cette dépense**\n• Dépense : '+data.label+'\n• Montant : **'+money(data.amount)+'**\n• Catégorie : '+data.category+'\n• Payé par : '+payLabel(payment);
+ var summary='✍️ **Je saisis cette dépense**\n• Dépense : '+data.label+'\n• Montant : **'+money(data.amount)+'**\n• Catégorie : '+data.category+'\n• Payé par : '+payLabel(payment);
  return proposalResult('expense','addExpense',body,data,summary);
 }
 function buildAddDebt(data){
  data=data||{};
  if(!data.clientName){
-  return draftResult('addDebt',data,'client','D’accord, je prépare la dette. **C’est quel client ?** Écris son nom prénom. Tu peux ajouter son numéro WhatsApp.',[]);
+  return draftResult('addDebt',data,'client','D’accord, je saisis la dette. **C’est quel client ?** Écris son nom prénom. Tu peux ajouter son numéro WhatsApp.',[]);
  }
  if(!(num(data.amount)>0)){
   return draftResult('addDebt',data,'amount','Client : **'+data.clientName+'**\n\n**Il te doit combien ?**',[]);
@@ -9120,7 +9122,7 @@ function buildAddDebt(data){
   return actionResult('⚠️ Limite de crédit dépassée pour **'+data.clientName+'**.\n\n• Il doit déjà : '+money(due)+'\n• Limite : '+money(limit)+'\n• Il peut encore prendre : '+money(Math.max(0,limit-due)),{followups:['Qui me doit ?','Résumé de ma boutique']});
  }
  var body={customer:data.clientName,phone:data.clientPhone||'',amount:window.__waariRoundMoney(num(data.amount)),note:data.note||'Dette notée avec l’assistant WAARI'};
- var summary='💳 **Je prépare cette dette**\n• Client : '+data.clientName+(data.clientPhone?' · '+data.clientPhone:'')+'\n• Nouvelle dette : **'+money(data.amount)+'**'+(due>0?'\n• Il devait déjà : '+money(due)+'\n• Total après : '+money(due+num(data.amount)):'');
+ var summary='💳 **Je saisis cette dette**\n• Client : '+data.clientName+(data.clientPhone?' · '+data.clientPhone:'')+'\n• Nouvelle dette : **'+money(data.amount)+'**'+(due>0?'\n• Il devait déjà : '+money(due)+'\n• Total après : '+money(due+num(data.amount)):'');
  return proposalResult('addDebt','addDebt',body,data,summary);
 }
 function buildPayDebt(data){
@@ -9144,7 +9146,7 @@ function buildPayDebt(data){
  }
  if(!debt){
   var top=debts.slice(0,4).map(function(d){return d.customer+' · '+money(d.reste)});
-  return draftResult('payDebt',data,'client',debts.length?'D’accord, je prépare le paiement de dette. **C’est quel client ?**':'Je ne vois aucune dette ouverte dans WAARI.\n\nSi le client doit de l’argent, écris par exemple : « Awa me doit 15 000 ».',top);
+  return draftResult('payDebt',data,'client',debts.length?'D’accord, je saisis le paiement de dette. **C’est quel client ?**':'Je ne vois aucune dette ouverte dans WAARI.\n\nSi le client doit de l’argent, écris par exemple : « Awa me doit 15 000 ».',top);
  }
  data.debtId=debt.id;data.clientName=debt.customer;data.clientPhone=data.clientPhone||debt.phone||'';
  if(!(num(data.amount)>0)){
@@ -9155,7 +9157,7 @@ function buildPayDebt(data){
  }
  var payment=data.payment||'especes';
  var body={id:debt.id,amount:window.__waariRoundMoney(num(data.amount)),payment:payment};
- var summary='✅ **Je prépare ce paiement de dette**\n• Client : '+debt.customer+'\n• Il paie maintenant : **'+money(data.amount)+'**\n• Payé par : '+payLabel(payment)+'\n• Reste après : '+money(debt.reste-num(data.amount));
+ var summary='✅ **Je saisis ce paiement de dette**\n• Client : '+debt.customer+'\n• Il paie maintenant : **'+money(data.amount)+'**\n• Payé par : '+payLabel(payment)+'\n• Reste après : '+money(debt.reste-num(data.amount));
  return proposalResult('payDebt','payDebt',body,data,summary);
 }
 /* ---------- IA expert v53 : produit, arrivage, fournisseur, correction stock, erreurs ---------- */
@@ -9239,7 +9241,7 @@ function buildAddProduct(data){
  var existing=arr(state(),'products').find(function(p){return norm(productLabel(p))===norm(data.name)||norm(p.name)===norm(data.name)});
  if(existing){
   var arrData={productId:existing.id,quantity:num(data.quantity)||0};
-  return draftResult('arrivage',arrData,arrData.quantity?'total':'quantity','⚠️ Je corrige : **'+productLabel(existing)+'** existe déjà dans ton stock ('+qty(existing.quantity)+' '+(existing.unit||'pièce')+').\n\nCréer un deuxième produit pareil va mélanger tes chiffres. Je prépare plutôt un **arrivage** pour augmenter son stock.\n\n'+(arrData.quantity?'**Total de cet arrivage, c’est combien ?**':'**Combien de '+productLabel(existing)+' sont arrivés ?**'),[]);
+  return draftResult('arrivage',arrData,arrData.quantity?'total':'quantity','⚠️ Je corrige : **'+productLabel(existing)+'** existe déjà dans ton stock ('+qty(existing.quantity)+' '+(existing.unit||'pièce')+').\n\nCréer un deuxième produit pareil va mélanger tes chiffres. Je saisis plutôt un **arrivage** pour augmenter son stock.\n\n'+(arrData.quantity?'**Total de cet arrivage, c’est combien ?**':'**Combien de '+productLabel(existing)+' sont arrivés ?**'),[]);
  }
  if(!(num(data.quantity)>0)){
   return draftResult('addProduct',data,'quantity','Produit : **'+data.name+'**\n\n**Quantité de départ : combien tu as maintenant ?**',['10','20','50']);
@@ -9253,7 +9255,7 @@ function buildAddProduct(data){
  var cost=num(data.costPrice),price=num(data.salePrice),gain=price-cost;
  var warn=cost>0&&price<=cost?'\n\n⚠️ Attention expert : tu vends à '+money(price)+' un produit acheté '+money(cost)+'. Tu perds '+money(cost-price)+' par pièce. Corrige le prix de vente, ou confirme si c’est vraiment voulu.':'';
  var body={name:data.name,quantity:num(data.quantity),price:window.__waariRoundMoney(price),costPrice:window.__waariRoundMoney(cost),threshold:5,unit:data.unit||'pièce',detail:''};
- var summary='📦 **Je prépare ce nouveau produit**\n• Produit : **'+data.name+'**\n• Quantité : '+qty(data.quantity)+' '+(data.unit||'pièce')+'\n• Prix d’achat : '+money(cost)+'\n• Prix de vente : '+money(price)+(cost>0?'\n• Gain par pièce : '+money(gain)+' ('+Math.round(gain/cost*100)+' %)':'')+warn;
+ var summary='📦 **Je saisis ce nouveau produit**\n• Produit : **'+data.name+'**\n• Quantité : '+qty(data.quantity)+' '+(data.unit||'pièce')+'\n• Prix d’achat : '+money(cost)+'\n• Prix de vente : '+money(price)+(cost>0?'\n• Gain par pièce : '+money(gain)+' ('+Math.round(gain/cost*100)+' %)':'')+warn;
  return proposalResult('addProduct','addProduct',body,data,summary);
 }
 function parseAddProductAction(q,raw){
@@ -9277,7 +9279,7 @@ function buildArrivage(data){
  if(data.productId!=null)product=arr(state(),'products').find(function(p){return String(p.id)===String(data.productId)});
  if(!product&&!data.newProductName){
   var names=arr(state(),'products').slice(0,4).map(function(p){return productLabel(p)});
-  return draftResult('arrivage',data,'product','D’accord, je prépare l’arrivage.\n\n**C’est quel produit qui est arrivé ?** Écris le nom comme dans Stock. Si c’est un nouveau produit, écris son nom complet.',names);
+  return draftResult('arrivage',data,'product','D’accord, je saisis l’arrivage.\n\n**C’est quel produit qui est arrivé ?** Écris le nom comme dans Stock. Si c’est un nouveau produit, écris son nom complet.',names);
  }
  var label=product?productLabel(product):data.newProductName;
  if(!(num(data.quantity)>0)){
@@ -9307,7 +9309,7 @@ function buildArrivage(data){
  if(product)body.productId=product.id;
  else body.newProduct={name:data.newProductName,price:window.__waariRoundMoney(num(data.salePrice)),unit:data.unit||'pièce',threshold:5};
  data.label=label;
- var summary='🚚 **Je prépare cet arrivage**\n• Produit : **'+label+'**\n• Quantité arrivée : '+qty(data.quantity)+' '+((product&&product.unit)||data.unit||'pièce')+(product?'\n• Stock : '+qty(product.quantity)+' → **'+qty(num(product.quantity)+num(data.quantity))+'**':'\n• Nouveau produit, prix de vente : '+money(data.salePrice))+'\n• Total achat : **'+money(data.total)+'** ('+money(unitCost)+' par pièce)\n• Payé maintenant : '+money(data.paid)+(num(data.paid)>0?' par '+payLabel(payment):'')+'\n• Reste fournisseur : **'+money(reste)+'**'+(data.supplier?' · '+data.supplier:'')+warn;
+ var summary='🚚 **Je saisis cet arrivage**\n• Produit : **'+label+'**\n• Quantité arrivée : '+qty(data.quantity)+' '+((product&&product.unit)||data.unit||'pièce')+(product?'\n• Stock : '+qty(product.quantity)+' → **'+qty(num(product.quantity)+num(data.quantity))+'**':'\n• Nouveau produit, prix de vente : '+money(data.salePrice))+'\n• Total achat : **'+money(data.total)+'** ('+money(unitCost)+' par pièce)\n• Payé maintenant : '+money(data.paid)+(num(data.paid)>0?' par '+payLabel(payment):'')+'\n• Reste fournisseur : **'+money(reste)+'**'+(data.supplier?' · '+data.supplier:'')+warn;
  return proposalResult('arrivage','addAchat',body,data,summary);
 }
 function parseArrivageAction(q,raw){
@@ -9356,7 +9358,7 @@ function buildPaySupplier(data){
  if(!achat&&mine.length===1)achat=mine[0];
  if(!achat&&!data.supplier){
   var sups=supplierDebts().slice(0,4);
-  if(sups.length>1)return draftResult('paySupplier',data,'supplierChoice','D’accord, je prépare le paiement fournisseur.\n\n**Tu paies quel fournisseur ?**\n\n'+sups.map(function(s,i){return (i+1)+'. '+s.name+' · reste '+money(s.reste)}).join('\n'),sups.map(function(s){return s.name}),sups.map(function(s){return s.name}));
+  if(sups.length>1)return draftResult('paySupplier',data,'supplierChoice','D’accord, je saisis le paiement fournisseur.\n\n**Tu paies quel fournisseur ?**\n\n'+sups.map(function(s,i){return (i+1)+'. '+s.name+' · reste '+money(s.reste)}).join('\n'),sups.map(function(s){return s.name}),sups.map(function(s){return s.name}));
   achat=mine[0];
  }
  if(!achat){
@@ -9373,7 +9375,7 @@ function buildPaySupplier(data){
  var payment=data.payment||'especes';
  var totalSup=open.filter(function(a){return norm(a.fournisseur)===norm(achat.fournisseur)}).reduce(function(t,a){return t+a.reste},0);
  var body={id:achat.id,amount:window.__waariRoundMoney(num(data.amount)),payment:payment};
- var summary='🏭 **Je prépare ce paiement fournisseur**\n• Fournisseur : **'+achat.fournisseur+'**\n• Achat : '+achat.label+'\n• Tu paies maintenant : **'+money(data.amount)+'** par '+payLabel(payment)+'\n• Reste sur cet achat : '+money(achat.reste-num(data.amount))+'\n• Total que tu lui dois après : '+money(totalSup-num(data.amount));
+ var summary='🏭 **Je saisis ce paiement fournisseur**\n• Fournisseur : **'+achat.fournisseur+'**\n• Achat : '+achat.label+'\n• Tu paies maintenant : **'+money(data.amount)+'** par '+payLabel(payment)+'\n• Reste sur cet achat : '+money(achat.reste-num(data.amount))+'\n• Total que tu lui dois après : '+money(totalSup-num(data.amount));
  return proposalResult('paySupplier','payFournisseur',body,data,summary);
 }
 function parsePaySupplierAction(q,raw){
@@ -9404,7 +9406,7 @@ function buildStockFix(data){
  var big=Math.abs(delta)>=10&&before>0&&Math.abs(delta)/before>0.5;
  var body={id:product.id,delta:delta};
  data.label=productLabel(product);data.before=before;data.delta=delta;
- var summary='🧮 **Je prépare cette correction de stock**\n• Produit : **'+productLabel(product)+'**\n• WAARI disait : '+qty(before)+' '+(product.unit||'pièce')+'\n• Tu as compté : **'+qty(real)+'**\n• Écart : '+(delta>0?'+':'')+qty(delta)+(big?'\n\n⚠️ Gros écart : recompte encore une fois avant de confirmer. Une erreur de comptage fausse tout le stock.':'');
+ var summary='🧮 **Je saisis cette correction de stock**\n• Produit : **'+productLabel(product)+'**\n• WAARI disait : '+qty(before)+' '+(product.unit||'pièce')+'\n• Tu as compté : **'+qty(real)+'**\n• Écart : '+(delta>0?'+':'')+qty(delta)+(big?'\n\n⚠️ Gros écart : recompte encore une fois avant de confirmer. Une erreur de comptage fausse tout le stock.':'');
  return proposalResult('stockFix','adjustStock',body,data,summary);
 }
 function parseStockFixAction(q,raw){
@@ -9446,29 +9448,29 @@ function expertCheckAnswer(){
    Priorite : choix de la personne > langue de sa phrase > reglage WAARI
    > langue du telephone > langue du pays > francais en dernier recours. */
 var AI_LANG_ROWS=[
-['fr','Français','fr-FR','Bonjour','Choisis ta langue','D’accord, je te parle en français.','Guide-moi','Je prépare, tu confirmes, WAARI enregistre.','Étape 1 : ajoute ton premier produit, avec prix d’achat et prix de vente.','Ta boutique est prête. On avance une étape à la fois.','Produits bientôt finis : {n}','Dettes clients ouvertes : {n}','j’ai vendu 2 riz, espèces','transport 2 000','Awa me doit 15 000','Oui, enregistrer','Corriger','Annuler','Écouter','Copier','Ne partage jamais ton mot de passe ici.'],
-['en','English','en-US','Hello','Choose your language','OK, I will speak English with you.','Guide me','I prepare, you confirm, WAARI saves.','Step 1: add your first product, with buying price and selling price.','Your shop is ready. We go one step at a time.','Products running low: {n}','Open customer debts: {n}','I sold 2 rice, cash','transport 2000','Awa owes me 15000','Yes, save','Correct','Cancel','Listen','Copy','Never share your password here.'],
-['ar','العربية','ar-EG','مرحباً','اختر لغتك','حسناً، سأتكلم معك بالعربية.','ساعدني خطوة بخطوة','أنا أجهّز، أنت تؤكد، WAARI يسجّل.','الخطوة 1: أضف أول منتج، مع سعر الشراء وسعر البيع.','متجرك جاهز. نتقدم خطوة بخطوة.','منتجات قليلة في المخزون: {n}','ديون الزبائن المفتوحة: {n}','بعت 2 أرز نقداً','نقل 2000','Awa مدينة لي بـ 15000','نعم، سجّل','تصحيح','إلغاء','استمع','نسخ','لا تشارك كلمة المرور هنا أبداً.'],
-['zh','中文','zh-CN','你好','选择你的语言','好的，我用中文和你说话。','一步步帮我','我准备，你确认，WAARI 保存。','第1步：添加第一个产品，写进价和售价。','你的商店已准备好。我们一步一步来。','库存低的产品：{n}','未还的客户欠款：{n}','我卖了2袋米，现金','交通 2000','Awa 欠我 15000','是，保存','修改','取消','听','复制','不要在这里分享你的密码。'],
-['es','Español','es-ES','Hola','Elige tu idioma','De acuerdo, te hablo en español.','Guíame','Yo preparo, tú confirmas, WAARI guarda.','Paso 1: añade tu primer producto, con precio de compra y precio de venta.','Tu tienda está lista. Vamos paso a paso.','Productos casi terminados: {n}','Deudas de clientes abiertas: {n}','vendí 2 arroz, efectivo','transporte 2000','Awa me debe 15000','Sí, guardar','Corregir','Cancelar','Escuchar','Copiar','Nunca compartas tu contraseña aquí.'],
-['pt','Português','pt-PT','Olá','Escolhe a tua língua','Está bem, falo contigo em português.','Ajuda-me passo a passo','Eu preparo, tu confirmas, WAARI guarda.','Passo 1: adiciona o teu primeiro produto, com preço de compra e preço de venda.','A tua loja está pronta. Vamos passo a passo.','Produtos quase a acabar: {n}','Dívidas de clientes abertas: {n}','vendi 2 arroz, dinheiro','transporte 2000','Awa deve-me 15000','Sim, guardar','Corrigir','Cancelar','Ouvir','Copiar','Nunca partilhes a tua palavra-passe aqui.'],
-['hi','हिन्दी','hi-IN','नमस्ते','अपनी भाषा चुनो','ठीक है, मैं तुमसे हिन्दी में बात करूँगा।','धीरे-धीरे मदद करो','मैं तैयार करता हूँ, तुम पुष्टि करो, WAARI सेव करता है।','चरण 1: अपना पहला उत्पाद जोड़ो, खरीद मूल्य और बिक्री मूल्य के साथ।','तुम्हारी दुकान तैयार है। हम एक-एक कदम चलते हैं।','खत्म होने वाले उत्पाद: {n}','ग्राहकों का खुला उधार: {n}','मैंने 2 चावल बेचा, नकद','परिवहन 2000','Awa को मुझे 15000 देने हैं','हाँ, सेव करो','सुधारो','रद्द करो','सुनो','कॉपी','यहाँ अपना पासवर्ड कभी मत बताओ।'],
-['sw','Kiswahili','sw-KE','Jambo','Chagua lugha yako','Sawa, nitazungumza nawe kwa Kiswahili.','Nisaidie hatua kwa hatua','Mimi naandaa, wewe unathibitisha, WAARI inahifadhi.','Hatua ya 1: ongeza bidhaa yako ya kwanza, na bei ya kununua na bei ya kuuza.','Duka lako liko tayari. Tunaenda hatua moja moja.','Bidhaa zinazoisha: {n}','Madeni ya wateja: {n}','nimeuza mchele 2, taslimu','usafiri 2000','Awa ana deni langu 15000','Ndiyo, hifadhi','Rekebisha','Ghairi','Sikiliza','Nakili','Usishiriki nenosiri lako hapa kamwe.'],
-['ha','Hausa','ha-NG','Sannu','Zaɓi harshenka','To, zan yi magana da kai da Hausa.','Taimaka mini a hankali','Ni zan shirya, kai ka tabbatar, WAARI ya adana.','Mataki na 1: ƙara kayanka na farko, da farashin saya da farashin sayarwa.','Shagonka ya shiga shiri. Za mu tafi mataki-mataki.','Kaya masu ƙarewa: {n}','Bashin abokan ciniki: {n}','na sayar da shinkafa 2, tsabar kuɗi','sufuri 2000','Awa tana bina bashin 15000','Ee, adana','Gyara','Soke','Saurara','Kwafi','Kada ka faɗi kalmar sirrinka a nan.'],
-['bm','Bamanankan','bm-ML','Aw ni ce','I ka kan sugandi','Awo, ne bɛ kuma i fɛ bamanankan na.','I dɛmɛ n na dɔɔnin dɔɔnin','Ne bɛ labɛn, i bɛ sɔn, WAARI bɛ sɛbɛn.','Fɔlɔ: i ka fɛn fɔlɔ fara a kan, sanni sɔngɔ ni feere sɔngɔ.','I ka sugu labɛnna. An bɛ taa dɔɔnin dɔɔnin.','Fɛn minnu banna ka surun: {n}','Juru minnu ma sara: {n}','n ye malo 2 feere, wari la','taama 2000','Awa ka juru 15000 bɛ ne la','Awo, sɛbɛn','Yɛlɛma','Bila','Lamɛn','Kopi','I kana i ka gundo kuma fɔ yan abada.'],
-['wo','Wolof','wo-SN','Salaam maalekum','Tànn sa làkk','Waaw, dinaa wax ak yaw ci wolof.','Dimbali ma ndànk ndànk','Maa ngi waajal, yaw nga nangu, WAARI dina bind.','Bu jëkk: yokk sa produit bu jëkk, ak prix achat ak prix vente.','Sa boutique pare na. Dinañu dem ndànk ndànk.','Produit yu néew ci stock: {n}','Bor yu ñu war a fay: {n}','jaay naa 2 ceeb, xaalis','transport 2000','Awa am na bor 15000 ci man','Waaw, bind','Soppi','Bañ','Déglu','Kopi','Bul wax sa mot de passe fii mukk.'],
-['yo','Yorùbá','yo-NG','Bawo','Yan ede rẹ','O dara, emi yoo ba ọ sọrọ ni Yorùbá.','Ran mi lọwọ diẹdiẹ','Emi yoo mura, iwọ yoo jẹrisi, WAARI yoo fi pamọ.','Igbesẹ 1: fi ọja akọkọ rẹ kun, pẹlu owo rira ati owo tita.','Ile itaja rẹ ti ṣetan. A lọ ni igbesẹ kan kan.','Ọja ti o fẹrẹ tan: {n}','Gbese alabara ti o ṣi: {n}','mo ta iresi 2, owo','transport 2000','Awa jẹ mi ni gbese 15000','Bẹẹni, fi pamọ','Ṣatunṣe','Fagilee','Gbọ','Daakọ','Ma ṣe sọ ọrọ igbaniwọle rẹ nibi rara.'],
-['ig','Igbo','ig-NG','Ndeewo','Họrọ asụsụ gị','Ọ dị mma, m ga-agwa gị okwu n’Igbo.','Nyere m aka nwayọọ nwayọọ','M ga-akwadebe, ị ga-ekwenye, WAARI ga-echekwa.','Nzọụkwụ 1: tinye ngwaahịa mbụ gị, na ọnụ ahịa ịzụta na ọnụ ahịa ire.','Ụlọ ahịa gị dị njikere. Anyị na-aga nzọụkwụ otu otu.','Ngwaahịa na-agwụ: {n}','Ụgwọ ndị ahịa mepere: {n}','erere m osikapa 2, ego','transport 2000','Awa ji m ụgwọ 15000','Ee, chekwaa','Mezie','Kagbuo','Gee ntị','Detuo','Ekwula paswọọdụ gị ebe a ma ọlị.'],
-['am','አማርኛ','am-ET','ሰላም','ቋንቋህን ምረጥ','እሺ፣ በአማርኛ እነጋገርሃለሁ።','ቀስ በቀስ እርዳኝ','እኔ አዘጋጃለሁ፣ አንተ ታረጋግጣለህ፣ WAARI ይቆጥባል።','ደረጃ 1: የመጀመሪያ ምርትህን ጨምር፣ የግዢ ዋጋ እና የሽያጭ ዋጋ ጋር።','ሱቅህ ዝግጁ ነው። አንድ በአንድ እንሄዳለን።','ሊያልቁ የቀሩ ምርቶች: {n}','ያልተከፈለ የደንበኛ ዕዳ: {n}','2 ሩዝ ሸጫለሁ፣ ጥሬ ገንዘብ','ትራንስፖርት 2000','Awa 15000 ይበድራኛል','አዎ፣ አስቀምጥ','አርም','ሰርዝ','አዳምጥ','ቅዳ','የይለፍ ቃልህን እዚህ በፍጹም አትናገር።'],
-['ur','اردو','ur-PK','السلام علیکم','اپنی زبان چنیں','ٹھیک ہے، میں آپ سے اردو میں بات کروں گا۔','آہستہ آہستہ مدد کریں','میں تیار کرتا ہوں، آپ تصدیق کریں، WAARI محفوظ کرتا ہے۔','مرحلہ 1: اپنی پہلی چیز شامل کریں، خرید قیمت اور فروخت قیمت کے ساتھ۔','آپ کی دکان تیار ہے۔ ہم قدم بہ قدم چلتے ہیں۔','ختم ہونے والی چیزیں: {n}','گاہکوں کا کھلا ادھار: {n}','میں نے 2 چاول بیچے، نقد','نقل و حمل 2000','Awa نے مجھے 15000 دینے ہیں','ہاں، محفوظ کریں','درست کریں','منسوخ کریں','سنیں','نقل کریں','یہاں اپنا پاس ورڈ کبھی نہ بتائیں۔'],
-['bn','বাংলা','bn-BD','আসসালামু আলাইকুম','তোমার ভাষা বেছে নাও','ঠিক আছে, আমি তোমার সাথে বাংলায় কথা বলব।','ধীরে ধীরে সাহায্য করো','আমি তৈরি করি, তুমি নিশ্চিত করো, WAARI সংরক্ষণ করে।','ধাপ 1: তোমার প্রথম পণ্য যোগ করো, কেনা দাম আর বিক্রির দামসহ।','তোমার দোকান তৈরি। আমরা এক ধাপ এক ধাপ যাই।','শেষ হয়ে আসা পণ্য: {n}','গ্রাহকের খোলা বাকি: {n}','আমি 2 চাল বিক্রি করেছি, নগদ','পরিবহন 2000','Awa আমার কাছে 15000 পাওনা','হ্যাঁ, সংরক্ষণ করো','ঠিক করো','বাতিল করো','শোনো','কপি করো','এখানে তোমার পাসওয়ার্ড কখনো বলো না।'],
-['id','Bahasa Indonesia','id-ID','Halo','Pilih bahasamu','Baik, saya bicara denganmu dalam Bahasa Indonesia.','Bantu saya pelan-pelan','Saya siapkan, kamu konfirmasi, WAARI menyimpan.','Langkah 1: tambah produk pertamamu, dengan harga beli dan harga jual.','Tokomu siap. Kita jalan selangkah demi selangkah.','Produk hampir habis: {n}','Utang pelanggan terbuka: {n}','saya jual 2 beras, tunai','transport 2000','Awa berutang 15000 padaku','Ya, simpan','Perbaiki','Batal','Dengar','Salin','Jangan pernah sebut kata sandimu di sini.'],
-['tr','Türkçe','tr-TR','Merhaba','Dilini seç','Tamam, seninle Türkçe konuşacağım.','Bana yavaş yavaş yardım et','Ben hazırlarım, sen onaylarsın, WAARI kaydeder.','Adım 1: ilk ürününü ekle, alış fiyatı ve satış fiyatıyla.','Dükkanın hazır. Adım adım gidiyoruz.','Bitmek üzere olan ürünler: {n}','Açık müşteri borçları: {n}','2 pirinç sattım, nakit','ulaşım 2000','Awa bana 15000 borçlu','Evet, kaydet','Düzelt','İptal','Dinle','Kopyala','Şifreni burada asla söyleme.'],
-['de','Deutsch','de-DE','Hallo','Wähle deine Sprache','Gut, ich spreche Deutsch mit dir.','Führe mich Schritt für Schritt','Ich bereite vor, du bestätigst, WAARI speichert.','Schritt 1: Füge dein erstes Produkt hinzu, mit Einkaufspreis und Verkaufspreis.','Dein Laden ist bereit. Wir gehen Schritt für Schritt.','Produkte fast leer: {n}','Offene Kundenschulden: {n}','ich habe 2 Reis verkauft, bar','Transport 2000','Awa schuldet mir 15000','Ja, speichern','Korrigieren','Abbrechen','Anhören','Kopieren','Teile hier niemals dein Passwort.'],
-['it','Italiano','it-IT','Ciao','Scegli la tua lingua','Va bene, ti parlo in italiano.','Guidami passo dopo passo','Io preparo, tu confermi, WAARI salva.','Passo 1: aggiungi il tuo primo prodotto, con prezzo di acquisto e prezzo di vendita.','Il tuo negozio è pronto. Andiamo passo dopo passo.','Prodotti quasi finiti: {n}','Debiti dei clienti aperti: {n}','ho venduto 2 riso, contanti','trasporto 2000','Awa mi deve 15000','Sì, salva','Correggi','Annulla','Ascolta','Copia','Non condividere mai la tua password qui.'],
-['ja','日本語','ja-JP','こんにちは','言語を選んでください','わかりました。日本語で話します。','一歩ずつ助けて','私が準備し、あなたが確認し、WAARIが保存します。','ステップ1：最初の商品を追加してください。仕入れ価格と販売価格も入れてください。','お店の準備ができました。一歩ずつ進みましょう。','在庫が少ない商品：{n}','未払いの顧客の借金：{n}','米を2つ売りました、現金','交通費 2000','Awaは私に15000の借りがあります','はい、保存','修正','キャンセル','聞く','コピー','ここでパスワードを絶対に教えないでください。'],
-['ko','한국어','ko-KR','안녕하세요','언어를 선택하세요','좋아요, 한국어로 말할게요.','단계별로 도와주세요','제가 준비하고, 당신이 확인하면, WAARI가 저장합니다.','1단계: 첫 상품을 추가하세요. 구매 가격과 판매 가격도 넣으세요.','가게가 준비됐어요. 한 단계씩 가요.','재고가 적은 상품: {n}','아직 받지 못한 고객 외상: {n}','쌀 2개를 팔았어요, 현금','교통비 2000','Awa가 저에게 15000을 빚졌어요','네, 저장','수정','취소','듣기','복사','여기서 비밀번호를 절대 알려주지 마세요.'],
-['ru','Русский','ru-RU','Здравствуйте','Выбери свой язык','Хорошо, я буду говорить с тобой по-русски.','Помоги мне шаг за шагом','Я готовлю, ты подтверждаешь, WAARI сохраняет.','Шаг 1: добавь первый товар, с ценой покупки и ценой продажи.','Твой магазин готов. Идём шаг за шагом.','Товары заканчиваются: {n}','Открытые долги клиентов: {n}','я продал 2 риса, наличные','транспорт 2000','Awa должна мне 15000','Да, сохранить','Исправить','Отмена','Слушать','Копировать','Никогда не пиши здесь свой пароль.']
+['fr','Français','fr-FR','Bonjour','Choisis ta langue','D’accord, je te parle en français.','Guide-moi','Tu parles, je saisis directement dans WAARI. Si je me trompe, dis « annule ».','Étape 1 : ajoute ton premier produit, avec prix d’achat et prix de vente.','Ta boutique est prête. On avance une étape à la fois.','Produits bientôt finis : {n}','Dettes clients ouvertes : {n}','j’ai vendu 2 riz, espèces','transport 2 000','Awa me doit 15 000','Oui, enregistrer','Corriger','Annuler','Écouter','Copier','Ne partage jamais ton mot de passe ici.'],
+['en','English','en-US','Hello','Choose your language','OK, I will speak English with you.','Guide me','You speak, I enter it directly in WAARI. If I make a mistake, say “cancel”.','Step 1: add your first product, with buying price and selling price.','Your shop is ready. We go one step at a time.','Products running low: {n}','Open customer debts: {n}','I sold 2 rice, cash','transport 2000','Awa owes me 15000','Yes, save','Correct','Cancel','Listen','Copy','Never share your password here.'],
+['ar','العربية','ar-EG','مرحباً','اختر لغتك','حسناً، سأتكلم معك بالعربية.','ساعدني خطوة بخطوة','أنت تتكلم، وأنا أسجّل مباشرة في WAARI. إذا أخطأت، قل «إلغاء».','الخطوة 1: أضف أول منتج، مع سعر الشراء وسعر البيع.','متجرك جاهز. نتقدم خطوة بخطوة.','منتجات قليلة في المخزون: {n}','ديون الزبائن المفتوحة: {n}','بعت 2 أرز نقداً','نقل 2000','Awa مدينة لي بـ 15000','نعم، سجّل','تصحيح','إلغاء','استمع','نسخ','لا تشارك كلمة المرور هنا أبداً.'],
+['zh','中文','zh-CN','你好','选择你的语言','好的，我用中文和你说话。','一步步帮我','你说话，我直接录入 WAARI。如果我错了，说“取消”。','第1步：添加第一个产品，写进价和售价。','你的商店已准备好。我们一步一步来。','库存低的产品：{n}','未还的客户欠款：{n}','我卖了2袋米，现金','交通 2000','Awa 欠我 15000','是，保存','修改','取消','听','复制','不要在这里分享你的密码。'],
+['es','Español','es-ES','Hola','Elige tu idioma','De acuerdo, te hablo en español.','Guíame','Tú hablas, yo lo registro directamente en WAARI. Si me equivoco, di «cancela».','Paso 1: añade tu primer producto, con precio de compra y precio de venta.','Tu tienda está lista. Vamos paso a paso.','Productos casi terminados: {n}','Deudas de clientes abiertas: {n}','vendí 2 arroz, efectivo','transporte 2000','Awa me debe 15000','Sí, guardar','Corregir','Cancelar','Escuchar','Copiar','Nunca compartas tu contraseña aquí.'],
+['pt','Português','pt-PT','Olá','Escolhe a tua língua','Está bem, falo contigo em português.','Ajuda-me passo a passo','Tu falas, eu registo diretamente no WAARI. Se eu errar, diz «cancela».','Passo 1: adiciona o teu primeiro produto, com preço de compra e preço de venda.','A tua loja está pronta. Vamos passo a passo.','Produtos quase a acabar: {n}','Dívidas de clientes abertas: {n}','vendi 2 arroz, dinheiro','transporte 2000','Awa deve-me 15000','Sim, guardar','Corrigir','Cancelar','Ouvir','Copiar','Nunca partilhes a tua palavra-passe aqui.'],
+['hi','हिन्दी','hi-IN','नमस्ते','अपनी भाषा चुनो','ठीक है, मैं तुमसे हिन्दी में बात करूँगा।','धीरे-धीरे मदद करो','तुम बोलो, मैं WAARI में सीधे दर्ज करता हूँ। गलती हो तो «रद्द» कहो।','चरण 1: अपना पहला उत्पाद जोड़ो, खरीद मूल्य और बिक्री मूल्य के साथ।','तुम्हारी दुकान तैयार है। हम एक-एक कदम चलते हैं।','खत्म होने वाले उत्पाद: {n}','ग्राहकों का खुला उधार: {n}','मैंने 2 चावल बेचा, नकद','परिवहन 2000','Awa को मुझे 15000 देने हैं','हाँ, सेव करो','सुधारो','रद्द करो','सुनो','कॉपी','यहाँ अपना पासवर्ड कभी मत बताओ।'],
+['sw','Kiswahili','sw-KE','Jambo','Chagua lugha yako','Sawa, nitazungumza nawe kwa Kiswahili.','Nisaidie hatua kwa hatua','Wewe sema, mimi naingiza moja kwa moja WAARI. Nikikosea, sema “ghairi”.','Hatua ya 1: ongeza bidhaa yako ya kwanza, na bei ya kununua na bei ya kuuza.','Duka lako liko tayari. Tunaenda hatua moja moja.','Bidhaa zinazoisha: {n}','Madeni ya wateja: {n}','nimeuza mchele 2, taslimu','usafiri 2000','Awa ana deni langu 15000','Ndiyo, hifadhi','Rekebisha','Ghairi','Sikiliza','Nakili','Usishiriki nenosiri lako hapa kamwe.'],
+['ha','Hausa','ha-NG','Sannu','Zaɓi harshenka','To, zan yi magana da kai da Hausa.','Taimaka mini a hankali','Kai ka yi magana, ni zan saka kai tsaye a WAARI. Idan na yi kuskure, ce “soke”.','Mataki na 1: ƙara kayanka na farko, da farashin saya da farashin sayarwa.','Shagonka ya shiga shiri. Za mu tafi mataki-mataki.','Kaya masu ƙarewa: {n}','Bashin abokan ciniki: {n}','na sayar da shinkafa 2, tsabar kuɗi','sufuri 2000','Awa tana bina bashin 15000','Ee, adana','Gyara','Soke','Saurara','Kwafi','Kada ka faɗi kalmar sirrinka a nan.'],
+['bm','Bamanankan','bm-ML','Aw ni ce','I ka kan sugandi','Awo, ne bɛ kuma i fɛ bamanankan na.','I dɛmɛ n na dɔɔnin dɔɔnin','I bɛ kuma, ne bɛ sɛbɛn WAARI la k’a ɲɛsin. Ni ne filila, i k’a fɔ « bila ».','Fɔlɔ: i ka fɛn fɔlɔ fara a kan, sanni sɔngɔ ni feere sɔngɔ.','I ka sugu labɛnna. An bɛ taa dɔɔnin dɔɔnin.','Fɛn minnu banna ka surun: {n}','Juru minnu ma sara: {n}','n ye malo 2 feere, wari la','taama 2000','Awa ka juru 15000 bɛ ne la','Awo, sɛbɛn','Yɛlɛma','Bila','Lamɛn','Kopi','I kana i ka gundo kuma fɔ yan abada.'],
+['wo','Wolof','wo-SN','Salaam maalekum','Tànn sa làkk','Waaw, dinaa wax ak yaw ci wolof.','Dimbali ma ndànk ndànk','Yaw wax, man bind ci WAARI directement. Su ma juumée, waxal « bañ ».','Bu jëkk: yokk sa produit bu jëkk, ak prix achat ak prix vente.','Sa boutique pare na. Dinañu dem ndànk ndànk.','Produit yu néew ci stock: {n}','Bor yu ñu war a fay: {n}','jaay naa 2 ceeb, xaalis','transport 2000','Awa am na bor 15000 ci man','Waaw, bind','Soppi','Bañ','Déglu','Kopi','Bul wax sa mot de passe fii mukk.'],
+['yo','Yorùbá','yo-NG','Bawo','Yan ede rẹ','O dara, emi yoo ba ọ sọrọ ni Yorùbá.','Ran mi lọwọ diẹdiẹ','Iwọ sọrọ, emi yoo fi sinu WAARI taara. Ti mo ba ṣe aṣiṣe, sọ “fagilee”.','Igbesẹ 1: fi ọja akọkọ rẹ kun, pẹlu owo rira ati owo tita.','Ile itaja rẹ ti ṣetan. A lọ ni igbesẹ kan kan.','Ọja ti o fẹrẹ tan: {n}','Gbese alabara ti o ṣi: {n}','mo ta iresi 2, owo','transport 2000','Awa jẹ mi ni gbese 15000','Bẹẹni, fi pamọ','Ṣatunṣe','Fagilee','Gbọ','Daakọ','Ma ṣe sọ ọrọ igbaniwọle rẹ nibi rara.'],
+['ig','Igbo','ig-NG','Ndeewo','Họrọ asụsụ gị','Ọ dị mma, m ga-agwa gị okwu n’Igbo.','Nyere m aka nwayọọ nwayọọ','Ị kwuo, m ga-etinye ya ozugbo na WAARI. Ọ bụrụ na m mejọrọ, kwuo “kagbuo”.','Nzọụkwụ 1: tinye ngwaahịa mbụ gị, na ọnụ ahịa ịzụta na ọnụ ahịa ire.','Ụlọ ahịa gị dị njikere. Anyị na-aga nzọụkwụ otu otu.','Ngwaahịa na-agwụ: {n}','Ụgwọ ndị ahịa mepere: {n}','erere m osikapa 2, ego','transport 2000','Awa ji m ụgwọ 15000','Ee, chekwaa','Mezie','Kagbuo','Gee ntị','Detuo','Ekwula paswọọdụ gị ebe a ma ọlị.'],
+['am','አማርኛ','am-ET','ሰላም','ቋንቋህን ምረጥ','እሺ፣ በአማርኛ እነጋገርሃለሁ።','ቀስ በቀስ እርዳኝ','አንተ ተናገር፣ እኔ በቀጥታ ወደ WAARI አስገባለሁ። ከተሳሳትኩ «ሰርዝ» በል።','ደረጃ 1: የመጀመሪያ ምርትህን ጨምር፣ የግዢ ዋጋ እና የሽያጭ ዋጋ ጋር።','ሱቅህ ዝግጁ ነው። አንድ በአንድ እንሄዳለን።','ሊያልቁ የቀሩ ምርቶች: {n}','ያልተከፈለ የደንበኛ ዕዳ: {n}','2 ሩዝ ሸጫለሁ፣ ጥሬ ገንዘብ','ትራንስፖርት 2000','Awa 15000 ይበድራኛል','አዎ፣ አስቀምጥ','አርም','ሰርዝ','አዳምጥ','ቅዳ','የይለፍ ቃልህን እዚህ በፍጹም አትናገር።'],
+['ur','اردو','ur-PK','السلام علیکم','اپنی زبان چنیں','ٹھیک ہے، میں آپ سے اردو میں بات کروں گا۔','آہستہ آہستہ مدد کریں','آپ بولیں، میں WAARI میں براہ راست درج کرتا ہوں۔ غلطی ہو تو «منسوخ» کہیں۔','مرحلہ 1: اپنی پہلی چیز شامل کریں، خرید قیمت اور فروخت قیمت کے ساتھ۔','آپ کی دکان تیار ہے۔ ہم قدم بہ قدم چلتے ہیں۔','ختم ہونے والی چیزیں: {n}','گاہکوں کا کھلا ادھار: {n}','میں نے 2 چاول بیچے، نقد','نقل و حمل 2000','Awa نے مجھے 15000 دینے ہیں','ہاں، محفوظ کریں','درست کریں','منسوخ کریں','سنیں','نقل کریں','یہاں اپنا پاس ورڈ کبھی نہ بتائیں۔'],
+['bn','বাংলা','bn-BD','আসসালামু আলাইকুম','তোমার ভাষা বেছে নাও','ঠিক আছে, আমি তোমার সাথে বাংলায় কথা বলব।','ধীরে ধীরে সাহায্য করো','তুমি বলো, আমি WAARI-তে সরাসরি লিখি। ভুল হলে «বাতিল» বলো।','ধাপ 1: তোমার প্রথম পণ্য যোগ করো, কেনা দাম আর বিক্রির দামসহ।','তোমার দোকান তৈরি। আমরা এক ধাপ এক ধাপ যাই।','শেষ হয়ে আসা পণ্য: {n}','গ্রাহকের খোলা বাকি: {n}','আমি 2 চাল বিক্রি করেছি, নগদ','পরিবহন 2000','Awa আমার কাছে 15000 পাওনা','হ্যাঁ, সংরক্ষণ করো','ঠিক করো','বাতিল করো','শোনো','কপি করো','এখানে তোমার পাসওয়ার্ড কখনো বলো না।'],
+['id','Bahasa Indonesia','id-ID','Halo','Pilih bahasamu','Baik, saya bicara denganmu dalam Bahasa Indonesia.','Bantu saya pelan-pelan','Kamu bicara, saya masukkan langsung ke WAARI. Kalau saya salah, bilang “batal”.','Langkah 1: tambah produk pertamamu, dengan harga beli dan harga jual.','Tokomu siap. Kita jalan selangkah demi selangkah.','Produk hampir habis: {n}','Utang pelanggan terbuka: {n}','saya jual 2 beras, tunai','transport 2000','Awa berutang 15000 padaku','Ya, simpan','Perbaiki','Batal','Dengar','Salin','Jangan pernah sebut kata sandimu di sini.'],
+['tr','Türkçe','tr-TR','Merhaba','Dilini seç','Tamam, seninle Türkçe konuşacağım.','Bana yavaş yavaş yardım et','Sen konuş, ben doğrudan WAARI uygulamasına girerim. Yanılırsam “iptal” de.','Adım 1: ilk ürününü ekle, alış fiyatı ve satış fiyatıyla.','Dükkanın hazır. Adım adım gidiyoruz.','Bitmek üzere olan ürünler: {n}','Açık müşteri borçları: {n}','2 pirinç sattım, nakit','ulaşım 2000','Awa bana 15000 borçlu','Evet, kaydet','Düzelt','İptal','Dinle','Kopyala','Şifreni burada asla söyleme.'],
+['de','Deutsch','de-DE','Hallo','Wähle deine Sprache','Gut, ich spreche Deutsch mit dir.','Führe mich Schritt für Schritt','Du sprichst, ich trage es direkt in WAARI ein. Wenn ich mich irre, sag „Abbrechen“.','Schritt 1: Füge dein erstes Produkt hinzu, mit Einkaufspreis und Verkaufspreis.','Dein Laden ist bereit. Wir gehen Schritt für Schritt.','Produkte fast leer: {n}','Offene Kundenschulden: {n}','ich habe 2 Reis verkauft, bar','Transport 2000','Awa schuldet mir 15000','Ja, speichern','Korrigieren','Abbrechen','Anhören','Kopieren','Teile hier niemals dein Passwort.'],
+['it','Italiano','it-IT','Ciao','Scegli la tua lingua','Va bene, ti parlo in italiano.','Guidami passo dopo passo','Tu parli, io lo inserisco direttamente in WAARI. Se sbaglio, di’ «annulla».','Passo 1: aggiungi il tuo primo prodotto, con prezzo di acquisto e prezzo di vendita.','Il tuo negozio è pronto. Andiamo passo dopo passo.','Prodotti quasi finiti: {n}','Debiti dei clienti aperti: {n}','ho venduto 2 riso, contanti','trasporto 2000','Awa mi deve 15000','Sì, salva','Correggi','Annulla','Ascolta','Copia','Non condividere mai la tua password qui.'],
+['ja','日本語','ja-JP','こんにちは','言語を選んでください','わかりました。日本語で話します。','一歩ずつ助けて','あなたが話すと、私がWAARIに直接入力します。間違えたら「キャンセル」と言ってください。','ステップ1：最初の商品を追加してください。仕入れ価格と販売価格も入れてください。','お店の準備ができました。一歩ずつ進みましょう。','在庫が少ない商品：{n}','未払いの顧客の借金：{n}','米を2つ売りました、現金','交通費 2000','Awaは私に15000の借りがあります','はい、保存','修正','キャンセル','聞く','コピー','ここでパスワードを絶対に教えないでください。'],
+['ko','한국어','ko-KR','안녕하세요','언어를 선택하세요','좋아요, 한국어로 말할게요.','단계별로 도와주세요','말씀하시면 제가 WAARI에 바로 입력합니다. 틀리면 “취소”라고 하세요.','1단계: 첫 상품을 추가하세요. 구매 가격과 판매 가격도 넣으세요.','가게가 준비됐어요. 한 단계씩 가요.','재고가 적은 상품: {n}','아직 받지 못한 고객 외상: {n}','쌀 2개를 팔았어요, 현금','교통비 2000','Awa가 저에게 15000을 빚졌어요','네, 저장','수정','취소','듣기','복사','여기서 비밀번호를 절대 알려주지 마세요.'],
+['ru','Русский','ru-RU','Здравствуйте','Выбери свой язык','Хорошо, я буду говорить с тобой по-русски.','Помоги мне шаг за шагом','Ты говоришь, я вношу прямо в WAARI. Если ошибусь, скажи «отмена».','Шаг 1: добавь первый товар, с ценой покупки и ценой продажи.','Твой магазин готов. Идём шаг за шагом.','Товары заканчиваются: {n}','Открытые долги клиентов: {n}','я продал 2 риса, наличные','транспорт 2000','Awa должна мне 15000','Да, сохранить','Исправить','Отмена','Слушать','Копировать','Никогда не пиши здесь свой пароль.']
 ];
 function aiLangInfo(code){
  var row=null;
@@ -9599,7 +9601,7 @@ function capabilitiesWorldAnswer(code){
 function aiWelcomeText(prenom){
  var code=currentAiLang(),L=aiLangInfo(code);
  if(code==='fr'){
-  return greetingWord()+(prenom?' '+prenom:'')+' 👋 Je suis ton assistant WAARI.\n\nÉcris comme tu parles, même avec des fautes. Je peux analyser ta boutique et préparer tes enregistrements : « j’ai vendu 2 riz, espèces », « transport 2 000 », « Awa me doit 15 000 ».\n\nJe prépare, tu confirmes, WAARI enregistre.\n\n🌍 Autre langue ? Touche « Langue / Language ».\n\n⚠️ Ne partage jamais ton mot de passe ici.';
+  return greetingWord()+(prenom?' '+prenom:'')+' 👋 Je suis ton assistant WAARI.\n\nÉcris comme tu parles, même avec des fautes. Je peux analyser ta boutique et saisir directement dans WAARI : « j’ai vendu 2 riz, espèces », « transport 2 000 », « Awa me doit 15 000 ».\n\nTu parles, je saisis directement dans WAARI. Si je me trompe, dis « annule ».\n\n🌍 Autre langue ? Touche « Langue / Language ».\n\n⚠️ Ne partage jamais ton mot de passe ici.';
  }
  return L.hello+(prenom?' '+prenom:'')+' 👋 WAARI.\n\n« '+L.exSale+' »\n« '+L.exExpense+' »\n« '+L.exDebt+' »\n\n'+L.confirm+'\n\n🌍 '+L.choose+' : « langue / language »\n\n⚠️ '+L.warn;
 }
@@ -9620,6 +9622,15 @@ function isCorrectAnswer(q,raw){
  if(/^(corriger|correct|corregir|corrigir|rekebisha|gyara|soppi|yelema|satunse|mezie|perbaiki|duzelt)$/.test(q))return true;
  return /^(تصحيح|修改|सुधारो|ঠিক করো|አርም|درست کریں|исправить)$/.test(String(raw||'').trim());
 }
+async function applyAppLanguage(code){
+ if(actorRole()==='vendeur')return{vendeur:true};
+ var cur='';try{cur=((state().settings||{}).premium||{}).language||''}catch(e){}
+ if(cur===code)return{already:true};
+ await apiWrite('savePremiumSettings',{language:code});
+ try{localStorage.setItem('waari_ai_reopen_v1','1')}catch(e){}
+ return{changed:true};
+}
+
 function languageAnswer(q,raw){
  var s=String(raw||'').trim();
  var named=aiLangFromName(q,raw);
@@ -9627,12 +9638,12 @@ function languageAnswer(q,raw){
  var chosen=null;
  if(pickerRecent&&/^[1-8]$/.test(q))chosen=brain.langPickerCodes[Number(q)-1];
  if(!chosen&&/^🌍/.test(s)&&named)chosen=named;
- if(!chosen&&named&&/(parle|reponds|speak|talk|habla|fala|waxal|kuma|zungumza|magana|konus|bicaralah|говори|تكلم|说|बोलो)/.test(q+' '+s.toLowerCase()))chosen=named;
+ if(!chosen&&named&&!/^(comment|pourquoi|how|why|como|por que|porque)\b/.test(q)&&/(change|changer|mets|mettre|passe|passer|veux|veut|parle|reponds|traduis|langue|language|idioma|lingua|lugha|harshe|speak|talk|habla|fala|waxal|kuma|zungumza|magana|konus|bicaralah|говори|تكلم|说|बोलो)/.test(q+' '+s.toLowerCase()))chosen=named;
  if(!chosen&&named&&q.split(/\s+/).length<=2&&!brain.pendingDraft)chosen=named;
  if(chosen){
   setAiLang(chosen,'choice');
   var L=aiLangInfo(chosen);
-  return resultAdv(L.changed+'\n\n'+L.confirm,'langue',[],[L.guideBtn,'🌍 Langue / Language'],{safe:true});
+  return resultAdv(L.changed+'\n\n'+L.confirm,'langue',[],[L.guideBtn,'🌍 Langue / Language'],{safe:true,executeLanguage:chosen});
  }
  if(/(^|\s)(langue|language|idioma|lingua|lugha|harshe|ede|asusu|bahasa|dil)(\s|$)/.test(q)||/^(لغة|اللغة|语言|भाषा|ቋንቋ|زبان|ভাষা|язык)$/.test(s)||/change.*(langue|language)|changer.*langue|autre langue|other language/.test(q)){
   return languagePickerAnswer();
@@ -9786,7 +9797,7 @@ function buildBasket(data){
  if(items.length<2)return buildSale({});
  for(var i=0;i<items.length;i++){
   var p=arr(state(),'products').find(function(x){return String(x.id)===String(items[i].productId)});
-  if(!p)return actionResult('Un produit du panier n’existe plus dans le stock. Réécris la vente, je la prépare proprement.',{followups:['Stock faible ?']});
+  if(!p)return actionResult('Un produit du panier n’existe plus dans le stock. Réécris la vente, je la saisis proprement.',{followups:['Stock faible ?']});
   if(!(items[i].quantity>0)){
    data.missingProductId=p.id;
    return draftResult('basket',data,'basketQty','Panier de **'+items.length+' produits**.\n\n**Combien de '+productLabel(p)+' tu as vendu ?**',['1','2','3','5']);
@@ -9808,6 +9819,7 @@ function buildBasket(data){
  var net=window.__waariRoundMoney(gross-discount);
  data.grossTotal=gross;
  var info=data.paymentInfo;
+ if(info&&info.assumed){info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info}
  if(info&&info.explicit&&!info.needAmounts){
   var paid0=(info.payments||[]).reduce(function(a,x){return a+num(x.amount)},0);
   if(!paid0&&info.methods&&info.methods.length===1&&!info.creditMention){
@@ -9825,7 +9837,8 @@ function buildBasket(data){
   return '• '+qty(it.quantity)+' × '+productLabel(pr)+' = '+money(it.quantity*unit);
  });
  if(!info||!info.explicit){
-  return draftResult('basket',data,'payment','Panier :\n'+lines.join('\n')+'\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
+  if(data.clientName)return draftResult('basket',data,'payment','Panier :\n'+lines.join('\n')+'\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
+  info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info;
  }
  if(info.needAmounts){
   return draftResult('basket',data,'payment','Total du panier : **'+money(net)+'**.\n\nDis-moi les montants, par exemple : « moitié espèces, moitié Orange Money ».',['Moitié espèces, moitié Orange Money','Tout en espèces']);
@@ -9850,7 +9863,7 @@ function buildBasket(data){
  if(info.payments&&info.payments.length)body.payments=info.payments;
  if(num(data.discountPercent)>0)body.discountPercent=num(data.discountPercent);
  else if(discount>0)body.discountAmount=discount;
- var summary='🧺 **Je prépare ce panier de '+items.length+' produits**\n'+lines.join('\n');
+ var summary='🧺 **Je saisis ce panier de '+items.length+' produits**\n'+lines.join('\n');
  if(discount>0)summary+='\n• Remise : -'+money(discount);
  summary+='\n• Total à payer : **'+money(net)+'**\n• Paiement : '+paymentSummary(info,net);
  if(info.credit>0)summary+='\n• Client crédit : '+data.clientName;
@@ -9916,7 +9929,7 @@ function queueNextAction(prefixText){
  remember({actionQueue:queue.length?queue:null,actionQueueDone:done+1});
  var next=parseOneAction(canonical(seg),seg);
  if(!next){
-  return actionResult(prefixText+'\n\nJe n’ai pas compris l’action suivante : « '+seg+' ». Réécris-la seule, je la prépare.',{followups:['Résumé de ma boutique']});
+  return actionResult(prefixText+'\n\nJe n’ai pas compris l’action suivante : « '+seg+' ». Réécris-la seule, je la saisis.',{followups:['Résumé de ma boutique']});
  }
  next.text=prefixText+'\n\n➡️ **Action '+(done+1)+' / '+total+'**\n'+next.text;
  return next;
@@ -9935,7 +9948,7 @@ function parseMultiAction(q,raw){
  remember({actionQueue:segs.slice(1),actionQueueTotal:segs.length,actionQueueDone:1,actionQueueExpiresAt:Date.now()+30*60*1000});
  var first=parseOneAction(canonical(segs[0]),segs[0]);
  if(!first){remember({actionQueue:null,actionQueueTotal:null,actionQueueDone:null,actionQueueExpiresAt:null});return null}
- first.text='🧠 J’ai compris **'+segs.length+' actions**. On les fait **une par une**, tu confirmes chaque fois.\n\n➡️ **Action 1 / '+segs.length+'**\n'+first.text;
+ first.text='🧠 J’ai compris **'+segs.length+' actions**. Je les saisis **toutes, une par une**, directement.\n\n➡️ **Action 1 / '+segs.length+'**\n'+first.text;
  return first;
 }
 
@@ -10022,7 +10035,7 @@ function parseSaleAction(q,raw){
 }
 function parseExpenseAction(q,raw){
  if(/(fournisseur|marchandise|arrivage)/.test(q)&&/(paye|payer|achat)/.test(q)){
-  return actionResult('Pour le fournisseur, je ne veux pas tromper le stock.\n\nÉcris : « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa » ou « j’ai payé fournisseur Moussa 50 000 », je prépare sans tromper le stock.',{actions:['fournisseurs'],followups:['Stock faible ?','Résumé de ma boutique']});
+  return actionResult('Pour le fournisseur, je ne veux pas tromper le stock.\n\nÉcris : « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa » ou « j’ai payé fournisseur Moussa 50 000 », je saisis sans tromper le stock.',{actions:['fournisseurs'],followups:['Stock faible ?','Résumé de ma boutique']});
  }
  var known=['transport','loyer','electricite','carburant','essence','gasoil','repas','nourriture','internet','telephone','recharge','gardien','salaire','nettoyage','reparation','livraison','douane','taxe','impot','assurance','location'];
  var data={};
@@ -10333,8 +10346,45 @@ function undoProposal(){
  if(actorRole()==='vendeur'){
   return actionResult('L’annulation est réservée au patron. Appelle le patron pour annuler cette action.',{followups:['Résumé de ma boutique']});
  }
- return proposalResult('undo',last.endpoint,last.body||{id:last.id},{lastAction:last},'↩️ **Je prépare l’annulation**\n• Action : '+last.label+'\n\nWAARI va revenir en arrière sur cette action.');
+ return proposalResult('undo',last.endpoint,last.body||{id:last.id},{lastAction:last},'↩️ **Je saisis l’annulation**\n• Action : '+last.label+'\n\nWAARI va revenir en arrière sur cette action.');
 }
+function directNavAnswer(q){
+ if(/(comment|pourquoi|combien|quoi faire|faible|bientot fini)/.test(q))return null;
+ var verb=/^(ouvre|ouvrir|affiche|montre|va dans|va sur|va a|aller|emmene|passe a|retourne|reviens|je veux voir|voir|affiche moi|montre moi|ouvre moi)\b/.test(q);
+ var screens=[
+  ['premium:vente',/(vente avancee)/],['premium:rapports',/(rapport)/],['premium:vendeurs',/(vendeur)/],
+  ['premium:journal',/(journal)/],['premium:credit',/(limite.*credit|credit client)/],['premium:commandes',/(commande)/],
+  ['premium:catalogue',/(catalogue)/],['premium:sauvegarde',/(sauvegarde)/],['premium:pays',/(pays|reglage)/],
+  ['premium:ia',/(actions ia)/],['inventaire',/(inventaire)/],['fournisseurs',/(fournisseur)/],
+  ['relances',/(relance)/],['accueil',/(accueil|maison)/],['stock',/(stock)/],
+  ['dettes',/(dette)/],['ventes',/(vente)/],['plus',/(plus|menu)/]
+ ];
+ for(var i=0;i<screens.length;i++){
+  if(!screens[i][1].test(q))continue;
+  var exact=q.replace(/^(le|la|les|l|ecran|page|onglet)\s+/,'');
+  var solo=['stock','ventes','dettes','accueil','plus','inventaire','fournisseurs','relances','rapports','journal','catalogue','sauvegarde','menu'].indexOf(exact)>=0;
+  if(!verb&&!solo)return null;
+  var label=actionLabel(screens[i][0]).replace(/^[^A-Za-zÀ-Ö]+/,'').replace(/^Ouvrir (l’|le |la )?/,'');
+  label=label.charAt(0).toUpperCase()+label.slice(1);
+  return actionResult('✅ J’ouvre **'+label+'** pour toi, tout de suite.',{autoAction:screens[i][0],actions:[screens[i][0]],followups:['Résumé de ma boutique','Stock faible ?']});
+ }
+ return null;
+}
+function redoLastCorrection(q,raw){
+ var last=brain.lastAction;
+ if(!last||!last.kind||!last.data||!last.endpoint||Date.now()-num(last.at)>30*60*1000)return null;
+ if(['sale','basket','expense','addDebt','addProduct','arrivage','stockFix'].indexOf(last.kind)<0)return null;
+ if(actorRole()==='vendeur')return null;
+ if(!/^(non|corrige|correction|rectifie|change|modifie)\b/.test(q)&&!/(c etait|plutot|en fait)/.test(q))return null;
+ var revised=null;
+ try{revised=reviseProposal({kind:last.kind,data:JSON.parse(JSON.stringify(last.data))},q,raw)}catch(e){revised=null}
+ if(!revised||!revised.proposal||!revised.autoExecute)return null;
+ revised.proposal.redoDelete={endpoint:last.endpoint,body:last.body||{id:last.id}};
+ remember({pendingAction:revised.proposal});
+ revised.text='✏️ Je corrige ta dernière saisie : je retire l’ancienne et je saisis la nouvelle.\n\n'+revised.text;
+ return revised;
+}
+
 function actionAnswer(q,raw){
  var pending=brain.pendingAction||null,draft=brain.pendingDraft||null;
  if(pending&&pending.expiresAt&&Date.now()>pending.expiresAt){remember({pendingAction:null});pending=null}
@@ -10360,6 +10410,16 @@ function actionAnswer(q,raw){
    if(revised)return revised;
   }
  }
+ if(!pending&&/^(non|annule|annuler|efface|supprime)( ca| cette action| la derniere action)?$/.test(q)){
+  var undo0=undoProposal();
+  if(undo0)return undo0;
+ }
+ if(!pending&&!draft){
+  var redo=redoLastCorrection(q,raw);
+  if(redo)return redo;
+  var nav=directNavAnswer(q);
+  if(nav)return nav;
+ }
  if(!pending&&/(annuler la derniere action|annule la derniere action|annuler cette action|annule ca|revenir en arriere)/.test(q)){
   var undo=undoProposal();
   if(undo)return undo;
@@ -10376,18 +10436,37 @@ function actionAnswer(q,raw){
   if(!strongNew)return continueDraft(draft,q,raw);
   remember({pendingDraft:null});
  }
+ if(/^(saisis|saisir|mets|mettre|entre|entrer|note|noter|fais|fait)\s+/.test(q)){
+  var qs=q.replace(/^(saisis|saisir|mets|mettre|entre|entrer|note|noter|fais|fait)\s+(moi\s+|ca\s+|cela\s+)?/,'').replace(/\s+(dans waari|dans l application|dans l appli)$/,'');
+  if(qs&&qs!==q){
+   var bs=parseBasketSaleAction(qs,raw);if(bs)return bs;
+   var ms=parseMultiAction(qs,raw);if(ms)return ms;
+   var os=parseOneAction(qs,raw);if(os)return os;
+  }
+ }
  var basketFirst=parseBasketSaleAction(q,raw);if(basketFirst)return basketFirst;
  var multiAct=parseMultiAction(q,raw);if(multiAct)return multiAct;
- return parseOneAction(q,raw);
+ var one=parseOneAction(q,raw);if(one)return one;
+ var stripped=q.replace(/^(saisis|saisir|enregistre|enregistrer|ajoute|ajouter|mets|mettre|entre|entrer|note|noter|fais|fait)\s+(moi\s+|ca\s+|cela\s+)?/,'').replace(/\s+(dans waari|dans l application|dans l appli)$/,'');
+ if(stripped&&stripped!==q){
+  var b2=parseBasketSaleAction(stripped,raw);if(b2)return b2;
+  return parseOneAction(stripped,raw);
+ }
+ return null;
 }
 async function executePendingAction(){
  var proposal=brain.pendingAction||null;
- if(!proposal)return actionResult('Je n’ai plus de proposition en attente. Réécris l’action, je la prépare à nouveau.',{followups:['Résumé de ma boutique']});
+ if(!proposal)return actionResult('Je n’ai plus de proposition en attente. Réécris l’action, je la saisis à nouveau.',{followups:['Résumé de ma boutique']});
  if(proposal.expiresAt&&Date.now()>proposal.expiresAt){
   remember({pendingAction:null});
-  return actionResult('Cette proposition a trop attendu, je préfère ne rien enregistrer. Réécris l’action, je la prépare proprement.',{followups:['Résumé de ma boutique']});
+  return actionResult('Cette proposition a trop attendu, je préfère ne rien enregistrer. Réécris l’action, je la saisis proprement.',{followups:['Résumé de ma boutique']});
  }
+ var redoDone=false;
  try{
+  if(proposal.redoDelete){
+   await apiWrite(proposal.redoDelete.endpoint,proposal.redoDelete.body||{id:proposal.redoDelete.id});
+   redoDone=true;delete proposal.redoDelete;remember({pendingAction:proposal});
+  }
   if(proposal.kind==='sale'){
    var p=arr(state(),'products').find(function(x){return String(x.id)===String(proposal.data.productId)});
    if(!p)throw new Error('Ce produit n’existe plus dans le stock. Réécris la vente.');
@@ -10410,7 +10489,7 @@ async function executePendingAction(){
   var text='',followups=['Résumé de ma boutique','Stock faible ?','Qui me doit ?'],last=null;
   if(proposal.kind==='sale'){
    var prod=arr(state(),'products').find(function(x){return String(x.id)===String(proposal.data.productId)});
-   text='✅ **Vente enregistrée**\n• '+qty(proposal.data.quantity)+' × '+(prod?productLabel(prod):'Produit')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.body.amount);
+   text='✅ **Vente enregistrée**\n• '+qty(proposal.data.quantity)+' × '+(prod?productLabel(prod):'Produit')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.body.amount)+(proposal.data.paymentInfo?'\n• Paiement : '+paymentSummary(proposal.data.paymentInfo,num(result.amount)):'');
    if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'');
    if(prod)text+='\n• Stock restant : '+qty(prod.quantity)+' '+(prod.unit||'pièce');
    last={endpoint:'deleteSale',id:result.id,label:'Vente '+(prod?productLabel(prod):'')+' · '+money(result.amount),at:Date.now()};
@@ -10419,7 +10498,7 @@ async function executePendingAction(){
     var bp2=arr(state(),'products').find(function(x){return String(x.id)===String(it.productId)});
     return '• '+qty(it.quantity)+' × '+(bp2?productLabel(bp2):'Produit')+(bp2?' · stock restant '+qty(bp2.quantity):'');
    });
-   text='✅ **Panier enregistré**\n'+blines.join('\n')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.data.grossTotal);
+   text='✅ **Panier enregistré**\n'+blines.join('\n')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.data.grossTotal)+(proposal.data.paymentInfo?'\n• Paiement : '+paymentSummary(proposal.data.paymentInfo,num(result.amount)):'');
    if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'');
    last={endpoint:'deleteSale',id:result.id,label:'Panier · '+money(result.amount),at:Date.now()};
   }else if(proposal.kind==='expense'){
@@ -10453,6 +10532,7 @@ async function executePendingAction(){
    remember({lastAction:null});
   }
   if(last){
+   last.kind=proposal.kind;last.data=proposal.data;
    remember({lastAction:last});
    followups=['Annuler la dernière action','Résumé de ma boutique','Qui me doit ?'];
   }
@@ -10460,7 +10540,7 @@ async function executePendingAction(){
   if(nextQueued){nextQueued.proposalDoneId=proposal.id;return nextQueued}
   return actionResult(text,{followups:followups,proposalDoneId:proposal.id});
  }catch(e){
-  return actionResult('⚠️ Je n’ai rien enregistré.\n\n'+(e&&e.message?e.message:'Réessaie.')+'\n\nLa proposition reste là : tu peux corriger, réessayer avec **oui**, ou annuler avec **non**.',{proposal:proposal});
+  return actionResult('⚠️ '+(redoDone?'J’ai retiré l’ancienne saisie, mais la nouvelle n’est pas passée.':'Je n’ai rien enregistré.')+'\n\n'+(e&&e.message?e.message:'Réessaie.')+'\n\nTu peux corriger, réessayer avec **oui**, ou annuler avec **non**.',{proposal:proposal});
  }
 }
 
@@ -10510,8 +10590,10 @@ function goAction(a){
   if(a==='inventaire'&&window.waariInventaire){window.waariInventaire();return}
   if(a==='fournisseurs'&&window.waariFournisseurs){window.waariFournisseurs();return}
   if(a==='relances'&&window.waariRelances){window.waariRelances();return}
-  var label={stock:'Stock',ventes:'Ventes',dettes:'Dettes',plus:'Plus'}[a];if(!label)return;
+  var idx={accueil:0,stock:1,ventes:2,dettes:3,plus:4}[a];if(idx==null)return;
   var btns=document.querySelectorAll('.waari-nav button');
+  if(btns.length>=5&&btns[idx]){btns[idx].click();return}
+  var label={stock:'Stock',ventes:'Ventes',dettes:'Dettes',plus:'Plus',accueil:'Accueil'}[a];
   for(var i=0;i<btns.length;i++){if(btns[i].textContent.trim().endsWith(label)){btns[i].click();break}}
  },60);
 }
@@ -10885,9 +10967,9 @@ function openChat(){
  +'</div>'
  +'<div class="waai-composer-wrap"><form id="wa-form" class="waai-composer">'
  +'<button id="wa-mic" class="waai-mic" type="button" aria-label="Parler">'+icon('mic',21)+'</button>'
- +'<textarea id="wa-input" class="waai-input" rows="1" maxlength="600" placeholder="Écris comme tu parles… j’ai vendu 2 riz, transport 2000…" aria-label="Ta question"></textarea>'
+ +'<textarea id="wa-input" class="waai-input" rows="1" maxlength="600" placeholder="Dis-moi : j’ai vendu 2 riz · transport 2000 · ouvre le stock…" aria-label="Ta question"></textarea>'
  +'<button id="wa-send" class="waai-send" type="submit" aria-label="Envoyer" disabled>'+icon('send',21)+'</button>'
- +'</form><div class="waai-hint">Je prépare, tu confirmes, WAARI enregistre · ne partage jamais ton mot de passe.</div></div>'
+ +'</form><div class="waai-hint">Tu parles, je saisis directement dans WAARI · ne partage jamais ton mot de passe.</div></div>'
  +'</div>';
  document.body.appendChild(ov);
  var box=ov.querySelector('#wa-messages'),input=ov.querySelector('#wa-input'),form=ov.querySelector('#wa-form'),send=ov.querySelector('#wa-send'),mic=ov.querySelector('#wa-mic'),status=ov.querySelector('#wa-status');
@@ -10961,14 +11043,40 @@ function openChat(){
   saveMessages();renderMessages(box);
   input.value='';input.style.height='auto';updateSend();
   var local=null;try{local=localAnswer(q)}catch(e){local=null}
-  if(local&&local.executeProposal){
-   messages.push({role:'assistant',text:'',actions:[],safe:false,typing:true,typingLabel:'J’enregistre dans WAARI…',ts:Date.now()});
+  if(local&&local.executeLanguage){
+   messages.push({role:'assistant',text:'',actions:[],safe:false,typing:true,typingLabel:'Je change la langue…',ts:Date.now()});
    renderMessages(box);
-   var done=null;try{done=await executePendingAction()}catch(e){done={text:'⚠️ Je n’ai rien enregistré. Réessaie, ou annule la proposition.',actions:[],followups:[],safe:false}}
+   var lres=null;try{lres=await applyAppLanguage(local.executeLanguage)}catch(e){lres={error:true}}
    messages=messages.filter(function(m){return !m.typing});
-   if(done.proposalDoneId)messages.forEach(function(m){if(m.proposal&&m.proposal.id===done.proposalDoneId)m.proposalDone=true});
-   messages.push({role:'assistant',text:done.text,actions:done.actions||[],followups:done.followups||[],safe:false,source:'local',proposal:done.proposal||null,ts:Date.now()});
-   saveMessages();renderMessages(box);notifyAssistant(done.text);
+   var lname=aiLangInfo(local.executeLanguage).name;
+   var lnote='';
+   if(lres&&lres.changed){
+    lnote=['fr','en','es','pt','ar','zh'].indexOf(local.executeLanguage)>=0
+     ?'\n\n✅ **Toute l’application WAARI passe en '+lname+'** : menus, boutons et écrans. Je rouvre WAARI dans cette langue…'
+     :'\n\n✅ Je te parle en **'+lname+'**. Les menus de l’app passeront en anglais pour le moment, mais moi je reste en '+lname+'. Je rouvre WAARI…';
+   }else if(lres&&lres.already)lnote='\n\n✅ L’application est déjà en **'+lname+'**.';
+   else if(lres&&lres.vendeur)lnote='\n\nJe te parle en **'+lname+'**. La langue de toute l’application, c’est le patron qui la change.';
+   else lnote='\n\nJe te parle en **'+lname+'**, mais je n’ai pas pu changer les menus. Réessaie dans un moment.';
+   messages.push({role:'assistant',text:local.text+lnote,actions:[],followups:local.followups||[],safe:true,source:'waari',ts:Date.now()});
+   saveMessages();renderMessages(box);notifyAssistant(local.text);
+   if(lres&&lres.changed)setTimeout(function(){try{location.reload()}catch(e){}},1500);
+  }else if(local&&(local.executeProposal||(local.proposal&&local.autoExecute))){
+   messages.push({role:'assistant',text:'',actions:[],safe:false,typing:true,typingLabel:'Je saisis dans WAARI…',ts:Date.now()});
+   renderMessages(box);
+   var headOf=function(t){t=String(t||'');if(t.indexOf('✏️')===0){var k=t.indexOf('\n');return k<0?t:t.slice(0,k)}var i=t.indexOf('➡️ **Action');if(i<0)return '';var j=t.indexOf('\n',i);return j<0?t:t.slice(0,j)};
+   var texts=[],h0=headOf(local.text);if(h0)texts.push(h0);
+   var cur=local,done=null,guard=0;
+   while(cur&&(cur.executeProposal||(cur.proposal&&cur.autoExecute))&&guard<6){
+    guard++;
+    try{done=await executePendingAction()}catch(e){done={text:'⚠️ Je n’ai rien enregistré. Réessaie, ou annule.',actions:[],followups:[],safe:false}}
+    if(done.proposal&&done.autoExecute){var hh=headOf(done.text);if(hh)texts.push(hh);cur=done;continue}
+    texts.push(done.text);cur=done;break;
+   }
+   messages=messages.filter(function(m){return !m.typing});
+   if(done&&done.proposalDoneId)messages.forEach(function(m){if(m.proposal&&m.proposal.id===done.proposalDoneId)m.proposalDone=true});
+   var finalText=texts.join('\n\n');
+   messages.push({role:'assistant',text:finalText,actions:(done&&done.actions)||[],followups:(done&&done.followups)||[],safe:false,source:'local',proposal:(done&&done.proposal)||null,draft:(done&&done.draft)||null,ts:Date.now()});
+   saveMessages();renderMessages(box);notifyAssistant(finalText);
   }else if(local){
    var label=local.safe?'Je te réponds…':(local.proposal||local.draft?'Je prépare…':'Je regarde ta boutique…');
    messages.push({role:'assistant',text:'',actions:[],safe:false,typing:true,typingLabel:label,ts:Date.now()});
@@ -10977,6 +11085,7 @@ function openChat(){
    messages=messages.filter(function(m){return !m.typing});
    messages.push({role:'assistant',text:local.text,actions:local.actions||[],followups:local.followups||[],safe:!!local.safe,source:local.safe?'waari':'local',proposal:local.proposal||null,draft:local.draft||null,ts:Date.now()});
    saveMessages();renderMessages(box);notifyAssistant(local.text);
+   if(local.autoAction)setTimeout(function(){goAction(local.autoAction)},900);
   }else if(waariConnectionWeak()){
    var off=null;try{off=offlineSmartAnswer(q,navigator.onLine===false?'horsligne':'faible')}catch(e){off=null}
    if(off){
@@ -11016,7 +11125,8 @@ function openChat(){
 window.waariAssistant=openChat;
 document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&String(e.key||'').toLowerCase()==='k'){e.preventDefault();openChat()}});
 var scheduled=false;
-function run(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;ensureButton()})}
+var reopenChecked=false;
+function run(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;ensureButton();if(!reopenChecked){reopenChecked=true;try{if(localStorage.getItem('waari_ai_reopen_v1')==='1'){localStorage.removeItem('waari_ai_reopen_v1');setTimeout(openChat,700)}}catch(e){}}})}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',run);
 window.addEventListener('resize',run);
@@ -12608,7 +12718,7 @@ function viewPays(msg){
 
 /* ---------- IA actions ---------- */
 function viewIA(msg){
- var html=head('Actions IA','WAARI prépare, toi tu confirmes. Rien n’est envoyé ou enregistré sans ton accord.',true)+msgHtml(msg)
+ var html=head('Actions IA','Tu parles, l’IA saisit directement dans WAARI, comme l’utilisateur. Si elle se trompe, dis « annule ».',true)+msgHtml(msg)
  +'<button id="wp-ia-resume" style="'+BG+'">📊 Résumé du jour</button>'
  +'<button id="wp-ia-relances" style="'+BO+'">🔔 Préparer les relances dettes</button>'
  +'<button id="wp-ia-stock" style="'+BS+'">📦 Préparer une commande stock faible</button>'
