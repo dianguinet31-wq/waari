@@ -7447,7 +7447,7 @@ function canonical(raw){
    demen:'demain',ajourdhui:'aujourd hui',aujourdui:'aujourd hui',semene:'semaine',moii:'mois',
    anne:'annee',caise:'caisse',bloquee:'bloque',alertte:'alerte',promesse:'promesse'};
  Object.assign(words,worldCanonicalWords());
- var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte','prevision','objectif','diagnostic','sante','risque','promotion','message','tendance','capital','valeur','rotation','fidele','demain','semaine','annee','caisse','bloque','marge','plan','rapport','fermeture','opportunite','memoire','souviens','retiens'];
+ var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte','prevision','objectif','diagnostic','sante','risque','promotion','message','tendance','capital','valeur','rotation','fidele','demain','semaine','annee','caisse','bloque','marge','plan','rapport','fermeture','opportunite','memoire','souviens','retiens','lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche','janvier','fevrier','mars','avril','juin','juillet','aout','septembre','octobre','novembre','decembre','promet','promesse','monnaie','billet'];
  q=q.trim().split(/\s+/).filter(Boolean).map(function(t){
   if(words[t])return words[t];
   if(t.length>=5&&!/^\d+$/.test(t)){
@@ -8511,7 +8511,7 @@ function opportunitiesAnswer(){
  return resultAdv('🚀 Opportunités pour gagner plus :\n'+out.slice(0,4).map(function(x,i){return (i+1)+'. '+x}).join('\n'),'opportunite',['ventes','stock'],['Plan du jour','Écris une promo WhatsApp','Produit le plus rentable']);
 }
 function capabilitiesAnswer(){
- return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et **saisir directement dans WAARI à ta place**, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\n• « change la langue en anglais » · « ouvre le stock » · « va dans les dettes »\n• Après une saisie : « non, quantité 3 » je corrige · « annule » je retire\nTu parles, je saisis **directement** dans WAARI, comme si c’était toi. Si je me trompe, dis « annule » ou corrige-moi.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
+ return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et **saisir directement dans WAARI à ta place**, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\n• « change la langue en anglais » · « ouvre le stock » · « va dans les dettes »\n• Monnaie : « vendu 1 huile, client a donné 2 000 » je calcule la monnaie à rendre\n• Pour un montant : « vends pour 5 000 de riz »\n• Promesse : « Awa me doit 15 000, elle paie vendredi » · « Awa promet de payer demain »\n• Prix : « change le prix du riz à 26 000 »\n• Après une vente : « même chose » je répète la vente\n• Après une saisie : « non, quantité 3 » je corrige · « annule » je retire\nTu parles, je saisis **directement** dans WAARI, comme si c’était toi. Si je me trompe, dis « annule » ou corrige-moi.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
 }
 function advancedAnswer(q,raw){
  var mem=memoryAnswer(q,raw);if(mem)return mem;
@@ -8878,7 +8878,7 @@ function parsePaymentInfo(q,total){
     var limit=t.index>=men.index?24:20;
     if(d<bd&&d<=limit){bd=d;best=t;best.ti=ti}
    });
-   if(best&&total>0&&best.value<=total){used[best.ti]=1;payments.push({method:men.method,amount:window.__waariRoundMoney(best.value)})}
+   if(best&&total>0&&(best.value<=total||men.method==='especes')){used[best.ti]=1;payments.push({method:men.method,amount:window.__waariRoundMoney(best.value)})}
    else if(best&&!total){used[best.ti]=1;payments.push({method:men.method,amount:window.__waariRoundMoney(best.value)})}
   });
  }
@@ -9056,6 +9056,7 @@ function buildSale(data){
   }
   data.paymentInfo=info;
  }
+ info=applyGivenMoney(data,info,net);if(info)data.paymentInfo=info;
  if(!info||!info.explicit){
   if(data.clientName)return draftResult('sale',data,'payment','Vente : **'+qty(qte)+' × '+productLabel(product)+'**\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
   info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info;
@@ -9079,10 +9080,12 @@ function buildSale(data){
  if(info.payments&&info.payments.length)body.payments=info.payments;
  if(num(data.discountPercent)>0)body.discountPercent=num(data.discountPercent);
  else if(discount>0)body.discountAmount=discount;
- var lines=['🧺 **Je saisis cette vente**','• Produit : '+productLabel(product),'• Quantité : '+qty(qte)+' '+(product.unit||'pièce'),'• Prix unitaire : '+money(gross/qte)];
+ var lines=['🧺 **Je saisis cette vente**','• Produit : '+productLabel(product),'• Quantité : '+qty(qte)+' '+(product.unit||'pièce'),'• Prix unitaire : '+money(window.__waariRoundMoney(gross/qte))];
  if(discount>0)lines.push('• Remise : -'+money(discount));
  lines.push('• Total à payer : **'+money(net)+'**');
  lines.push('• Paiement : '+paymentSummary(info,net));
+ if(num(data.change)>0)lines.push('• 💵 Monnaie à rendre : **'+money(data.change)+'**');
+ if(info.credit>0&&data.promiseDate)lines.push('• Promesse de paiement : **'+promiseLabel(data.promiseDate)+'**');
  if(data.clientName)lines.push('• Client : '+data.clientName+(data.clientPhone?' · '+data.clientPhone:''));
  lines.push('• Stock après : '+qty(num(product.quantity)-qte)+' '+(product.unit||'pièce'));
  data.productId=product.id;data.quantity=qte;data.total=gross;data.unitPrice=unitPrice;data.paymentInfo=info;
@@ -9122,7 +9125,7 @@ function buildAddDebt(data){
   return actionResult('⚠️ Limite de crédit dépassée pour **'+data.clientName+'**.\n\n• Il doit déjà : '+money(due)+'\n• Limite : '+money(limit)+'\n• Il peut encore prendre : '+money(Math.max(0,limit-due)),{followups:['Qui me doit ?','Résumé de ma boutique']});
  }
  var body={customer:data.clientName,phone:data.clientPhone||'',amount:window.__waariRoundMoney(num(data.amount)),note:data.note||'Dette notée avec l’assistant WAARI'};
- var summary='💳 **Je saisis cette dette**\n• Client : '+data.clientName+(data.clientPhone?' · '+data.clientPhone:'')+'\n• Nouvelle dette : **'+money(data.amount)+'**'+(due>0?'\n• Il devait déjà : '+money(due)+'\n• Total après : '+money(due+num(data.amount)):'');
+ var summary='💳 **Je saisis cette dette**\n• Client : '+data.clientName+(data.clientPhone?' · '+data.clientPhone:'')+'\n• Nouvelle dette : **'+money(data.amount)+'**'+(due>0?'\n• Il devait déjà : '+money(due)+'\n• Total après : '+money(due+num(data.amount)):'')+(data.promiseDate?'\n• Promesse de paiement : **'+promiseLabel(data.promiseDate)+'**':'');
  return proposalResult('addDebt','addDebt',body,data,summary);
 }
 function buildPayDebt(data){
@@ -9792,7 +9795,7 @@ function buildBasket(data){
  var items=(data.items||[]).map(function(it){return{productId:it.productId,quantity:num(it.quantity),unitPrice:num(it.unitPrice)||0}});
  data.items=items;
  if(items.length===1){
-  return buildSale({productId:items[0].productId,quantity:items[0].quantity,unitPrice:items[0].unitPrice||0,total:data.total||0,discountPercent:data.discountPercent||0,discountAmount:data.discountAmount||0,paymentInfo:data.paymentInfo,clientName:data.clientName||'',clientPhone:data.clientPhone||'',priceType:data.priceType||'detail'});
+  return buildSale({productId:items[0].productId,quantity:items[0].quantity,unitPrice:items[0].unitPrice||0,total:data.total||0,discountPercent:data.discountPercent||0,discountAmount:data.discountAmount||0,paymentInfo:data.paymentInfo,clientName:data.clientName||'',clientPhone:data.clientPhone||'',priceType:data.priceType||'detail',given:data.given||0,promiseDate:data.promiseDate||''});
  }
  if(items.length<2)return buildSale({});
  for(var i=0;i<items.length;i++){
@@ -9836,6 +9839,7 @@ function buildBasket(data){
   var unit=num(it.unitPrice)||(data.priceType==='gros'&&num(pr.wholesalePrice)>0?num(pr.wholesalePrice):num(pr.price));
   return '• '+qty(it.quantity)+' × '+productLabel(pr)+' = '+money(it.quantity*unit);
  });
+ info=applyGivenMoney(data,info,net);if(info)data.paymentInfo=info;
  if(!info||!info.explicit){
   if(data.clientName)return draftResult('basket',data,'payment','Panier :\n'+lines.join('\n')+'\nTotal : **'+money(net)+'**\n\n**Le client paie comment ?**',['Espèces','Orange Money','Wave','À crédit']);
   info={method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,assumed:true};data.paymentInfo=info;
@@ -9866,7 +9870,9 @@ function buildBasket(data){
  var summary='🧺 **Je saisis ce panier de '+items.length+' produits**\n'+lines.join('\n');
  if(discount>0)summary+='\n• Remise : -'+money(discount);
  summary+='\n• Total à payer : **'+money(net)+'**\n• Paiement : '+paymentSummary(info,net);
+ if(num(data.change)>0)summary+='\n• 💵 Monnaie à rendre : **'+money(data.change)+'**';
  if(info.credit>0)summary+='\n• Client crédit : '+data.clientName;
+ if(info.credit>0&&data.promiseDate)summary+='\n• Promesse de paiement : **'+promiseLabel(data.promiseDate)+'**';
  return proposalResult('basket','recordBasketSale',body,data,summary);
 }
 function parseBasketSaleAction(q,raw){
@@ -9884,16 +9890,163 @@ function parseBasketSaleAction(q,raw){
  var gross=basketGross(data,items);
  var discount=data.discountPercent?window.__waariRoundMoney(gross*data.discountPercent/100):(total&&total<gross?gross-total:0);
  data.paymentInfo=parsePaymentInfo(qq,Math.max(0,gross-discount));
+ data.given=givenAmountParse(qq);var promB=promiseDateParse(qq);if(promB)data.promiseDate=promB;
  var cl=extractClientName(qq,raw);
  if(cl.name){data.clientName=cl.name;if(!data.clientPhone&&cl.phone)data.clientPhone=cl.phone}
  return buildBasket(data);
 }
+function promiseDateParse(q){
+ var s=' '+q+' ',now=new Date();now.setHours(0,0,0,0);
+ function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function add(n){var d=new Date(now);d.setDate(d.getDate()+n);return fmt(d)}
+ if(/apres demain/.test(s))return add(2);
+ if(/\bdemain\b/.test(s))return add(1);
+ if(/(ce soir|aujourd hui)/.test(s))return add(0);
+ var m=s.match(/dans (\d+) jours?/);if(m)return add(parseInt(m[1],10));
+ if(/dans (une|1) semaine|semaine prochaine/.test(s))return add(7);
+ if(/fin du mois/.test(s))return fmt(new Date(now.getFullYear(),now.getMonth()+1,0));
+ if(/debut du mois/.test(s))return fmt(new Date(now.getFullYear(),now.getMonth()+1,1));
+ if(/mois prochain/.test(s))return fmt(new Date(now.getFullYear(),now.getMonth()+1,now.getDate()));
+ var days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ for(var i=0;i<7;i++){
+  if(new RegExp('\\b'+days[i]+'\\b').test(s)){
+   var diff=(i-now.getDay()+7)%7;
+   if(diff===0&&new RegExp(days[i]+' prochain').test(s))diff=7;
+   return add(diff);
+  }
+ }
+ var months=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
+ m=s.match(/\ble (\d{1,2})(?:\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre))?\b/);
+ if(m){
+  var day=parseInt(m[1],10);
+  if(day>=1&&day<=31){
+   var mo=m[2]?months.indexOf(m[2]):now.getMonth();
+   var d4=new Date(now.getFullYear(),mo,day);
+   if(d4<now)d4=m[2]?new Date(now.getFullYear()+1,mo,day):new Date(now.getFullYear(),mo+1,day);
+   return fmt(d4);
+  }
+ }
+ m=s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+ if(m){
+  var y=m[3]?parseInt(m[3],10):now.getFullYear();if(y<100)y+=2000;
+  var d5=new Date(y,parseInt(m[2],10)-1,parseInt(m[1],10));
+  if(!m[3]&&d5<now)d5=new Date(y+1,parseInt(m[2],10)-1,parseInt(m[1],10));
+  return fmt(d5);
+ }
+ return '';
+}
+function promiseLabel(ds){
+ if(!ds)return '';
+ var d=new Date(ds+'T00:00:00');
+ var days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ var months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+ return days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()];
+}
+function givenAmountParse(q){
+ if(/(orange|wave|moov|sama|carte)/.test(q))return 0;
+ var m=q.match(/(?:m a donne|a donne|donne|recu|paye avec|billet de|tendu|monnaie sur)\s+(?:un\s+|une\s+)?(?:billet de\s+)?(\d{1,3}(?: \d{3})+|\d{3,})/);
+ if(!m)return 0;
+ var v=parseFloat(m[1].replace(/ /g,''));
+ return v>=100?v:0;
+}
+function applyGivenMoney(data,info,net){
+ var given=num(data.given);
+ if(given>0){
+  if(given>=net){
+   data.change=given-net;
+   return{method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,given:given};
+  }
+  data.change=0;
+  return{method:'mixte',payments:[{method:'especes',amount:given}],paid:given,credit:net-given,explicit:true,methods:['especes'],creditMention:true,given:given};
+ }
+ if(info&&info.payments&&info.payments.length===1&&info.payments[0].method==='especes'&&num(info.paid)>net){
+  data.change=num(info.paid)-net;
+  return{method:'especes',payments:[{method:'especes',amount:net}],paid:net,credit:0,explicit:true,methods:['especes'],creditMention:false,given:num(info.paid)};
+ }
+ return info;
+}
+function parsePriceChangeAction(q,raw){
+ if(/(comment|pourquoi|combien|me doit|dette|vendu|vente|ajoute|nouveau produit|arrivage)/.test(q))return null;
+ var verb=/(change|changer|modifie|modifier|mets|met|mettre|augmente|augmenter|baisse|baisser|nouveau prix|passe a|devient)/.test(q);
+ var prixMot=/(prix|tarif)/.test(q);
+ if(!verb&&!prixMot)return null;
+ if(!verb&&!/\ba\s+\d/.test(q))return null;
+ var cand=productCandidates(q);
+ if(!cand.length)return null;
+ if(cand.length>1&&cand[1].score>=cand[0].score)return null;
+ var toks=numberTokens(q).filter(function(t){return t.value>=50});
+ if(!toks.length)return null;
+ var amount=window.__waariRoundMoney(toks[toks.length-1].value);
+ var p=cand[0].product;
+ var field=/achat/.test(q)?'costPrice':(/gros/.test(q)?'wholesalePrice':'price');
+ var fieldLabel=field==='costPrice'?'Prix d’achat':(field==='wholesalePrice'?'Prix de gros':'Prix de vente');
+ var oldValue=num(p[field]);
+ if(amount===oldValue){
+  return actionResult('Le '+fieldLabel.toLowerCase()+' de **'+productLabel(p)+'** est déjà **'+money(amount)+'**. Rien à changer.',{followups:['Stock faible ?','Résumé de ma boutique']});
+ }
+ if(actorRole()==='vendeur'){
+  return actionResult('Changer un prix est réservé au **patron**. Appelle le patron, ou écris une vente, je peux la saisir pour toi.',{followups:['Résumé de ma boutique','Stock faible ?']});
+ }
+ function bodyWith(val){
+  var b={id:p.id,name:p.name,detail:p.detail||'',quantity:num(p.quantity),unit:p.unit||'pièce',price:num(p.price),costPrice:num(p.costPrice),threshold:p.threshold==null?5:num(p.threshold),category:p.category||'Autre produit',barcode:p.barcode||'',wholesalePrice:num(p.wholesalePrice),wholesaleMinQty:num(p.wholesaleMinQty)};
+  b[field]=val;
+  return b;
+ }
+ var data={label:productLabel(p),field:field,fieldLabel:fieldLabel,oldValue:oldValue,newValue:amount,oldBody:bodyWith(oldValue)};
+ var summary='🏷️ **Je change ce prix**\n• Produit : '+productLabel(p)+'\n• '+fieldLabel+' : '+money(oldValue)+' → **'+money(amount)+'**';
+ if(field==='price'&&num(p.costPrice)>0&&amount<=num(p.costPrice))summary+='\n⚠️ Attention : ce prix ne dépasse pas le prix d’achat '+money(p.costPrice)+'. Tu ne gagneras rien sur ce produit.';
+ return proposalResult('priceChange','updateProduct',bodyWith(amount),data,summary);
+}
+function parsePromiseAction(q,raw){
+ if(!/(promet|promesse|paiera|va payer|payera|remboursera|promis)/.test(q))return null;
+ if(/(comment|pourquoi|me doit|vendu)/.test(q))return null;
+ var date=promiseDateParse(q);
+ var cl=extractClientName(q,raw),name=cl.name||'',phone=cl.phone||extractPhone(raw);
+ if(cl.ambiguous){
+  return actionResult('Je vois plusieurs clients possibles. **C’est lequel ?**\n\n'+cl.ambiguous.map(function(c,i){return(i+1)+'. '+c.name}).join('\n')+'\n\nÉcris par exemple : « '+cl.ambiguous[0].name+' promet de payer vendredi ».',{followups:['Qui me doit ?']});
+ }
+ if(!name){
+  var m=String(raw||'').match(/^([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,32}?)\s+(promet|va payer|paiera|payera|remboursera)\b/i);
+  if(m)name=cleanTitle(m[1].trim());
+ }
+ if(!name){
+  return actionResult('D’accord, je note la promesse. **C’est quel client ?**\n\nÉcris par exemple : « Awa promet de payer vendredi ».',{followups:['Qui me doit ?']});
+ }
+ if(!date){
+  return actionResult('**'+name+'** promet de payer quel jour ?\n\nÉcris « demain », « vendredi », « dans 3 jours » ou « fin du mois », je le noterai et WAARI te le rappellera.',{followups:['Qui me doit ?','Alertes importantes']});
+ }
+ var ph=String(phone||'').replace(/\D/g,'').slice(-8),nn=norm(name);
+ var debts=openDebtList().filter(function(d){
+  var dp=String(d.phone||'').replace(/\D/g,'').slice(-8);
+  return(ph&&dp&&ph===dp)||norm(d.customer)===nn;
+ });
+ if(!debts.length){
+  return actionResult('Je ne vois pas de dette ouverte pour **'+name+'**, donc je ne peux pas attacher la promesse.\n\nSi c’est une nouvelle dette, écris : « '+name+' me doit 15 000, elle paie '+promiseLabel(date)+' ».',{followups:['Qui me doit ?','Résumé de ma boutique']});
+ }
+ var total=debts.reduce(function(a,d){return a+d.reste},0);
+ var data={clientName:name,clientPhone:phone,promiseDate:date,count:debts.length,total:total};
+ var summary='🤝 **Je note cette promesse**\n• Client : '+name+'\n• Il paie : **'+promiseLabel(date)+'**\n• Dette concernée : '+money(total)+(debts.length>1?' ('+debts.length+' dettes)':'');
+ return proposalResult('promise','setDebtPromise',{ids:debts.map(function(d){return d.id}),promiseDate:date},data,summary);
+}
+function repeatLastSale(){
+ var last=brain.lastAction;
+ if(!last||(last.kind!=='sale'&&last.kind!=='basket')||!last.data){
+  return actionResult('Je n’ai pas de vente récente à répéter.\n\nÉcris la vente comme tu parles, par exemple : « j’ai vendu 2 riz, espèces ». Après, « même chose » répétera la vente.',{followups:['Résumé de ma boutique','Stock faible ?']});
+ }
+ var data=JSON.parse(JSON.stringify(last.data));
+ if(data.paymentInfo&&data.paymentInfo.assumed)data.paymentInfo=null;
+ data.change=0;
+ return last.kind==='basket'?buildBasket(data):buildSale(data);
+}
+
 function parseOneAction(q,raw){
  var r;
  r=parsePaySupplierAction(q,raw);if(r)return r;
  r=parseArrivageAction(q,raw);if(r)return r;
  r=parseAddProductAction(q,raw);if(r)return r;
  r=parseStockFixAction(q,raw);if(r)return r;
+ r=parsePromiseAction(q,raw);if(r)return r;
+ r=parsePriceChangeAction(q,raw);if(r)return r;
  r=parsePayDebtAction(q,raw);if(r)return r;
  r=parseBasketSaleAction(q,raw);if(r)return r;
  r=parseSaleAction(q,raw);if(r)return r;
@@ -9903,7 +10056,7 @@ function parseOneAction(q,raw){
 }
 function actionStartLike(seg){
  var q=canonical(seg);
- return /^(j ai vendu|je vends|vendu|vente|transport|loyer|electricite|carburant|essence|depense|arrivage|ajoute produit|nouveau produit|corrige stock|j ai paye|je paie|paye|dette)\b/.test(q)||/\bme doit\b/.test(q)||/\ba paye\b/.test(q);
+ return /^(j ai vendu|je vends|vendu|vente|transport|loyer|electricite|carburant|essence|depense|arrivage|ajoute produit|nouveau produit|corrige stock|j ai paye|je paie|paye|dette|change|modifie|mets le prix)\b/.test(q)||/\bme doit\b/.test(q)||/\ba paye\b/.test(q)||/\bpromet\b/.test(q);
 }
 function splitActionSegments(raw){
  var strong=String(raw||'').split(/\s*;\s*|\s+puis\s+|\s+ensuite\s+|\s+et aussi\s+|\s+aussi\s+/i).map(function(s){return s.trim()}).filter(function(s){return s.length>=3});
@@ -9966,7 +10119,7 @@ function buildByKind(kind,data){
 }
 function parseSaleAction(q,raw){
  var guidance=/(comment|pourquoi|quoi faire|je veux vendre|vendre plus|conseil)/.test(q);
- var verb=/(j ai vendu|je vends|vends|vendu|vente de|enregistre.*vente|fais.*vente|client a pris|a pris|feere)/.test(q);
+ var verb=/(j ai vendu|je vends|vends|vendu|vente de|enregistre.*vente|fais.*vente|client a pris|a pris|feere)/.test(q)||/(donne|donnez|sers|servez)\s+pour\s+\d/.test(q);
  var cand=productCandidates(q);
  var pay=parsePaymentInfo(q,0);
  var shortSale=!guidance&&cand.length&&pay.explicit&&numberTokens(q).some(function(t){return t.value>0&&t.value<1000});
@@ -9981,6 +10134,8 @@ function parseSaleAction(q,raw){
  var product=cand.length?cand[0].product:null;
  if(product&&!ambiguousProduct)data.productId=product.id;
  var toks=numberTokens(qq);
+ var byAmt=qq.match(/(?:^|\s)pour\s+(\d{1,3}(?: \d{3})+|\d{3,})(?:\s*fcfa)?\s+(?:de|du|des|d)\s+/);
+ if(byAmt&&product&&num(product.price)>0){data.total=parseFloat(byAmt[1].replace(/ /g,''));data.quantity=Math.round(data.total/num(product.price)*1000)/1000;data.byAmount=true}
  var detailNums=product?norm(productLabel(product)).split(/\s+/).map(function(t){var m=t.match(/^(\d+(?:[,.]\d+)?)(kg|g|l|ml|cl)$/);return m?parseFloat(m[1].replace(',','.')):null}).filter(function(x){return x!=null}):[];
  var qtyTok=null;
  var qm=qq.match(/(?:quantite|nombre|x)\s*(\d+(?:[,.]\d+)?)/);
@@ -9990,7 +10145,7 @@ function parseSaleAction(q,raw){
   qtyTok=toks.find(function(t){
    if(!(t.value>0&&t.value<1000))return false;
    if(detailNums.indexOf(t.value)>=0&&t.unit)return false;
-   var after=qq.slice(t.index+t.text.length,t.index+t.text.length+28);
+   var after=qq.slice(t.index+t.text.length-1,t.index+t.text.length+27);
    if(units.some(function(u){return new RegExp('^\\s+'+u+'\\b').test(after)}))return true;
    if(product&&norm(product.name).split(/\s+/).some(function(w){return w.length>=3&&new RegExp('^\\s+(de\\s+|du\\s+|des\\s+)?'+w+'\\b').test(after)}))return true;
    return false;
@@ -9999,7 +10154,7 @@ function parseSaleAction(q,raw){
  if(!qtyTok&&product){
   qtyTok=toks.find(function(t){return t.value>0&&t.value<100&&detailNums.indexOf(t.value)<0&&!/remise|%/.test(qq.slice(Math.max(0,t.index-12),t.index+12))});
  }
- if(qtyTok)data.quantity=qtyTok.value;
+ if(qtyTok&&!data.byAmount)data.quantity=qtyTok.value;
  if(/(en gros|prix de gros|grossiste)/.test(qq))data.priceType='gros';
  var pct=qq.match(/remise\s*(\d+(?:[,.]\d+)?)\s*%/);
  if(pct)data.discountPercent=parseFloat(pct[1].replace(',','.'));
@@ -10022,6 +10177,7 @@ function parseSaleAction(q,raw){
  var gross=data.total||(product&&data.quantity?window.__waariRoundMoney(data.quantity*(data.unitPrice||(data.priceType==='gros'&&num(product.wholesalePrice)>0?num(product.wholesalePrice):num(product.price)))):0);
  var discount=data.discountPercent?window.__waariRoundMoney(gross*data.discountPercent/100):num(data.discountAmount);
  data.paymentInfo=parsePaymentInfo(qq,ambiguousProduct||!product?0:Math.max(0,gross-discount));
+ data.given=givenAmountParse(qq);var promS=promiseDateParse(qq);if(promS)data.promiseDate=promS;
  var cl=extractClientName(qq,raw);
  if(cl.ambiguous){
   return draftResult('sale',data,'clientChoice','Je vois plusieurs clients possibles. **C’est lequel ?**\n\n'+cl.ambiguous.map(function(c,i){return(i+1)+'. '+c.name}).join('\n'),cl.ambiguous.map(function(c){return c.name}),cl.ambiguous.map(function(c){return c.name}));
@@ -10076,6 +10232,7 @@ function parseAddDebtAction(q,raw){
   return draftResult('addDebt',data,'clientChoice','Je vois plusieurs clients possibles. **C’est lequel ?**\n\n'+cl.ambiguous.map(function(c,i){return(i+1)+'. '+c.name}).join('\n'),cl.ambiguous.map(function(c){return c.name}),cl.ambiguous.map(function(c){return c.name}));
  }
  if(cl.name){data.clientName=cl.name;if(!data.clientPhone&&cl.phone)data.clientPhone=cl.phone}
+ var promD=promiseDateParse(qq);if(promD)data.promiseDate=promD;
  var note=qq.match(/(?:pour|note)\s+([a-z][a-z ]{2,40})$/);
  if(note&&norm(note[1])!==norm(data.clientName||''))data.note=cleanSentence(note[1]);
  return buildAddDebt(data);
@@ -10415,6 +10572,8 @@ function actionAnswer(q,raw){
   if(undo0)return undo0;
  }
  if(!pending&&!draft){
+  var priceFirst=parsePriceChangeAction(q,raw);if(priceFirst)return priceFirst;
+  if(/^(meme chose|encore la meme|meme vente|encore une fois|repete|repete la derniere vente|refais la derniere vente|refais la meme vente)$/.test(q)||/(repete|refais).*(vente|derniere)/.test(q))return repeatLastSale();
   var redo=redoLastCorrection(q,raw);
   if(redo)return redo;
   var nav=directNavAnswer(q);
@@ -10432,7 +10591,7 @@ function actionAnswer(q,raw){
    if(nextAfterDraftCancel)return nextAfterDraftCancel;
    return actionResult('D’accord, on laisse cette action. Rien n’est enregistré.',{followups:['Résumé de ma boutique','Stock faible ?','Qui me doit ?']});
   }
-  var strongNew=/(j ai vendu|me doit|a paye|transport\s+\d|loyer\s+\d|depense\s+.+\d)/.test(q)&&q.split(/\s+/).length>4;
+  var strongNew=/(j ai vendu|je vends|vends pour|donne pour|me doit|a paye|promet|change le prix|mets le prix|transport\s+\d|loyer\s+\d|depense\s+.+\d)/.test(q)&&q.split(/\s+/).length>4;
   if(!strongNew)return continueDraft(draft,q,raw);
   remember({pendingDraft:null});
  }
@@ -10486,11 +10645,15 @@ async function executePendingAction(){
   }
   var result=await apiWrite(proposal.endpoint,proposal.body);
   remember({pendingAction:null,pendingDraft:null});
+  if(proposal.data&&proposal.data.promiseDate&&(proposal.kind==='addDebt'||proposal.kind==='sale'||proposal.kind==='basket')){
+   var debtIdPromise=proposal.kind==='addDebt'?result.id:result.debtId;
+   if(debtIdPromise){try{await apiWrite('setDebtPromise',{id:debtIdPromise,promiseDate:proposal.data.promiseDate})}catch(e){}}
+  }
   var text='',followups=['Résumé de ma boutique','Stock faible ?','Qui me doit ?'],last=null;
   if(proposal.kind==='sale'){
    var prod=arr(state(),'products').find(function(x){return String(x.id)===String(proposal.data.productId)});
    text='✅ **Vente enregistrée**\n• '+qty(proposal.data.quantity)+' × '+(prod?productLabel(prod):'Produit')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.body.amount)+(proposal.data.paymentInfo?'\n• Paiement : '+paymentSummary(proposal.data.paymentInfo,num(result.amount)):'');
-   if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'');
+   if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'')+(proposal.data.promiseDate?'\n• Promesse de paiement : **'+promiseLabel(proposal.data.promiseDate)+'**':'');
    if(prod)text+='\n• Stock restant : '+qty(prod.quantity)+' '+(prod.unit||'pièce');
    last={endpoint:'deleteSale',id:result.id,label:'Vente '+(prod?productLabel(prod):'')+' · '+money(result.amount),at:Date.now()};
   }else if(proposal.kind==='basket'){
@@ -10499,7 +10662,7 @@ async function executePendingAction(){
     return '• '+qty(it.quantity)+' × '+(bp2?productLabel(bp2):'Produit')+(bp2?' · stock restant '+qty(bp2.quantity):'');
    });
    text='✅ **Panier enregistré**\n'+blines.join('\n')+'\n• Total : '+money(result.amount!=null?result.amount:proposal.data.grossTotal)+(proposal.data.paymentInfo?'\n• Paiement : '+paymentSummary(proposal.data.paymentInfo,num(result.amount)):'');
-   if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'');
+   if(num(result.creditAmount)>0)text+='\n• Reste à crédit : '+money(result.creditAmount)+(proposal.data.clientName?' pour '+proposal.data.clientName:'')+(proposal.data.promiseDate?'\n• Promesse de paiement : **'+promiseLabel(proposal.data.promiseDate)+'**':'');
    last={endpoint:'deleteSale',id:result.id,label:'Panier · '+money(result.amount),at:Date.now()};
   }else if(proposal.kind==='expense'){
    text='✅ **Dépense enregistrée**\n• '+proposal.data.label+' : '+money(proposal.data.amount)+'\n• Payé par : '+payLabel(proposal.data.payment||'especes');
@@ -10527,18 +10690,37 @@ async function executePendingAction(){
    text='✅ **Stock corrigé**\n• '+proposal.data.label+' : '+qty(proposal.data.before)+' → **'+qty(proposal.data.realQty)+'**\n\nWAARI et ta boutique disent maintenant la même chose.';
    last={endpoint:'adjustStock',body:{id:proposal.body.id,delta:-num(proposal.body.delta)},label:'Correction stock '+proposal.data.label,at:Date.now()};
    followups=['Stock faible ?','Résumé de ma boutique','Vérifie mes erreurs'];
+  }else if(proposal.kind==='priceChange'){
+   text='✅ **Prix changé**\n• '+proposal.data.label+'\n• '+proposal.data.fieldLabel+' : '+money(proposal.data.oldValue)+' → **'+money(proposal.data.newValue)+'**';
+   last={endpoint:'updateProduct',body:proposal.data.oldBody,label:'Prix '+proposal.data.label,at:Date.now()};
+   followups=['Stock faible ?','Résumé de ma boutique','Vérifie mes erreurs'];
+  }else if(proposal.kind==='promise'){
+   text='✅ **Promesse enregistrée**\n• '+proposal.data.clientName+' paie **'+promiseLabel(proposal.data.promiseDate)+'**\n• Dette concernée : '+money(proposal.data.total)+'\n\nWAARI te le rappellera ce jour-là dans les alertes et les relances.';
+   followups=['Qui me doit ?','Alertes importantes','Résumé de ma boutique'];
   }else if(proposal.kind==='undo'){
    text='↩️ **Action annulée**\nWAARI est revenu en arrière sur : '+(proposal.data.lastAction?proposal.data.lastAction.label:'la dernière action')+'.';
    remember({lastAction:null});
   }
+  if((proposal.kind==='sale'||proposal.kind==='basket')&&num(proposal.data.change)>0)text+='\n• 💵 **Monnaie à rendre : '+money(proposal.data.change)+'**';
+  if(proposal.kind==='addDebt'&&proposal.data.promiseDate)text+='\n• Promesse de paiement : **'+promiseLabel(proposal.data.promiseDate)+'**';
   if(last){
    last.kind=proposal.kind;last.data=proposal.data;
    remember({lastAction:last});
-   followups=['Annuler la dernière action','Résumé de ma boutique','Qui me doit ?'];
+   followups=(proposal.kind==='sale'||proposal.kind==='basket')?['Même chose','Annuler la dernière action','Résumé de ma boutique']:['Annuler la dernière action','Résumé de ma boutique','Qui me doit ?'];
+  }
+  var doneActions=[];
+  if((proposal.kind==='sale'||proposal.kind==='basket')&&proposal.data.clientName&&proposal.data.clientPhone){
+   var shopName=(state().settings&&(state().settings.shopName||state().settings.ownerName))||'WAARI';
+   var ticketLines=['🧾 Ticket '+shopName,'','Bonjour '+proposal.data.clientName+', merci pour votre achat.','Total : '+money(result.amount)];
+   if(proposal.data.paymentInfo)ticketLines.push('Paiement : '+paymentSummary(proposal.data.paymentInfo,num(result.amount)));
+   if(num(result.creditAmount)>0)ticketLines.push('Reste à payer : '+money(result.creditAmount)+(proposal.data.promiseDate?' (promesse : '+promiseLabel(proposal.data.promiseDate)+')':''));
+   ticketLines.push('','Aw ni baraka ! Merci de votre confiance.');
+   remember({lastTicket:{phone:proposal.data.clientPhone,text:ticketLines.join('\n'),at:Date.now()}});
+   doneActions=['ticketwa'];
   }
   var nextQueued=queueNextAction(text);
-  if(nextQueued){nextQueued.proposalDoneId=proposal.id;return nextQueued}
-  return actionResult(text,{followups:followups,proposalDoneId:proposal.id});
+  if(nextQueued){nextQueued.proposalDoneId=proposal.id;if(doneActions.length)nextQueued.actions=doneActions;return nextQueued}
+  return actionResult(text,{followups:followups,proposalDoneId:proposal.id,actions:doneActions});
  }catch(e){
   return actionResult('⚠️ '+(redoDone?'J’ai retiré l’ancienne saisie, mais la nouvelle n’est pas passée.':'Je n’ai rien enregistré.')+'\n\n'+(e&&e.message?e.message:'Réessaie.')+'\n\nTu peux corriger, réessayer avec **oui**, ou annuler avec **non**.',{proposal:proposal});
  }
@@ -10581,9 +10763,10 @@ function localAnswer(raw){
  }
  return null;
 }
-function actionLabel(a){return{stock:'Ouvrir Stock',ventes:'🧺 Ouvrir Ventes',dettes:'Ouvrir Dettes',plus:'➕ Ouvrir Plus',inventaire:'📦 Ouvrir l’inventaire',fournisseurs:'Achats fournisseurs',relances:'🔔 Relancer les dettes',whatsapp:'Aide WhatsApp'}[a]||({'premium:vente':'⭐ Ouvrir Vente avancée','premium:rapports':'📊 Ouvrir Rapports','premium:vendeurs':'👥 Vendeurs & PIN','premium:journal':'🕘 Ouvrir Journal','premium:credit':'💳 Limites de crédit','premium:commandes':'🚚 Commandes fournisseurs','premium:catalogue':'🛍️ Ouvrir Catalogue WhatsApp','premium:sauvegarde':'🛡️ Sauvegarde','premium:pays':'🌍 Pays & limites','premium:ia':'✨ Actions IA'}[a]||a)}
+function actionLabel(a){return{stock:'Ouvrir Stock',ventes:'🧺 Ouvrir Ventes',dettes:'Ouvrir Dettes',plus:'➕ Ouvrir Plus',inventaire:'📦 Ouvrir l’inventaire',fournisseurs:'Achats fournisseurs',relances:'🔔 Relancer les dettes',whatsapp:'Aide WhatsApp',ticketwa:'🧾 Ticket WhatsApp au client'}[a]||({'premium:vente':'⭐ Ouvrir Vente avancée','premium:rapports':'📊 Ouvrir Rapports','premium:vendeurs':'👥 Vendeurs & PIN','premium:journal':'🕘 Ouvrir Journal','premium:credit':'💳 Limites de crédit','premium:commandes':'🚚 Commandes fournisseurs','premium:catalogue':'🛍️ Ouvrir Catalogue WhatsApp','premium:sauvegarde':'🛡️ Sauvegarde','premium:pays':'🌍 Pays & limites','premium:ia':'✨ Actions IA'}[a]||a)}
 function goAction(a){
  if(String(a).indexOf('premium:')===0){closeChat();setTimeout(function(){if(window.waariPremiumView)window.waariPremiumView(String(a).slice(8))},80);return}
+ if(a==='ticketwa'){var tk=brain.lastTicket;if(tk&&tk.phone){var tn=String(tk.phone).replace(/\D/g,'');if(tn.length===8)tn='223'+tn;window.open('https://wa.me/'+tn+'?text='+encodeURIComponent(tk.text||''),'_blank')}return}
  if(a==='whatsapp'){window.open('https://wa.me/22390561279?text='+encodeURIComponent('Bonjour WAARI, j’ai besoin d’aide dans l’application.'),'_blank');return}
  closeChat();
  setTimeout(function(){
