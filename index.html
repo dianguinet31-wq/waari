@@ -11001,7 +11001,7 @@ function viewAccueil(msg){
  var fin=document.getElementById('wp-ac-fin');
  if(fin)fin.onclick=function(){location.reload()};
 }
-try{window.__waariAccueil=viewAccueil}catch(e){}
+try{window.__waariAccueil=viewAccueil;window.__waariHub=openHub}catch(e){}
 
 /* ---------- Hub : ordre du système d'information ----------
    1 Vendre -> 2 Clients -> 3 Stock -> 4 Contrôler -> 5 Équipe -> 6 Réglages
@@ -11614,17 +11614,7 @@ function inject(){
   try{
    refreshActorUI();
    ['waari-premium-card','waari-devis-card','waari-cloture-card'].forEach(function(id){var els=document.querySelectorAll('#'+id);for(var i=1;i<els.length;i++)els[i].remove()});
-   var h1=document.querySelector('h1');
-   if(!h1||h1.textContent.trim()!=='Plus')return;
-   if(document.getElementById('waari-premium-card'))return;
-   var card=document.createElement('button');
-   card.type='button';card.id='waari-premium-card';
-   card.style.cssText='display:flex;width:100%;align-items:center;gap:13px;margin:14px 0;border:1.5px solid #ffd9a8;border-radius:20px;padding:16px;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(135deg,#fff7e8,#e6f6ec);color:'+DARK+';box-sizing:border-box';
-   var a=actor();
-   card.innerHTML='<span style="font-size:30px">⭐</span><span style="flex:1;min-width:0"><b style="font-size:17px">Fonctions avancées</b><br><span style="color:'+MUTED+';font-weight:650">Vendre · clients · stock · contrôler · équipe · réglages</span></span><span style="font-size:22px;font-weight:900">›</span>';
-   card.onclick=openHub;
-   var main=document.querySelector('main')||h1.parentElement;
-   if(main)main.insertBefore(card,main.children[1]||null);
+   /* v61 : bouton Fonctions avancées déplacé dans la barre du bas, à côté du bouton Plus. Pas de doublon ici. */
   }catch(e){}
  });
 }
@@ -12014,6 +12004,43 @@ function montrer(){
 }
 setTimeout(montrer,2500);
 setTimeout(montrer,7000);
+})();
+</script>
+<script id="waari-v61-bouton-avance">
+(function(){
+'use strict';
+var busy=false;
+function run(){
+ if(busy)return;busy=true;
+ requestAnimationFrame(function(){
+  busy=false;
+  try{
+   var inner=document.querySelector('.waari-nav-inner');
+   if(!inner)return;
+   inner.style.gridTemplateColumns='repeat(6,minmax(0,1fr))';
+   var btn=document.getElementById('waari-nav-avance');
+   if(!btn){
+    btn=document.createElement('button');
+    btn.type='button';
+    btn.id='waari-nav-avance';
+    btn.setAttribute('aria-label','Fonctions avancées');
+    btn.style.cssText='display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;border-radius:16px;padding:6px 0;font:inherit;font-size:11.5px;font-weight:700;color:#8a968e;cursor:pointer;min-width:0';
+    btn.innerHTML='<span style="font-size:20px;line-height:24px;height:24px">⭐</span><span>Avancé</span>';
+    btn.onclick=function(){if(window.__waariHub)window.__waariHub()};
+    var dernier=inner.lastElementChild;
+    if(dernier)inner.insertBefore(btn,dernier);else inner.appendChild(btn);
+   }
+   var ouvert=!!document.getElementById('waari-premium-ov');
+   btn.style.color=ouvert?'#00963f':'#8a968e';
+   inner.querySelectorAll('button').forEach(function(b){b.style.fontSize='11.5px'});
+  }catch(e){}
+ });
+}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',run);
+run();
+setTimeout(run,600);
+setTimeout(run,1800);
 })();
 </script>
 </body>
