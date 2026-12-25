@@ -9645,7 +9645,7 @@ function keyOf(el){
  if(el.id==='waari-auto-backup-card')return'compte';
  if(el.classList&&el.classList.contains('waari-group-label'))return'label:'+el.getAttribute('data-group');
  if(el.tagName!=='SECTION')return'other';
- var h=el.querySelector('h2');
+ var h=el.querySelector('h2,button');
  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
  if(t==='Bilan')return'bilan';
  if(t==='Dépenses')return'depenses';
@@ -9675,13 +9675,16 @@ function run(){
   for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==='Plus'){h1=hs[i];break}}
   if(!h1){
    var sub=document.getElementById('waari-plus-sub');if(sub)sub.remove();
+   var premiumOld=document.getElementById('waari-premium-card');if(premiumOld)premiumOld.remove();
    document.querySelectorAll('.waari-group-label').forEach(function(el){el.remove()});
    return;
   }
   var parent=h1.parentElement;if(!parent)return;
+  var premiumCard=document.getElementById('waari-premium-card');
+  if(premiumCard&&premiumCard.parentElement!==parent)parent.appendChild(premiumCard);
   /* Doublon enleve : le guide est deja dans l'Aide IA. */
   parent.querySelectorAll('section').forEach(function(sec){
-   var h=sec.querySelector('h2');
+   var h=sec.querySelector('h2,button');
    var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
    if(t==='Comment ça marche'){sec.style.display='none';sec.setAttribute('data-waari-doublon','guide-ia')}
   });
