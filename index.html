@@ -7444,10 +7444,10 @@ function canonical(raw){
  var words={vandre:'vendre',ventte:'vente',vante:'vente',stok:'stock',stokc:'stock',invantaire:'inventaire',inventair:'inventaire',fourniseur:'fournisseur',fournisser:'fournisseur',grossiste:'fournisseur',det:'dette',dettes:'dette',credi:'credit',benefis:'benefice',benefisse:'benefice',depens:'depense',depenses:'depense',factur:'facture',instaler:'installer',telephon:'telephone',ordinater:'ordinateur',oublier:'oublie',passeword:'mot de passe',motdepass:'mot de passe',produi:'produit',produits:'produit',clientt:'client',clients:'client',prixx:'prix',combienn:'combien',pourkoi:'pourquoi',koman:'comment',commen:'comment',feere:'vente',juru:'dette',wari:'argent',sugu:'boutique',songo:'prix',previzon:'prevision',previsionn:'prevision',objectiff:'objectif',
    diagnosic:'diagnostic',arivage:'arrivage',arivaj:'arrivage',grosiste:'grossiste',fournisser2:'fournisseur',santte:'sante',riske:'risque',promosyon:'promotion',messaj:'message',
    tendanse:'tendance',kapitale:'capital',valer:'valeur',rotasion:'rotation',fidel:'fidele',
-   demen:'demain',ajourdhui:'aujourd hui',aujourdui:'aujourd hui',semene:'semaine',moii:'mois',
+   fila:'deux',saba:'trois',naani:'quatre',duuru:'cinq',tan:'dix',demen:'demain',ajourdhui:'aujourd hui',aujourdui:'aujourd hui',semene:'semaine',moii:'mois',
    anne:'annee',caise:'caisse',bloquee:'bloque',alertte:'alerte',promesse:'promesse'};
  Object.assign(words,worldCanonicalWords());
- var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte','prevision','objectif','diagnostic','sante','risque','promotion','message','tendance','capital','valeur','rotation','fidele','demain','semaine','annee','caisse','bloque','marge','plan','rapport','fermeture','opportunite','memoire','souviens','retiens','lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche','janvier','fevrier','mars','avril','juin','juillet','aout','septembre','octobre','novembre','decembre','promet','promesse','monnaie','billet'];
+ var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte','prevision','objectif','diagnostic','sante','risque','promotion','message','tendance','capital','valeur','rotation','fidele','demain','semaine','annee','caisse','bloque','marge','plan','rapport','fermeture','opportunite','memoire','souviens','retiens','lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche','janvier','fevrier','mars','avril','juin','juillet','aout','septembre','octobre','novembre','decembre','promet','promesse','monnaie','billet','retour','cloture','inventaire','commande','relance','echange','rembourse','rapporte','casse','abime'];
  q=q.trim().split(/\s+/).filter(Boolean).map(function(t){
   if(words[t])return words[t];
   if(t.length>=5&&!/^\d+$/.test(t)){
@@ -8511,7 +8511,7 @@ function opportunitiesAnswer(){
  return resultAdv('🚀 Opportunités pour gagner plus :\n'+out.slice(0,4).map(function(x,i){return (i+1)+'. '+x}).join('\n'),'opportunite',['ventes','stock'],['Plan du jour','Écris une promo WhatsApp','Produit le plus rentable']);
 }
 function capabilitiesAnswer(){
- return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et **saisir directement dans WAARI à ta place**, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\n• « change la langue en anglais » · « ouvre le stock » · « va dans les dettes »\n• Monnaie : « vendu 1 huile, client a donné 2 000 » je calcule la monnaie à rendre\n• Pour un montant : « vends pour 5 000 de riz »\n• Promesse : « Awa me doit 15 000, elle paie vendredi » · « Awa promet de payer demain »\n• Prix : « change le prix du riz à 26 000 »\n• Après une vente : « même chose » je répète la vente\n• Après une saisie : « non, quantité 3 » je corrige · « annule » je retire\nTu parles, je saisis **directement** dans WAARI, comme si c’était toi. Si je me trompe, dis « annule » ou corrige-moi.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
+ return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres et **saisir directement dans WAARI à ta place**, même hors ligne.\n\nÉcris comme tu parles :\n• « j’ai vendu 2 riz, espèces »\n• « transport 2 000 »\n• « Awa me doit 15 000 »\n• « Moussa a payé 10 000 de sa dette »\n• « ajoute produit huile 1L quantité 20 prix achat 900 prix vente 1200 »\n• « arrivage 10 riz total 250 000 payé 100 000 fournisseur Moussa »\n• « j’ai payé fournisseur Moussa 50 000 »\n• « corrige stock riz : il reste 7 »\n• « vérifie mes erreurs » · « guide-moi »\n• Panier : « j’ai vendu 2 riz et 3 huile 1L, espèces »\n• Plusieurs actions : « vendu 2 riz espèces et transport 2 000 et Awa me doit 5 000 »\n• « change la langue en anglais » · « ouvre le stock » · « va dans les dettes »\n• Monnaie : « vendu 1 huile, client a donné 2 000 » je calcule la monnaie à rendre\n• Pour un montant : « vends pour 5 000 de riz »\n• Promesse : « Awa me doit 15 000, elle paie vendredi » · « Awa promet de payer demain »\n• Prix : « change le prix du riz à 26 000 »\n• Retour / échange : « retour 1 huile » · « échange 1 huile contre 1 sucre »\n• Clôture : « clôture caisse compté 125 000 » je compare avec l’attendu\n• Inventaire parlé : « inventaire : riz 18, huile 25, sucre 40 »\n• Stock : « ajoute 5 au stock du riz » · « retire 2 du stock huile, casse »\n• Commande : « commande 10 riz chez Moussa »\n• Client : « nouveau client Awa 76 12 34 56 » · « limite crédit Awa 50 000 »\n• « relance Awa » · « appelle Awa » · « partage le résumé sur WhatsApp »\n• Après une vente : « même chose » je répète la vente\n• Après une saisie : « non, quantité 3 » je corrige · « annule » je retire\nTu parles, je saisis **directement** dans WAARI, comme si c’était toi. Si je me trompe, dis « annule » ou corrige-moi.\n\nEssaie aussi :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes et le français simple. 🌍 Je parle plusieurs langues : écris « langue » pour choisir. Le bambara est un choix, jamais imposé.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
 }
 function advancedAnswer(q,raw){
  var mem=memoryAnswer(q,raw);if(mem)return mem;
@@ -10039,8 +10039,340 @@ function repeatLastSale(){
  return last.kind==='basket'?buildBasket(data):buildSale(data);
 }
 
+function patronOnlyMsg(what){
+ if(actorRole()!=='vendeur')return null;
+ return actionResult(what+' est réservé au **patron**. Appelle le patron, ou écris une vente, je peux la saisir pour toi.',{followups:['Résumé de ma boutique','Stock faible ?']});
+}
+function qtyForProduct(seg,product){
+ var items=basketPhraseItems(seg);
+ var it=items.find(function(x){return String(x.productId)===String(product.id)});
+ if(it&&num(it.quantity)>0)return num(it.quantity);
+ var toks=numberTokens(seg).filter(function(t){return t.value>0&&t.value<1000&&!t.unit});
+ return toks.length?toks[0].value:0;
+}
+function returnableLines(sa){
+ var lines=[];
+ if(sa.items&&sa.items.length){
+  sa.items.forEach(function(l,i){lines.push({key:'i'+i,productId:l.productId,label:l.label||sa.label,quantity:num(l.quantity),unitPrice:num(l.unitPrice)||(num(l.quantity)?num(l.amount)/num(l.quantity):0),amount:num(l.amount),returned:0})});
+ }else{
+  lines.push({key:'i0',productId:sa.productId,label:sa.label,quantity:num(sa.quantity)||1,unitPrice:num(sa.quantity)?num(sa.amount)/num(sa.quantity):num(sa.amount),amount:num(sa.amount),returned:0});
+ }
+ arr(state(),'retours').filter(function(r){return String(r.saleId)===String(sa.id)}).forEach(function(r){
+  (r.lines||[]).forEach(function(l){
+   var x=lines.find(function(y){return y.key===l.key});
+   if(x)x.returned+=num(l.quantity);
+  });
+ });
+ lines.forEach(function(l){l.remaining=Math.round((l.quantity-l.returned)*1000)/1000});
+ return lines;
+}
+function findReturnSale(productId,qty){
+ var sales=arr(state(),'sales').slice().sort(function(a,b){return new Date(b.createdAt)-new Date(a.createdAt)});
+ var fallback=null;
+ for(var i=0;i<sales.length;i++){
+  var sa=sales[i];
+  if(Date.now()-new Date(sa.createdAt).getTime()>60*86400000)continue;
+  var line=returnableLines(sa).find(function(l){return String(l.productId)===String(productId)&&l.remaining>0});
+  if(!line)continue;
+  if(line.remaining>=qty-0.0001)return{sale:sa,line:line};
+  if(!fallback)fallback={sale:sa,line:line};
+ }
+ return fallback;
+}
+function parseRetourAction(q,raw){
+ if(/(comment|pourquoi|combien)/.test(q))return null;
+ var isEchange=/\bechange\b/.test(q)&&/\bcontre\b/.test(q);
+ if(!isEchange&&!/(^|\b)(retour|rapporte|rembourse|remboursement)\b/.test(q))return null;
+ if(/(retour|retours) (du jour|de la semaine|du mois)/.test(q))return null;
+ var parts=q.split(/\s+contre\s+/);
+ var left=parts[0],right=parts[1]||'';
+ var cand=productCandidates(left);
+ if(!cand.length)return null;
+ var p=cand[0].product;
+ var qte=qtyForProduct(left,p)||1;
+ var found=findReturnSale(p.id,qte);
+ if(!found){
+  return actionResult('Je ne trouve pas de vente récente de **'+productLabel(p)+'** à retourner.\n\nLe retour doit être lié à une vente enregistrée dans WAARI. Vérifie le produit, ou ouvre Ventes pour choisir la vente.',{actions:['ventes'],followups:['Résumé de ma boutique']});
+ }
+ if(qte>found.line.remaining+0.0001){
+  return actionResult('⚠️ Dans la dernière vente de **'+productLabel(p)+'**, on peut retourner au maximum **'+qty(found.line.remaining)+'**.\n\nÉcris par exemple : « retour '+qty(found.line.remaining)+' '+norm(p.name)+' ».',{followups:['Résumé de ma boutique']});
+ }
+ var patron=patronOnlyMsg(isEchange?'Un échange':'Un retour / remboursement');
+ if(patron)return patron;
+ var abime=/(casse|abime|defaut|gate|pourri)/.test(q);
+ var method=/(orange)/.test(q)?'orange':(/(wave)/.test(q)?'wave':(/(moov)/.test(q)?'moov':(/(sama)/.test(q)?'sama':(/(carte)/.test(q)?'carte':''))));
+ if(!method)method=['especes','orange','wave','moov','sama','carte'].indexOf(found.sale.payment)>=0?found.sale.payment:'especes';
+ var returned=window.__waariRoundMoney(found.line.unitPrice*qte);
+ var body={saleId:found.sale.id,type:isEchange?'echange':'remboursement',reason:abime?'defaut':'autre',lines:[{key:found.line.key,quantity:qte,condition:abime?'abime':'bon'}],payment:method};
+ var data={label:productLabel(p),qty:qte,returned:returned,type:body.type,customer:found.sale.customer||''};
+ var saleDate=new Date(found.sale.createdAt).toLocaleDateString('fr-FR');
+ var summary=(isEchange?'🔄 **Je saisis cet échange**':'↩️ **Je saisis ce retour**')+'\n• Rendu : '+qty(qte)+' × '+productLabel(p)+' = '+money(returned)+'\n• Vente d’origine : '+saleDate+(found.sale.customer?' · '+found.sale.customer:'')+(abime?'\n• État : abîmé, il ne retourne pas en stock':'\n• État : bon, il retourne en stock');
+ if(isEchange){
+  var cand2=productCandidates(right);
+  if(!cand2.length)return actionResult('D’accord pour l’échange. **Le client prend quoi à la place ?**\n\nÉcris par exemple : « échange 1 '+norm(p.name)+' contre 1 sucre ».',{followups:['Stock faible ?']});
+  var p2=cand2[0].product,qty2=qtyForProduct(right,p2)||1;
+  if(qty2>num(p2.quantity))return actionResult('⚠️ Stock insuffisant pour **'+productLabel(p2)+'** : il reste seulement **'+qty(p2.quantity)+'**.',{followups:['Stock faible ?']});
+  var exAmount=window.__waariRoundMoney(num(p2.price)*qty2);
+  body.exchangeLines=[{productId:p2.id,quantity:qty2}];
+  data.exchangeLabel=productLabel(p2);data.exchangeQty=qty2;data.diff=exAmount-returned;
+  summary+='\n• Pris à la place : '+qty(qty2)+' × '+productLabel(p2)+' = '+money(exAmount);
+  summary+='\n• '+(data.diff>0?'Le client ajoute : **'+money(data.diff)+'**':(data.diff<0?'Tu rends au client : **'+money(-data.diff)+'**':'Échange sans différence de prix'));
+ }else{
+  summary+='\n• Remboursement : **'+money(returned)+'**'+(found.sale.payment==='credit'?' (la dette du client va baisser)':'');
+ }
+ return proposalResult('retour','recordRetour',body,data,summary);
+}
+function cloturePreviewLocal(){
+ var now=new Date();
+ var today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ var methods=['especes','orange','wave','moov','sama','carte'];
+ var lines={};methods.forEach(function(m){lines[m]={ventes:0,dettes:0,retours:0,depenses:0,attendu:0}});
+ var st=state(),nbVentes=0,creditJour=0;
+ function key(v){var d=new Date(v);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ arr(st,'sales').forEach(function(x){
+  if(key(x.createdAt)!==today)return;
+  nbVentes++;
+  if(Array.isArray(x.payments)&&x.payments.length){x.payments.forEach(function(p){if(lines[p.method])lines[p.method].ventes+=num(p.amount)});creditJour+=num(x.creditAmount)}
+  else if(x.payment==='credit')creditJour+=num(x.amount);
+  else if(lines[x.payment])lines[x.payment].ventes+=num(x.amount);
+  else lines.especes.ventes+=num(x.amount);
+ });
+ arr(st,'payments').forEach(function(p){
+  if(key(p.createdAt)!==today||p.retourId!=null||p.initial)return;
+  var m=methods.indexOf(p.payment)>=0?p.payment:'especes';
+  lines[m].dettes+=num(p.amount);
+ });
+ arr(st,'retours').forEach(function(r){
+  if(key(r.createdAt)!==today)return;
+  if(r.mode==='dette')creditJour+=num(r.diff);
+  if(r.cashPayment&&lines[r.cashPayment])lines[r.cashPayment].retours+=num(r.cashAmount);
+ });
+ arr(st,'expenses').forEach(function(e){
+  if(key(e.createdAt)!==today)return;
+  var m=methods.indexOf(e.payment)>=0?e.payment:'especes';
+  lines[m].depenses+=num(e.amount);
+ });
+ methods.forEach(function(m){var l=lines[m];l.attendu=window.__waariRoundMoney(l.ventes+l.dettes+l.retours-l.depenses)});
+ var clotures=arr(st,'clotures').slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))});
+ var deja=clotures.find(function(c){return c.date===today})||null;
+ var prev=null;clotures.forEach(function(c){if(c.date<today)prev=c});
+ return{date:today,lines:lines,nbVentes:nbVentes,creditJour:window.__waariRoundMoney(creditJour),fondMatin:prev?num(prev.fondLaisse):null,deja:deja};
+}
+function parseClotureAction(q,raw){
+ if(/(comment|pourquoi|quand|combien)/.test(q))return null;
+ if(!/\b(cloture|cloturer|ferme la caisse|fermer la caisse)\b/.test(q))return null;
+ var prev=cloturePreviewLocal();
+ if(prev.deja){
+  return actionResult('🌙 La caisse d’aujourd’hui est déjà clôturée.\n• Fond laissé : '+money(prev.deja.fondLaisse)+'\n\nSi tu dois la refaire, dis « annule » juste après, ou passe par Ventes.',{actions:['ventes'],followups:['Résumé de ma boutique']});
+ }
+ var attenduJour=prev.lines.especes.attendu;
+ var fondConnu=prev.fondMatin;
+ var toks=numberTokens(q).filter(function(t){return t.value>=100});
+ var counted=null,retrait=0,fondMatin=fondConnu;
+ var mCompte=q.match(/(?:compte|trouve|caisse)\s+(?:de\s+)?(\d{1,3}(?: \d{3})+|\d{3,})/);
+ if(mCompte)counted=parseFloat(mCompte[1].replace(/ /g,''));
+ var mRetrait=q.match(/retrait\s+(?:de\s+)?(\d{1,3}(?: \d{3})+|\d{3,})/);
+ if(mRetrait)retrait=parseFloat(mRetrait[1].replace(/ /g,''));
+ var mFond=q.match(/fond(?: de caisse)?(?: du matin| matin)?\s+(?:de\s+)?(\d{1,3}(?: \d{3})+|\d{2,})/);
+ if(mFond)fondMatin=parseFloat(mFond[1].replace(/ /g,''));
+ if(counted==null&&toks.length===1&&/(cloture|ferme)/.test(q))counted=toks[0].value;
+ if(counted==null){
+  var txt='🌙 **Clôture de caisse du soir**\n• Ventes aujourd’hui : '+prev.nbVentes+'\n• Espèces attendues pour la journée : **'+money(attenduJour)+'**';
+  if(fondConnu!=null)txt+='\n• Fond du matin : '+money(fondConnu)+'\n• Total attendu dans la caisse : **'+money(fondConnu+attenduJour)+'**';
+  if(prev.creditJour>0)txt+='\n• Crédit du jour : '+money(prev.creditJour);
+  txt+='\n\nCompte les billets et écris : « clôture caisse compté 125 000 ».'+(fondConnu==null?'\nPremière clôture : ajoute le fond du matin, par exemple « fond matin 5 000 » (0 si la caisse était vide).':'');
+  return actionResult(txt,{followups:['Argent en caisse','Résumé de ma boutique']});
+ }
+ var patron=patronOnlyMsg('La clôture de caisse');
+ if(patron)return patron;
+ if(fondMatin==null){
+  return actionResult('Première clôture : **il y avait combien dans la caisse ce matin ?**\n\nRéécris par exemple : « clôture caisse compté '+money(counted).replace(' FCFA','')+', fond matin 5 000 » (fond matin 0 si la caisse était vide).',{followups:['Argent en caisse']});
+ }
+ if(retrait>counted)return actionResult('⚠️ Le retrait '+money(retrait)+' dépasse les espèces comptées '+money(counted)+'. Corrige le retrait.',{followups:['Argent en caisse']});
+ var attendu=fondMatin+attenduJour,ecart=counted-attendu;
+ var noteMatch=String(raw||'').match(/note\s*[:\-]?\s+(.{3,120})$/i);
+ var note=noteMatch?noteMatch[1].trim():(ecart!==0?'Écart noté via assistant IA, à vérifier':'');
+ var body={date:prev.date,counted:{especes:counted},retrait:retrait,note:note};
+ if(prev.fondMatin==null)body.fondMatin=fondMatin;
+ var data={counted:counted,attendu:attendu,ecart:ecart,retrait:retrait,fondLaisse:counted-retrait,nbVentes:prev.nbVentes};
+ var summary='🌙 **Je clôture la caisse d’aujourd’hui**\n• Fond du matin : '+money(fondMatin)+'\n• Espèces de la journée : '+money(attenduJour)+'\n• Attendu dans la caisse : **'+money(attendu)+'**\n• Compté : **'+money(counted)+'**\n• '+(ecart===0?'✅ Caisse juste, aucun écart':(ecart<0?'⚠️ Il manque : **'+money(-ecart)+'**':'⚠️ Il y a en plus : **'+money(ecart)+'**'));
+ if(retrait>0)summary+='\n• Retrait : '+money(retrait)+'\n• Fond laissé pour demain : **'+money(counted-retrait)+'**';
+ return proposalResult('cloture','recordCloture',body,data,summary);
+}
+function parseInventaireAction(q,raw){
+ if(/(comment|pourquoi|quand)/.test(q))return null;
+ if(!/\b(inventaire|comptage)\b/.test(q)&&!/compte le stock/.test(q))return null;
+ var products=arr(state(),'products'),firstCount={};
+ products.forEach(function(p){var f=norm(p.name).split(/\s+/)[0];if(f)firstCount[f]=(firstCount[f]||0)+1});
+ var mentions=[];
+ products.forEach(function(p){
+  var variants=[];
+  [norm(productLabel(p)),norm(p.name)].forEach(function(v){if(v&&variants.indexOf(v)<0)variants.push(v)});
+  var first=norm(p.name).split(/\s+/)[0];
+  if(first&&first.length>=3&&firstCount[first]===1&&variants.indexOf(first)<0)variants.push(first);
+  var best=null;
+  variants.forEach(function(v){
+   var idx=(' '+q+' ').indexOf(' '+v+' ');
+   if(idx>=0&&(!best||v.length>best.variant.length))best={index:idx,variant:v};
+  });
+  if(best)mentions.push({p:p,index:best.index});
+ });
+ mentions.sort(function(a,b){return a.index-b.index});
+ var lines=[],seen={},missing=[];
+ mentions.forEach(function(m,i){
+  var p=m.p;
+  if(seen[p.id])return;
+  var seg=q.slice(m.index,i+1<mentions.length?mentions[i+1].index:q.length);
+  var before=q.slice(Math.max(0,m.index-14),m.index).trim();
+  var bm=before.match(/(\d+(?:[,.]\d+)?)$/);
+  var toks=[];
+  if(bm&&!/inventaire$/.test(before))toks=[{value:parseFloat(bm[1].replace(',','.'))}];
+  if(!toks.length){
+   toks=numberTokens(seg).filter(function(t){return !t.unit&&t.value>=0&&t.value<100000});
+   var detailNums=String(p.detail||'').match(/\d+/g)||[];
+   toks=toks.filter(function(t){return detailNums.indexOf(String(t.value))<0||toks.length>1});
+  }
+  if(!toks.length){missing.push(productLabel(p));return}
+  var compte=toks[toks.length-1].value;
+  seen[p.id]=1;
+  lines.push({productId:p.id,label:productLabel(p),compte:compte,current:num(p.quantity),unit:p.unit||'pièce'});
+ });
+ if(!lines.length)return null;
+ var patron=patronOnlyMsg('L’inventaire');
+ if(patron)return patron;
+ var raison=/(casse)/.test(q)?'casse':(/(vol)/.test(q)?'vol_possible':(/(perte|perdu)/.test(q)?'perte':(/(retrouve)/.test(q)?'retrouve':(/(erreur)/.test(q)?'erreur_saisie':'a_verifier'))));
+ var body={lines:lines.map(function(l){return{productId:l.productId,compte:l.compte,baseQuantity:l.current,raison:raison}})};
+ var summary='📋 **Je saisis cet inventaire de '+lines.length+' produit(s)**\n'+lines.map(function(l){
+  var d=l.compte-l.current;
+  return '• '+l.label+' : WAARI dit '+qty(l.current)+', compté **'+qty(l.compte)+'**'+(d===0?' ✅ juste':(d<0?' ⚠️ manque '+qty(-d):' ⚠️ en plus '+qty(d)));
+ }).join('\n');
+ if(missing.length)summary+='\n• Sans quantité comptée, je ne touche pas : '+missing.join(', ');
+ summary+='\n\nLe stock sera corrigé avec les quantités comptées.';
+ return proposalResult('inventaire','applyInventaire',body,{lines:lines,noUndo:true},summary);
+}
+function parseAdjustStockAction(q,raw){
+ if(!/\bstock\b/.test(q))return null;
+ if(!/(ajoute|retire|enleve|augmente|diminue|rajoute)/.test(q))return null;
+ if(/(produit|nouveau)/.test(q))return null;
+ var cand=productCandidates(q);
+ if(!cand.length)return null;
+ var p=cand[0].product;
+ var toks=numberTokens(q).filter(function(t){return t.value>0&&t.value<100000&&!t.unit});
+ if(!toks.length)return null;
+ var amount=toks[0].value;
+ var negative=/(retire|enleve|diminue)/.test(q);
+ var delta=negative?-amount:amount;
+ if(negative&&amount>num(p.quantity)){
+  return actionResult('⚠️ Il reste seulement **'+qty(p.quantity)+' '+(p.unit||'pièce')+'** de '+productLabel(p)+'. On ne peut pas retirer '+qty(amount)+'.',{followups:['Stock faible ?']});
+ }
+ var patron=patronOnlyMsg('Corriger le stock');
+ if(patron)return patron;
+ var raison=/(casse)/.test(q)?' (casse)':(/(perdu|perte)/.test(q)?' (perte)':(/(retrouve)/.test(q)?' (retrouvé)':''));
+ var data={label:productLabel(p),delta:delta,current:num(p.quantity),after:num(p.quantity)+delta,unit:p.unit||'pièce'};
+ var summary='📦 **Je corrige le stock**'+raison+'\n• '+productLabel(p)+' : '+qty(p.quantity)+' → **'+qty(data.after)+' '+data.unit+'** ('+(delta>0?'+':'')+qty(delta)+')\n• Ce n’est pas un achat fournisseur, juste une correction de stock.';
+ return proposalResult('adjustStock','adjustStock',{id:p.id,delta:delta},data,summary);
+}
+function parseCommandeAction(q,raw){
+ if(/(comment|pourquoi|combien)/.test(q))return null;
+ if(!/\bcommande\b/.test(q))return null;
+ var items=basketPhraseItems(q).filter(function(it){return num(it.quantity)>0});
+ if(!items.length)return null;
+ var phone=extractPhone(raw);
+ var fname='';
+ var mChez=String(raw||'').match(/chez\s+([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,32})/i);
+ if(mChez)fname=cleanTitle(mChez[1].replace(/\d[\d\s.-]*$/,'').trim());
+ if(!fname){
+  var mF=String(raw||'').match(/fournisseur\s+([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,32}?)(?:\s*:|\s+\d|$)/i);
+  if(mF)fname=cleanTitle(mF[1].trim());
+ }
+ if(!fname){
+  return actionResult('D’accord pour la commande. **C’est chez quel fournisseur ?**\n\nÉcris par exemple : « commande 10 riz chez Moussa ».',{followups:['Résumé de ma boutique']});
+ }
+ var patron=patronOnlyMsg('Une commande fournisseur');
+ if(patron)return patron;
+ var total=0;
+ var lines=items.map(function(it){
+  var p=arr(state(),'products').find(function(x){return String(x.id)===String(it.productId)});
+  total+=num(it.quantity)*num(p.costPrice);
+  return '• '+qty(it.quantity)+' × '+productLabel(p)+' (achat '+money(p.costPrice)+')';
+ });
+ var expected=promiseDateParse(q);
+ var body={fournisseur:fname,phone:phone,items:items.map(function(it){return{productId:it.productId,quantity:it.quantity}}),expectedDate:expected||'',note:'Commande notée avec l’assistant WAARI'};
+ var summary='🚚 **Je note cette commande fournisseur**\n• Fournisseur : '+fname+(phone?' · '+phone:'')+'\n'+lines.join('\n')+'\n• Total estimé : **'+money(total)+'**'+(expected?'\n• Arrivée prévue : **'+promiseLabel(expected)+'**':'')+'\n• Le stock ne bouge pas tant que la commande n’est pas reçue.';
+ return proposalResult('commande','createCommandeFournisseur',body,{fournisseur:fname,total:total,count:items.length},summary);
+}
+function parseClientAction(q,raw){
+ var isNew=/(nouveau client|ajoute client|ajouter client|enregistre client|cree client)/.test(q);
+ var isLimit=/(limite.*credit|credit.*limite|peut prendre jusqu|plafond.*credit)/.test(q);
+ if(!isNew&&!isLimit)return null;
+ var phone=extractPhone(raw);
+ if(isLimit){
+  var toks=numberTokens(qWithoutPhone(q,phone)).filter(function(t){return t.value>=100});
+  if(!toks.length)return actionResult('La limite de crédit, c’est combien ?\n\nÉcris par exemple : « limite crédit Awa 50 000 ».',{followups:['Qui me doit ?']});
+  var limit=toks[toks.length-1].value;
+  var cl=extractClientName(q,raw);
+  if(!cl.name)return actionResult('C’est la limite de quel client ?\n\nÉcris par exemple : « limite crédit Awa Traore 50 000 ».',{followups:['Qui me doit ?']});
+  var patron=patronOnlyMsg('La limite de crédit');
+  if(patron)return patron;
+  var summary='💳 **Je mets cette limite de crédit**\n• Client : '+cl.name+'\n• Limite : **'+money(limit)+'**\n• Au-delà, WAARI refusera le crédit pour ce client.';
+  return proposalResult('creditLimit','setClientCredit',{customer:cl.name,phone:phone||cl.phone||'',creditLimit:limit},{clientName:cl.name,limit:limit,noUndo:true},summary);
+ }
+ var m=String(raw||'').match(/client\s+(.+)$/i);
+ var name='';
+ if(m)name=cleanNameTokens(norm(m[1]).split(/\s+/));
+ if(!name)return actionResult('D’accord, nouveau client. **Il s’appelle comment ?**\n\nÉcris par exemple : « nouveau client Awa Traore 76 12 34 56 ».',{followups:['Qui me doit ?']});
+ var exists=clientRecords().find(function(c){return norm(c.name)===norm(name)});
+ if(exists)return actionResult('**'+exists.name+'** est déjà dans tes clients'+(exists.phone?' · '+exists.phone:'')+'. Rien à ajouter.',{followups:['Qui me doit ?','Résumé de ma boutique']});
+ var summary2='👤 **J’ajoute ce client**\n• Nom : '+name+(phone?'\n• WhatsApp : '+phone:'\n• Sans numéro pour le moment');
+ return proposalResult('newClient','setClientCredit',{customer:name,phone:phone,creditLimit:0},{clientName:name,noUndo:true},summary2);
+}
+function parseContactAction(q,raw){
+ if(/(comment|pourquoi)/.test(q))return null;
+ var isRelance=/^relance\b/.test(q)||/(envoie|fais).{0,20}relance/.test(q);
+ var isAppel=/^appelle\b/.test(q)||/^appel\b/.test(q);
+ var isPartage=/(partage|envoie).{0,24}(resume|rapport)/.test(q)||/(resume|rapport).{0,16}whatsapp/.test(q);
+ if(isPartage){
+  var today=metrics('jour'),low=lowProducts(),debts=openDebts();
+  var debtTotal=debts.reduce(function(a,d){return a+d.reste},0);
+  var shop=(state().settings&&(state().settings.shopName||state().settings.ownerName))||'WAARI';
+  var text='📊 Résumé '+shop+'\nVentes aujourd’hui : '+today.sales.length+' · '+money(today.total)+'\nBénéfice estimé : '+money(today.profit)+'\nDettes clients : '+money(debtTotal)+'\nStock faible : '+low.length+' produit(s)'+(low.length?' ('+low.slice(0,5).map(function(p){return productLabel(p)}).join(', ')+')':'');
+  remember({lastShare:{text:text,at:Date.now()}});
+  return actionResult('📊 **Résumé prêt à partager**\n\n'+text.replace(/\n/g,'\n• ')+'\n\nTouche le bouton, WhatsApp te demandera à qui l’envoyer.',{actions:['sharewa'],followups:['Résumé de ma boutique','Qui me doit ?']});
+ }
+ if(!isRelance&&!isAppel)return null;
+ var cl=extractClientName(q,raw);
+ if(cl.ambiguous)return actionResult('Je vois plusieurs clients possibles. **C’est lequel ?**\n\n'+cl.ambiguous.map(function(c,i){return(i+1)+'. '+c.name}).join('\n'),{followups:['Qui me doit ?']});
+ if(!cl.name)return actionResult(isRelance?'Relancer quel client ? Écris par exemple : « relance Awa Traore ».':'Appeler quel client ? Écris par exemple : « appelle Awa Traore ».',{followups:['Qui me doit ?']});
+ var phone=cl.phone||'';
+ var debts2=openDebtList().filter(function(d){return norm(d.customer)===norm(cl.name)});
+ if(!phone&&debts2.length)phone=debts2[0].phone||'';
+ if(!phone)return actionResult('Je n’ai pas le numéro de **'+cl.name+'**.\n\nAjoute-le d’abord : « nouveau client '+cl.name+' 76 12 34 56 » avec son vrai numéro.',{followups:['Qui me doit ?']});
+ if(isAppel){
+  remember({lastCall:{phone:phone,name:cl.name,at:Date.now()}});
+  return actionResult('📞 **'+cl.name+'** · '+phone+'\n\nTouche le bouton pour appeler.',{actions:['callclient'],followups:['Qui me doit ?','Résumé de ma boutique']});
+ }
+ if(!debts2.length)return actionResult('**'+cl.name+'** ne te doit rien en ce moment. Pas besoin de relance.',{followups:['Qui me doit ?']});
+ var total=debts2.reduce(function(a,d){return a+d.reste},0);
+ var shop2=(state().settings&&(state().settings.shopName||state().settings.ownerName))||'WAARI';
+ var msg='Bonjour '+cl.name+', c’est '+shop2+'. Petit rappel amical : il reste '+money(total)+' à payer pour vos achats. Merci de passer quand vous pouvez. Aw ni baraka !';
+ remember({lastRelance:{phone:phone,text:msg,ids:debts2.map(function(d){return d.id}),at:Date.now()}});
+ return actionResult('🔔 **Relance prête pour '+cl.name+'**\n• Il te doit : **'+money(total)+'**\n• Message poli déjà écrit\n\nTouche le bouton, WhatsApp s’ouvrira avec le message. WAARI notera la relance.',{actions:['relancewa'],followups:['Qui me doit ?','Alertes importantes']});
+}
+function parseExtraActions(q,raw){
+ var r;
+ r=parseRetourAction(q,raw);if(r)return r;
+ r=parseClotureAction(q,raw);if(r)return r;
+ r=parseInventaireAction(q,raw);if(r)return r;
+ r=parseAdjustStockAction(q,raw);if(r)return r;
+ r=parseCommandeAction(q,raw);if(r)return r;
+ r=parseClientAction(q,raw);if(r)return r;
+ r=parseContactAction(q,raw);if(r)return r;
+ return null;
+}
+
 function parseOneAction(q,raw){
  var r;
+ r=parseExtraActions(q,raw);if(r)return r;
  r=parsePaySupplierAction(q,raw);if(r)return r;
  r=parseArrivageAction(q,raw);if(r)return r;
  r=parseAddProductAction(q,raw);if(r)return r;
@@ -10056,7 +10388,7 @@ function parseOneAction(q,raw){
 }
 function actionStartLike(seg){
  var q=canonical(seg);
- return /^(j ai vendu|je vends|vendu|vente|transport|loyer|electricite|carburant|essence|depense|arrivage|ajoute produit|nouveau produit|corrige stock|j ai paye|je paie|paye|dette|change|modifie|mets le prix)\b/.test(q)||/\bme doit\b/.test(q)||/\ba paye\b/.test(q)||/\bpromet\b/.test(q);
+ return /^(j ai vendu|je vends|vendu|vente|transport|loyer|electricite|carburant|essence|depense|arrivage|ajoute produit|nouveau produit|corrige stock|j ai paye|je paie|paye|dette|change|modifie|mets le prix|retour|echange|cloture|inventaire|commande|relance|nouveau client)\b/.test(q)||/\bme doit\b/.test(q)||/\ba paye\b/.test(q)||/\bpromet\b/.test(q);
 }
 function splitActionSegments(raw){
  var strong=String(raw||'').split(/\s*;\s*|\s+puis\s+|\s+ensuite\s+|\s+et aussi\s+|\s+aussi\s+/i).map(function(s){return s.trim()}).filter(function(s){return s.length>=3});
@@ -10591,7 +10923,7 @@ function actionAnswer(q,raw){
    if(nextAfterDraftCancel)return nextAfterDraftCancel;
    return actionResult('D’accord, on laisse cette action. Rien n’est enregistré.',{followups:['Résumé de ma boutique','Stock faible ?','Qui me doit ?']});
   }
-  var strongNew=/(j ai vendu|je vends|vends pour|donne pour|me doit|a paye|promet|change le prix|mets le prix|transport\s+\d|loyer\s+\d|depense\s+.+\d)/.test(q)&&q.split(/\s+/).length>4;
+  var strongNew=/(j ai vendu|je vends|vends pour|donne pour|me doit|a paye|promet|change le prix|mets le prix|retour|echange|cloture|inventaire|commande|relance|nouveau client|limite credit|transport\s+\d|loyer\s+\d|depense\s+.+\d)/.test(q)&&q.split(/\s+/).length>4;
   if(!strongNew)return continueDraft(draft,q,raw);
   remember({pendingDraft:null});
  }
@@ -10690,6 +11022,33 @@ async function executePendingAction(){
    text='✅ **Stock corrigé**\n• '+proposal.data.label+' : '+qty(proposal.data.before)+' → **'+qty(proposal.data.realQty)+'**\n\nWAARI et ta boutique disent maintenant la même chose.';
    last={endpoint:'adjustStock',body:{id:proposal.body.id,delta:-num(proposal.body.delta)},label:'Correction stock '+proposal.data.label,at:Date.now()};
    followups=['Stock faible ?','Résumé de ma boutique','Vérifie mes erreurs'];
+  }else if(proposal.kind==='retour'){
+   text=(proposal.data.type==='echange'?'✅ **Échange enregistré**':'✅ **Retour enregistré**')+'\n• Rendu : '+qty(proposal.data.qty)+' × '+proposal.data.label+' · '+money(proposal.data.returned);
+   if(proposal.data.type==='echange')text+='\n• Pris à la place : '+qty(proposal.data.exchangeQty)+' × '+proposal.data.exchangeLabel+'\n• '+(proposal.data.diff>0?'Le client ajoute : '+money(proposal.data.diff):(proposal.data.diff<0?'À rendre au client : '+money(-proposal.data.diff):'Sans différence de prix'));
+   else text+='\n• Remboursement : '+money(proposal.data.returned);
+   last={endpoint:'cancelRetour',body:{id:result.id},label:'Retour '+proposal.data.label,at:Date.now()};
+   followups=['Résumé de ma boutique','Stock faible ?','Qui me doit ?'];
+  }else if(proposal.kind==='cloture'){
+   text='🌙 **Caisse clôturée**\n• Compté : '+money(proposal.data.counted)+'\n• Attendu : '+money(proposal.data.attendu)+'\n• '+(proposal.data.ecart===0?'✅ Caisse juste':(proposal.data.ecart<0?'⚠️ Il manque '+money(-proposal.data.ecart)+', noté dans la clôture':'⚠️ En plus '+money(proposal.data.ecart)+', noté dans la clôture'))+'\n• Fond laissé pour demain : **'+money(proposal.data.fondLaisse)+'**';
+   last={endpoint:'cancelCloture',body:{id:result.id},label:'Clôture de caisse',at:Date.now()};
+   followups=['Résumé de ma boutique','Argent en caisse','Plan du jour'];
+  }else if(proposal.kind==='inventaire'){
+   text='📋 **Inventaire enregistré**\n'+proposal.data.lines.map(function(l){var d=l.compte-l.current;return '• '+l.label+' : **'+qty(l.compte)+' '+l.unit+'**'+(d===0?' ✅':(d<0?' (manque '+qty(-d)+')':' (en plus '+qty(d)+')'))}).join('\n')+'\n\nLe stock est corrigé.';
+   followups=['Stock faible ?','Résumé de ma boutique','Vérifie mes erreurs'];
+  }else if(proposal.kind==='adjustStock'){
+   text='📦 **Stock corrigé**\n• '+proposal.data.label+' : '+qty(proposal.data.current)+' → **'+qty(proposal.data.after)+' '+proposal.data.unit+'**';
+   last={endpoint:'adjustStock',body:{id:proposal.body.id,delta:-proposal.data.delta},label:'Correction stock '+proposal.data.label,at:Date.now()};
+   followups=['Stock faible ?','Résumé de ma boutique'];
+  }else if(proposal.kind==='commande'){
+   text='🚚 **Commande notée**\n• Fournisseur : '+proposal.data.fournisseur+'\n• '+proposal.data.count+' produit(s) · total estimé '+money(proposal.data.total)+'\n\nQuand ça arrive, écris « arrivage » ou reçois la commande dans Fournisseurs, le stock montera à ce moment.';
+   last={endpoint:'cancelCommandeFournisseur',body:{id:result.id},label:'Commande '+proposal.data.fournisseur,at:Date.now()};
+   followups=['Résumé de ma boutique','Stock faible ?'];
+  }else if(proposal.kind==='newClient'){
+   text='👤 **Client ajouté**\n• '+proposal.data.clientName+'\n\nTu peux maintenant écrire ses ventes et ses dettes avec son nom.';
+   followups=['Qui me doit ?','Résumé de ma boutique'];
+  }else if(proposal.kind==='creditLimit'){
+   text='💳 **Limite de crédit mise**\n• '+proposal.data.clientName+' : **'+money(proposal.data.limit)+'** maximum à crédit.';
+   followups=['Qui me doit ?','Résumé de ma boutique'];
   }else if(proposal.kind==='priceChange'){
    text='✅ **Prix changé**\n• '+proposal.data.label+'\n• '+proposal.data.fieldLabel+' : '+money(proposal.data.oldValue)+' → **'+money(proposal.data.newValue)+'**';
    last={endpoint:'updateProduct',body:proposal.data.oldBody,label:'Prix '+proposal.data.label,at:Date.now()};
@@ -10703,6 +11062,7 @@ async function executePendingAction(){
   }
   if((proposal.kind==='sale'||proposal.kind==='basket')&&num(proposal.data.change)>0)text+='\n• 💵 **Monnaie à rendre : '+money(proposal.data.change)+'**';
   if(proposal.kind==='addDebt'&&proposal.data.promiseDate)text+='\n• Promesse de paiement : **'+promiseLabel(proposal.data.promiseDate)+'**';
+  if(!last&&proposal.data&&proposal.data.noUndo)remember({lastAction:null});
   if(last){
    last.kind=proposal.kind;last.data=proposal.data;
    remember({lastAction:last});
@@ -10763,10 +11123,13 @@ function localAnswer(raw){
  }
  return null;
 }
-function actionLabel(a){return{stock:'Ouvrir Stock',ventes:'🧺 Ouvrir Ventes',dettes:'Ouvrir Dettes',plus:'➕ Ouvrir Plus',inventaire:'📦 Ouvrir l’inventaire',fournisseurs:'Achats fournisseurs',relances:'🔔 Relancer les dettes',whatsapp:'Aide WhatsApp',ticketwa:'🧾 Ticket WhatsApp au client'}[a]||({'premium:vente':'⭐ Ouvrir Vente avancée','premium:rapports':'📊 Ouvrir Rapports','premium:vendeurs':'👥 Vendeurs & PIN','premium:journal':'🕘 Ouvrir Journal','premium:credit':'💳 Limites de crédit','premium:commandes':'🚚 Commandes fournisseurs','premium:catalogue':'🛍️ Ouvrir Catalogue WhatsApp','premium:sauvegarde':'🛡️ Sauvegarde','premium:pays':'🌍 Pays & limites','premium:ia':'✨ Actions IA'}[a]||a)}
+function actionLabel(a){return{stock:'Ouvrir Stock',ventes:'🧺 Ouvrir Ventes',dettes:'Ouvrir Dettes',plus:'➕ Ouvrir Plus',inventaire:'📦 Ouvrir l’inventaire',fournisseurs:'Achats fournisseurs',relances:'🔔 Relancer les dettes',whatsapp:'Aide WhatsApp',ticketwa:'🧾 Ticket WhatsApp au client',relancewa:'🔔 Envoyer la relance WhatsApp',callclient:'📞 Appeler le client',sharewa:'📊 Partager le résumé sur WhatsApp'}[a]||({'premium:vente':'⭐ Ouvrir Vente avancée','premium:rapports':'📊 Ouvrir Rapports','premium:vendeurs':'👥 Vendeurs & PIN','premium:journal':'🕘 Ouvrir Journal','premium:credit':'💳 Limites de crédit','premium:commandes':'🚚 Commandes fournisseurs','premium:catalogue':'🛍️ Ouvrir Catalogue WhatsApp','premium:sauvegarde':'🛡️ Sauvegarde','premium:pays':'🌍 Pays & limites','premium:ia':'✨ Actions IA'}[a]||a)}
 function goAction(a){
  if(String(a).indexOf('premium:')===0){closeChat();setTimeout(function(){if(window.waariPremiumView)window.waariPremiumView(String(a).slice(8))},80);return}
  if(a==='ticketwa'){var tk=brain.lastTicket;if(tk&&tk.phone){var tn=String(tk.phone).replace(/\D/g,'');if(tn.length===8)tn='223'+tn;window.open('https://wa.me/'+tn+'?text='+encodeURIComponent(tk.text||''),'_blank')}return}
+ if(a==='relancewa'){var rl=brain.lastRelance;if(rl&&rl.phone){var rn=String(rl.phone).replace(/\D/g,'');if(rn.length===8)rn='223'+rn;window.open('https://wa.me/'+rn+'?text='+encodeURIComponent(rl.text||''),'_blank');try{apiWrite('markDebtReminded',{ids:rl.ids||[]}).catch(function(){})}catch(e){}}return}
+ if(a==='callclient'){var lc=brain.lastCall;if(lc&&lc.phone){var cn=String(lc.phone).replace(/\D/g,'');if(cn.length===8)cn='223'+cn;window.location.href='tel:+'+cn}return}
+ if(a==='sharewa'){var sh=brain.lastShare;if(sh&&sh.text)window.open('https://wa.me/?text='+encodeURIComponent(sh.text),'_blank');return}
  if(a==='whatsapp'){window.open('https://wa.me/22390561279?text='+encodeURIComponent('Bonjour WAARI, j’ai besoin d’aide dans l’application.'),'_blank');return}
  closeChat();
  setTimeout(function(){
