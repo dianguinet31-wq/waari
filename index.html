@@ -10926,6 +10926,83 @@ function viewParrainage(){
 }
 
 
+
+/* ---------- Accueil guidé v60 : bien commencer en 4 étapes ---------- */
+function accueilInviteFait(){try{return localStorage.getItem('waari_accueil_invite_v1')==='1'}catch(e){return false}}
+function viewAccueil(msg){
+ var s=state(),set=s.settings||{},products=s.products||[],sales=s.sales||[];
+ var e1=!!(set.shopName&&String(set.shopName).trim());
+ var e2=products.length>0;
+ var e3=sales.length>0;
+ var e4=accueilInviteFait();
+ var fait=(e1?1:0)+(e2?1:0)+(e3?1:0)+(e4?1:0);
+ function badge(ok){return ok?'<span style="flex:none;background:'+SOFT+';color:#00632e;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:900">✅ Fait</span>':'<span style="flex:none;background:#fff4e0;color:#8a5200;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:900">À faire</span>'}
+ function titre(num,txt,ok){return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><p style="margin:0;font-weight:900;font-size:16.5px">'+num+'. '+txt+'</p>'+badge(ok)+'</div>'}
+ var dispo=products.filter(function(p){return Number(p.quantity)>0});
+ var html=head('Bien commencer','WAARI te guide en 4 étapes simples. Tu peux fermer et revenir quand tu veux.')
+  +msgHtml(msg,true)
+  +'<div style="'+CARD+'"><p style="margin:0 0 8px;font-weight:900">'+fait+' étape'+(fait>1?'s':'')+' sur 4 terminée'+(fait>1?'s':'')+'</p>'
+  +'<div style="height:12px;background:#eef2ec;border-radius:999px;overflow:hidden"><div style="height:100%;width:'+(fait*25)+'%;background:'+GREEN+';border-radius:999px"></div></div></div>'
+  +'<div style="'+CARD+'">'+titre(1,'Ta boutique',e1)
+  +'<label style="'+LBL+'">Nom de ta boutique</label><input id="wp-ac-boutique" style="'+INP+'" placeholder="Exemple : Boutique Aminata" value="'+esc(set.shopName||'')+'">'
+  +'<label style="'+LBL+'">Ton nom</label><input id="wp-ac-nom" style="'+INP+'" placeholder="Écris ton nom prénom" value="'+esc(set.ownerName||'')+'">'
+  +'<button id="wp-ac-save1" style="'+BG+'">Enregistrer ma boutique</button></div>'
+  +'<div style="'+CARD+'">'+titre(2,'Ton premier produit',e2)
+  +(e2?'<p style="margin:8px 0 0;color:'+MUTED+';font-weight:650">Tu as déjà '+products.length+' produit'+(products.length>1?'s':'')+' dans ton stock. Tu peux en ajouter un autre ici.</p>':'<p style="margin:8px 0 0;color:'+MUTED+';font-weight:650">Commence par ton produit le plus vendu.</p>')
+  +'<label style="'+LBL+'">Nom du produit</label><input id="wp-ac-produit" style="'+INP+'" placeholder="Exemple : Riz 50 kg">'
+  +'<div style="display:flex;gap:10px"><div style="flex:1"><label style="'+LBL+'">Prix de vente</label><input id="wp-ac-prix" style="'+INP+'" inputmode="numeric" placeholder="Exemple : 25000"></div>'
+  +'<div style="flex:1"><label style="'+LBL+'">Quantité en stock</label><input id="wp-ac-qte" style="'+INP+'" inputmode="numeric" placeholder="Exemple : 10"></div></div>'
+  +'<label style="'+LBL+'">Prix d’achat, si tu le connais</label><input id="wp-ac-achat" style="'+INP+'" inputmode="numeric" placeholder="Tu peux laisser vide">'
+  +'<button id="wp-ac-save2" style="'+BG+'">Ajouter ce produit</button></div>'
+  +'<div style="'+CARD+'">'+titre(3,'Ta première vente',e3)
+  +(dispo.length
+    ?'<label style="'+LBL+'">Produit vendu</label><select id="wp-ac-vente-produit" style="'+INP+'">'
+      +dispo.map(function(p){return '<option value="'+p.id+'" data-prix="'+Number(p.price||0)+'">'+esc(p.name)+' : '+money(p.price)+'</option>'}).join('')
+      +'</select><label style="'+LBL+'">Quantité vendue</label><input id="wp-ac-vente-qte" style="'+INP+'" inputmode="numeric" value="1">'
+      +'<button id="wp-ac-save3" style="'+BG+'">Enregistrer la vente en espèces</button>'
+    :'<p style="margin:8px 0 0;color:'+MUTED+';font-weight:650">Ajoute d’abord un produit à l’étape 2, la vente se fera ici en un clic.</p>')
+  +'</div>'
+  +'<div style="'+CARD+'">'+titre(4,'Invite un commerçant',e4)
+  +'<p style="margin:8px 0 0;color:'+MUTED+';font-weight:650;line-height:1.5">Envoie ton lien personnel à un commerçant. Invite 3 commerçants actifs et gagne 1 mois gratuit.</p>'
+  +'<button id="wp-ac-save4" style="'+BO+'">Inviter un commerçant</button></div>'
+  +(fait===4?'<div style="'+CARD+';text-align:center"><div style="font-size:40px">🎉</div><p style="margin:8px 0;font-weight:900;font-size:17px">Bravo, WAARI est prêt pour ta boutique</p><button id="wp-ac-fin" style="'+BG+'">Fermer et actualiser WAARI</button></div>':'');
+ overlay(html);
+ document.getElementById('wp-ac-save1').onclick=async function(){
+  var b=document.getElementById('wp-ac-boutique').value.trim();
+  var n=document.getElementById('wp-ac-nom').value.trim();
+  if(!b){viewAccueil('Écris le nom de ta boutique pour continuer.');return}
+  try{await api('saveSettings',{shopName:b,ownerName:n});viewAccueil('✅ Étape 1 terminée. Ajoute maintenant ton premier produit.')}
+  catch(e){viewAccueil(e.message)}
+ };
+ document.getElementById('wp-ac-save2').onclick=async function(){
+  var nom=document.getElementById('wp-ac-produit').value.trim();
+  var prix=Number(String(document.getElementById('wp-ac-prix').value).replace(/\s/g,'').replace(',','.'));
+  var qte=Number(String(document.getElementById('wp-ac-qte').value).replace(/\s/g,'').replace(',','.'));
+  var achat=Number(String(document.getElementById('wp-ac-achat').value).replace(/\s/g,'').replace(',','.'))||0;
+  if(!nom){viewAccueil('Écris le nom du produit.');return}
+  if(!(prix>0)){viewAccueil('Écris le prix de vente du produit.');return}
+  if(!(qte>=0)){viewAccueil('Écris la quantité en stock.');return}
+  try{await api('addProduct',{name:nom,price:prix,quantity:qte,costPrice:achat});viewAccueil('✅ Produit ajouté. Fais maintenant ta première vente à l’étape 3.')}
+  catch(e){viewAccueil(e.message)}
+ };
+ var b3=document.getElementById('wp-ac-save3');
+ if(b3)b3.onclick=async function(){
+  var sel=document.getElementById('wp-ac-vente-produit');
+  var q=Number(String(document.getElementById('wp-ac-vente-qte').value).replace(/\s/g,'').replace(',','.'));
+  var prix=Number(sel.options[sel.selectedIndex].getAttribute('data-prix'))||0;
+  if(!(q>0)){viewAccueil('Écris la quantité vendue.');return}
+  try{await api('recordSale',{productId:isNaN(Number(sel.value))?sel.value:Number(sel.value),quantity:q,amount:prix*q,payment:'especes'});viewAccueil('✅ Première vente enregistrée. Il reste à inviter un commerçant.')}
+  catch(e){viewAccueil(e.message)}
+ };
+ document.getElementById('wp-ac-save4').onclick=function(){
+  try{localStorage.setItem('waari_accueil_invite_v1','1')}catch(e){}
+  viewParrainage();
+ };
+ var fin=document.getElementById('wp-ac-fin');
+ if(fin)fin.onclick=function(){location.reload()};
+}
+try{window.__waariAccueil=viewAccueil}catch(e){}
+
 /* ---------- Hub : ordre du système d'information ----------
    1 Vendre -> 2 Clients -> 3 Stock -> 4 Contrôler -> 5 Équipe -> 6 Réglages
    Une fonction = une seule place. L'IA reste sur son bouton, pas ici. */
@@ -10955,6 +11032,7 @@ function openHub(){
    ['sauvegarde','🛡️','Sauvegarde du téléphone','Fichier de secours : exporter, restaurer']
   ]],
   ['7 · Grandir',[
+   ['accueil','🚀','Bien commencer','Guide simple en 4 étapes'],
    ['parrainage','🎁','Inviter un commerçant','Invite 3 commerçants, gagne 1 mois gratuit']
   ]]
  ];
@@ -10991,6 +11069,7 @@ function openView(v){
  if(v==='pays')return viewPays();
  if(v==='ia')return viewIA();
  if(v==='parrainage')return viewParrainage();
+ if(v==='accueil')return viewAccueil();
 }
 
 
@@ -11902,6 +11981,39 @@ try{
   history.replaceState(null,'',location.pathname+(reste?'?'+reste:'')+location.hash);
  }
 }catch(e){}
+})();
+</script>
+<script id="waari-v60-accueil">
+(function(){
+'use strict';
+function montrer(){
+ try{
+  if(localStorage.getItem('waari_accueil_vu_v1')==='1')return;
+  if(!localStorage.getItem('waari_sauvegarde_auto_v1'))return;
+  var st={};try{st=JSON.parse(localStorage.getItem('waari_standalone_v1')||'{}')}catch(e){}
+  if((st.products||[]).length>0)return;
+  if(document.getElementById('wsa-ov')||document.getElementById('waari-premium-ov'))return;
+  if(document.getElementById('waari-accueil-bandeau'))return;
+  var b=document.createElement('div');
+  b.id='waari-accueil-bandeau';
+  b.style.cssText='position:fixed;left:14px;right:14px;bottom:max(96px,calc(env(safe-area-inset-bottom) + 84px));z-index:99980;background:#10231a;color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 16px 38px rgba(16,35,26,.32);display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:640px;margin:0 auto';
+  b.innerHTML='<div style="flex:1;min-width:0"><b style="font-size:15.5px">🚀 Nouveau sur WAARI ?</b><br><span style="font-size:13.5px;font-weight:650;opacity:.92">Commence en 4 étapes simples, guidé pas à pas.</span></div>'
+   +'<button id="waari-accueil-go" style="flex:none;border:0;background:#ff8a00;color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer">Commencer</button>'
+   +'<button id="waari-accueil-x" aria-label="Fermer" style="flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:36px;height:36px;font:inherit;font-weight:900;cursor:pointer">×</button>';
+  document.body.appendChild(b);
+  document.getElementById('waari-accueil-go').onclick=function(){
+   try{localStorage.setItem('waari_accueil_vu_v1','1')}catch(e){}
+   b.remove();
+   if(window.__waariAccueil)window.__waariAccueil();
+  };
+  document.getElementById('waari-accueil-x').onclick=function(){
+   try{localStorage.setItem('waari_accueil_vu_v1','1')}catch(e){}
+   b.remove();
+  };
+ }catch(e){}
+}
+setTimeout(montrer,2500);
+setTimeout(montrer,7000);
 })();
 </script>
 </body>
