@@ -6324,7 +6324,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function buildDoc(o){
     var set=settingsOf(o.settings);
-    var boutique=set.shopName||'Ma boutique';
+    var boutique=set.shopName||set.ownerName||'Mon entreprise';
     var owner=set.ownerName||'';
     var phone=shopPhone();
     var rows=o.items.map(function(l){
@@ -6366,9 +6366,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       +'<p style="text-align:center;margin:5px 0 0;color:#7a877e;font-size:12px;font-weight:700">Document généré avec WAARI</p>'
       +'</div>';
   }
-  function printDoc(html,title){
+  function printDoc(html,title,pageCss){
     var old=document.getElementById('waari-print-root');
     if(old)old.remove();
+    var oldPage=document.getElementById('waari-print-page');
+    if(oldPage)oldPage.remove();
+    if(pageCss){
+      var pageStyle=document.createElement('style');
+      pageStyle.id='waari-print-page';
+      pageStyle.textContent=pageCss;
+      document.head.appendChild(pageStyle);
+    }
     var root=document.createElement('div');
     root.id='waari-print-root';
     root.innerHTML=html;
@@ -6381,6 +6389,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       cleaned=true;
       document.title=oldTitle;
       if(root.parentNode)root.remove();
+      var ps=document.getElementById('waari-print-page');
+      if(ps)ps.remove();
       window.removeEventListener('afterprint',cleanup);
     }
     window.addEventListener('afterprint',cleanup);
@@ -6390,7 +6400,176 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     },80);
     setTimeout(cleanup,60000);
   }
+  /* ---------- Ticket thermique v63 : 58 mm, 80 mm, Bluetooth ---------- */
+  function plainText(v){
+    return String(v==null?'':v)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[’‘]/g,"'").replace(/[“”]/g,'"')
+      .replace(/×/g,'x').replace(/↩/g,'<').replace(/•/g,'-')
+      .replace(/[\u202f\u00a0]/g,' ')
+      .replace(/[^\x20-\x7e]/g,' ');
+  }
+  function moneyPlain(n){return plainText(money(n)).replace(/\s+/g,' ')}
+  function wrapLines(text,cols){
+    var words=plainText(text).split(/\s+/).filter(Boolean),lines=[],cur='';
+    words.forEach(function(w){
+      while(w.length>cols){if(cur){lines.push(cur);cur=''}lines.push(w.slice(0,cols));w=w.slice(cols)}
+      if(!cur)cur=w;
+      else if((cur+' '+w).length<=cols)cur+=' '+w;
+      else{lines.push(cur);cur=w}
+    });
+    if(cur||!lines.length)lines.push(cur);
+    return lines;
+  }
+  function lrLine(left,right,cols){
+    left=plainText(left);right=plainText(right);
+    if(left.length+1+right.length<=cols)return left+' '.repeat(cols-left.length-right.length)+right;
+    return left.slice(0,Math.max(0,cols-right.length-1))+' '+right;
+  }
+  function ticketLines(sale,settings,cols){
+    var set=settingsOf(settings);
+    var name=set.shopName||set.ownerName||'Mon entreprise';
+    var phone=shopPhone();
+    var lines=[];
+    function add(text,align,bold,big){lines.push({text:plainText(text),align:align||'l',bold:!!bold,big:!!big})}
+    function addWrap(text,align,bold,big){wrapLines(text,cols).forEach(function(l){add(l,align,bold,big)})}
+    add('WAARI','c',true,true);
+    addWrap(name,'c',true);
+    if(set.ownerName&&set.shopName)addWrap(set.ownerName,'c');
+    if(phone)addWrap('WhatsApp : '+phone,'c');
+    add('-'.repeat(cols));
+    add('Ticket de vente','c',true);
+    addWrap(dateTime(sale.createdAt),'c');
+    if(sale.customer)addWrap('Client : '+sale.customer+(sale.customerPhone?' - '+sale.customerPhone:''),'l');
+    add('-'.repeat(cols));
+    saleItems(sale).forEach(function(l){
+      addWrap(l.label,'l',true);
+      add(lrLine('  '+qty(l.quantity)+' x '+moneyPlain(l.price),moneyPlain(l.amount),cols));
+    });
+    add('-'.repeat(cols));
+    if(Number(sale.discount)>0)add(lrLine('Remise','-'+moneyPlain(sale.discount),cols));
+    add(lrLine('TOTAL',moneyPlain(saleNet(sale)),cols),'l',true,true);
+    if(Array.isArray(sale.payments)&&sale.payments.length){
+      sale.payments.forEach(function(p){add(lrLine(payLabel(p.method),moneyPlain(p.amount),cols))});
+    }else if(sale.payment){
+      add(lrLine('Paiement',payLabel(sale.payment),cols));
+    }
+    if(Number(sale.creditAmount)>0)add(lrLine('Reste a payer',moneyPlain(sale.creditAmount),cols),'l',true);
+    if(sale.payment==='credit')addWrap('A payer plus tard : dette enregistree dans WAARI.','l');
+    add('-'.repeat(cols));
+    add('Aw ni baraka !','c',true);
+    add('Merci de votre confiance.','c');
+    add('Document genere avec WAARI','c');
+    return lines;
+  }
+  function ticketHtml(sale,settings,width){
+    var cols=width===80?48:32;
+    var lines=ticketLines(sale,settings,cols);
+    var body=lines.map(function(l){
+      return '<div style="text-align:'+(l.align==='c'?'center':'left')
+        +';font-weight:'+(l.bold?'800':'600')
+        +';font-size:'+(l.big?'17px':(width===80?'12.5px':'11px'))
+        +';white-space:pre-wrap;word-break:break-word">'+esc(l.text)+'</div>';
+    }).join('');
+    return '<div style="width:'+(width-4)+'mm;margin:0 auto;font-family:\'Courier New\',monospace;line-height:1.35;color:#000">'+body+'</div>';
+  }
+  function ticketWidthSaved(){
+    try{return Number(localStorage.getItem('waari_ticket_width'))===80?80:58}catch(e){return 58}
+  }
+  window.waariPrintTicket=function(sale,settings,width){
+    if(!sale)return;
+    width=width===80?80:58;
+    try{localStorage.setItem('waari_ticket_width',String(width))}catch(e){}
+    printDoc(ticketHtml(sale,settings,width),'Ticket WAARI','@page{size:'+width+'mm auto;margin:2mm}');
+  };
+  function escPosBytes(sale,settings,width){
+    var cols=width===80?48:32;
+    var out=[0x1b,0x40];
+    ticketLines(sale,settings,cols).forEach(function(l){
+      out.push(0x1b,0x61,l.align==='c'?1:0);
+      out.push(0x1b,0x45,l.bold?1:0);
+      out.push(0x1d,0x21,l.big?0x11:0x00);
+      var t=l.text;
+      for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);out.push(c>=32&&c<127?c:63)}
+      out.push(0x0a);
+    });
+    out.push(0x1b,0x61,0,0x1b,0x45,0,0x1d,0x21,0);
+    out.push(0x0a,0x0a,0x0a,0x0a);
+    out.push(0x1d,0x56,0x01);
+    return new Uint8Array(out);
+  }
+  async function printTicketBluetooth(sale,settings,width,statusEl){
+    function say(t){if(statusEl)statusEl.textContent=t}
+    if(!navigator.bluetooth)throw new Error('Bluetooth non disponible sur ce navigateur. Utilise Ticket 58 mm ou 80 mm.');
+    say('Choisis ton imprimante Bluetooth…');
+    var services=[0x18f0,0xff00,0xffe0,0xffe5,0xfff0,0x49535343,0x6e400001,0x0000ff00];
+    var device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:services});
+    say('Connexion à '+(device.name||'l’imprimante')+'…');
+    var server=await device.gatt.connect();
+    var all=await server.getPrimaryServices();
+    var target=null;
+    for(var i=0;i<all.length&&!target;i++){
+      var chars=await all[i].getCharacteristics();
+      for(var j=0;j<chars.length;j++){
+        if(chars[j].properties&&(chars[j].properties.write||chars[j].properties.writeWithoutResponse)){target=chars[j];break}
+      }
+    }
+    if(!target){try{device.gatt.disconnect()}catch(e){}throw new Error('Imprimante trouvée, mais WAARI ne peut pas lui envoyer le ticket. Essaie Ticket 58 mm.')}
+    say('Impression en cours…');
+    var bytes=escPosBytes(sale,settings,width);
+    for(var k=0;k<bytes.length;k+=160){
+      var chunk=bytes.slice(k,k+160);
+      if(target.properties.writeWithoutResponse&&target.writeValueWithoutResponse)await target.writeValueWithoutResponse(chunk);
+      else await target.writeValue(chunk);
+      await new Promise(function(r){setTimeout(r,30)});
+    }
+    try{device.gatt.disconnect()}catch(e){}
+    say('✅ Ticket envoyé à l’imprimante.');
+  }
   window.waariPrintFacture=function(sale,settings){
+    if(!sale)return;
+    var old=document.getElementById('waari-print-choice');
+    if(old)old.remove();
+    var width=ticketWidthSaved();
+    var ov=document.createElement('div');
+    ov.id='waari-print-choice';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(16,35,26,.58);z-index:100002;display:flex;align-items:flex-end;justify-content:center';
+    function btn(id,label,primary){
+      return '<button type="button" id="'+id+'" style="display:block;width:100%;border:'+(primary?'0':'2px solid #00963f')
+        +';border-radius:999px;padding:15px;margin:9px 0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:'
+        +(primary?'#00963f':'#fff')+';color:'+(primary?'#fff':'#00632e')+'">'+label+'</button>';
+    }
+    ov.innerHTML='<div style="background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#10231a">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div>'
+      +'<h2 style="margin:0;font-size:22px;font-weight:950">Imprimer</h2>'
+      +'<p style="margin:5px 0 0;color:#5b6b60;font-weight:650;line-height:1.45">Choisis ton imprimante. WAARI garde ton choix pour la prochaine fois.</p></div>'
+      +'<button type="button" id="wp-print-close" aria-label="Fermer" style="flex:none;border:0;background:#f1f1e6;width:42px;height:42px;border-radius:999px;font-size:19px;font-weight:900;cursor:pointer">✕</button></div>'
+      +btn('wp-print-58','🧾 Ticket 58 mm',width===58)
+      +btn('wp-print-80','🧾 Ticket 80 mm',width===80)
+      +(navigator.bluetooth?btn('wp-print-bt','🔵 Imprimante Bluetooth ('+width+' mm)',false):'')
+      +btn('wp-print-a4','📄 Facture A4 / PDF',false)
+      +'<p id="wp-print-status" style="min-height:22px;margin:8px 0 0;text-align:center;font-weight:850;color:#5b6b60;line-height:1.45"></p>'
+      +'</div>';
+    document.body.appendChild(ov);
+    function close(){ov.remove()}
+    ov.addEventListener('click',function(e){if(e.target===ov)close()});
+    document.getElementById('wp-print-close').onclick=close;
+    document.getElementById('wp-print-58').onclick=function(){close();window.waariPrintTicket(sale,settings,58)};
+    document.getElementById('wp-print-80').onclick=function(){close();window.waariPrintTicket(sale,settings,80)};
+    document.getElementById('wp-print-a4').onclick=function(){close();if(window.waariPrintFactureA4)window.waariPrintFactureA4(sale,settings)};
+    var bt=document.getElementById('wp-print-bt');
+    if(bt)bt.onclick=async function(){
+      var status=document.getElementById('wp-print-status');
+      bt.disabled=true;
+      try{await printTicketBluetooth(sale,settings,width,status);setTimeout(close,900)}
+      catch(e){status.textContent=(e&&e.name==='NotFoundError')?'Aucune imprimante choisie. Allume-la, puis réessaie.':(e.message||'Impression Bluetooth impossible. Essaie Ticket 58 mm.')}
+      bt.disabled=false;
+    };
+  };
+  window.__waariTicketLines=ticketLines;
+  window.__waariEscPosBytes=escPosBytes;
+
+  window.waariPrintFactureA4=function(sale,settings){
     if(!sale)return;
     var number=docNumber('F',sale.id);
     printDoc(buildDoc({
@@ -8388,7 +8567,7 @@ var INTENTS=[
 {id:'inventaire',keys:['inventaire','compter stock','stock reel','manque produit','produit manque','ecart stock'],text:'Pour faire l’inventaire :\n\n1. Touche Stock.\n2. Touche « Inventaire · compter le stock réel ».\n3. Compte le produit dans la boutique.\n4. Écris la quantité comptée, ou touche Conforme.\n5. S’il y a un écart, choisis la raison : casse, perte, erreur…\n6. Voir le résumé, puis Enregistrer.\n\nTu peux compter par groupes : les produits non comptés ne changent pas. Le brouillon se garde tout seul.',actions:['inventaire']},
 {id:'depense',keys:['depense','transport','loyer','electricite','frais'],text:'Pour noter une dépense :\n\n1. Ouvre l’écran des dépenses dans WAARI.\n2. Touche Nouvelle dépense.\n3. Écris la description, le montant et la catégorie.\n4. Enregistre.\n\nAttention : la marchandise du fournisseur se note dans Stock, bouton Achat fournisseur. Ne la réécris pas en dépense.',actions:['plus']},
 {id:'devis',keys:['devis','client demande prix','proforma'],text:'Pour faire un devis sans vendre d’abord :\n\n1. Touche Ventes.\n2. Dans « Devis client », touche « Faire un devis sur WhatsApp ».\n3. Choisis prix détail ou prix de gros, ajoute les produits et les quantités.\n4. Si tu veux : ligne libre, remise, acompte demandé et nombre de jours de validité.\n5. Envoie sur WhatsApp ou imprime.\n\nLe devis ne diminue pas le stock. Le stock diminue seulement quand tu enregistres la vraie vente.',actions:['ventes']},
-{id:'facture',keys:['facture','ticket','imprimer','recu'],text:'Après une vente, WAARI montre le ticket.\n\n• « Envoyer la facture sur WhatsApp » envoie le message au client.\n• « Imprimer la facture » prépare le papier.\n\nLe nom de l’entreprise et le numéro WhatsApp doivent être bien écrits dans Ma boutique / Plus pour apparaître proprement.',actions:['ventes','plus']},
+{id:'facture',keys:['facture','ticket','imprimer','recu'],text:'Après une vente, WAARI montre le ticket.\n\n• « Envoyer la facture sur WhatsApp » envoie le message au client.\n• « Imprimer la facture » propose Ticket 58 mm, Ticket 80 mm, imprimante Bluetooth ou Facture A4 / PDF.\n\nLe nom de l’entreprise et le numéro WhatsApp doivent être bien écrits dans Ma boutique / Plus pour apparaître proprement.',actions:['ventes','plus']},
 {id:'bilan',keys:['bilan','benefice comment','voir argent','rapport','resultat'],text:'Pour voir ton bilan :\n\n1. Touche Plus.\n2. Choisis Aujourd’hui, 7 jours, Ce mois ou Tout.\n3. WAARI montre l’argent entré, les dépenses, le bénéfice et ce qui se vend le plus.\n\nPour un bénéfice juste, écris toujours le prix d’achat des produits et les dépenses.',actions:['plus']},
 {id:'csv',keys:['csv','exporter','excel','fichier'],text:'Pour exporter en CSV :\n\n1. Touche Plus.\n2. Touche « Exporter en CSV ».\n3. Choisis stock, ventes, dettes, achats fournisseurs ou inventaires.\n\nLa sauvegarde de la boutique, elle, est automatique avec ton compte. Le CSV sert seulement à ouvrir les chiffres dans un fichier.',actions:['plus']},
 {id:'sauvegarde',keys:['sauvegarde','perdu telephone','nouveau telephone','restaurer','recuperer donnees','donnees perdues'],text:'Ta boutique est sauvegardée automatiquement avec ton compte WAARI quand internet passe.\n\nSur un nouveau téléphone :\n1. Ouvre WAARI.\n2. Entre avec le même numéro et ton mot de passe.\n3. WAARI récupère ta boutique.\n\nRègle : 1 mobile + 1 ordinateur par compte. Si tu changes de mobile, contacte WAARI sur WhatsApp pour libérer l’ancien.',actions:['plus','whatsapp']},
@@ -11288,7 +11467,7 @@ function openHub(){
    ['commandes','🚚','Commandes fournisseurs','Commander, recevoir en partie']
   ]],
   ['4 · Contrôler',[
-   ['rapports','📊','Rapports','Document jour, semaine, mois'],
+   ['rapports','📊','Rapports','PDF, Excel, WhatsApp : jour, semaine, mois'],
    ['journal','🕘','Journal','Qui a fait quoi, et quand']
   ]],
   ['5 · Équipe',[
@@ -11575,9 +11754,9 @@ function reportData(p){
  var top={};sales.forEach(function(x){(x.items&&x.items.length?x.items:[{label:x.label,amount:x.amount,quantity:x.quantity}]).forEach(function(l){top[l.label]=top[l.label]||{label:l.label,amount:0,quantity:0};top[l.label].amount+=Number(l.amount||0);top[l.label].quantity+=Number(l.quantity||0)})});
  var lastSale={};(s.sales||[]).forEach(function(x){(x.items||[]).forEach(function(l){if(l.productId!=null)lastSale[l.productId]=Math.max(lastSale[l.productId]||0,new Date(x.createdAt).getTime())});if(x.productId!=null)lastSale[x.productId]=Math.max(lastSale[x.productId]||0,new Date(x.createdAt).getTime())});
  var dormant=(s.products||[]).filter(function(pr){return Number(pr.quantity)>0&&(!lastSale[pr.id]||Date.now()-lastSale[pr.id]>30*864e5)}).slice(0,8);
- var debtsOpen=(s.debts||[]).map(function(d){return{customer:d.customer,reste:Math.max(0,Number(d.amount||0)-Number(d.paidAmount||0)),promiseDate:d.promiseDate}}).filter(function(d){return d.reste>0});
+ var debtsOpen=(s.debts||[]).map(function(d){return{customer:d.customer,phone:d.phone||'',reste:Math.max(0,Number(d.amount||0)-Number(d.paidAmount||0)),promiseDate:d.promiseDate,createdAt:d.createdAt}}).filter(function(d){return d.reste>0});
  var supplierDue=(s.achats||[]).reduce(function(t,a){return t+Math.max(0,Number(a.total||0)-Number(a.paidAmount||0))},0);
- return{from:from,sales:sales,totalSales:totalSales,discounts:discounts,byMethod:byMethod,creditCreated:creditCreated,cashIn:cashIn,depenses:depenses,achatsPayes:achatsPayes,profit:profit,unknownCost:sales.length-known.length,top:Object.keys(top).map(function(k){return top[k]}).sort(function(a,b){return b.amount-a.amount}).slice(0,5),dormant:dormant,debtsTotal:debtsOpen.reduce(function(t,d){return t+d.reste},0),debtsCount:debtsOpen.length,supplierDue:supplierDue,low:(s.products||[]).filter(function(pr){return Number(pr.quantity)<=(pr.threshold==null?5:Number(pr.threshold))}).length};
+ return{from:from,sales:sales,totalSales:totalSales,discounts:discounts,byMethod:byMethod,creditCreated:creditCreated,cashIn:cashIn,depenses:depenses,achatsPayes:achatsPayes,profit:profit,unknownCost:sales.length-known.length,top:Object.keys(top).map(function(k){return top[k]}).sort(function(a,b){return b.amount-a.amount}).slice(0,5),dormant:dormant,debtsTotal:debtsOpen.reduce(function(t,d){return t+d.reste},0),debtsCount:debtsOpen.length,supplierDue:supplierDue,low:(s.products||[]).filter(function(pr){return Number(pr.quantity)<=(pr.threshold==null?5:Number(pr.threshold))}).length,expenses:expenses,debtsOpen:debtsOpen,products:s.products||[]};
 }
 function reportText(p,r){
  var labels={jour:'Rapport du jour',semaine:'Rapport de la semaine',mois:'Rapport du mois',tout:'Rapport complet'};
@@ -11592,6 +11771,254 @@ function reportText(p,r){
  if(r.top.length){lines.push('','Meilleures ventes :');r.top.forEach(function(t){lines.push('• '+t.label+' : '+money(t.amount))})}
  return lines.join('\n');
 }
+/* ---------- Rapports pro v63 : Excel reel et PDF propre ---------- */
+function reportDateFr(v){
+ try{return new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+ catch(e){return String(v||'')}
+}
+function reportLabels(){
+ return{jour:'Rapport du jour',semaine:'Rapport de la semaine',mois:'Rapport du mois',tout:'Rapport complet'};
+}
+function reportMethodLabel(k){
+ return{especes:'Espèces',orange:'Orange Money',wave:'Wave',moov:'Moov Money',sama:'SAMA Money',carte:'Carte bancaire',credit:'À crédit',mixte:'Paiement mixte'}[k]||k;
+}
+var xlsxCrcTable=null;
+function xlsxCrc32(bytes){
+ if(!xlsxCrcTable){
+  xlsxCrcTable=[];
+  for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;xlsxCrcTable[n]=c>>>0}
+ }
+ var crc=0xffffffff;
+ for(var i=0;i<bytes.length;i++)crc=xlsxCrcTable[(crc^bytes[i])&0xff]^(crc>>>8);
+ return (crc^0xffffffff)>>>0;
+}
+function zipStore(files){
+ var enc=new TextEncoder(),parts=[],central=[],offset=0;
+ function u16(v){return new Uint8Array([v&255,(v>>8)&255])}
+ function u32(v){return new Uint8Array([v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255])}
+ function push(a){parts.push(a);offset+=a.length}
+ files.forEach(function(f){
+  var name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data;
+  var crc=xlsxCrc32(data),localOffset=offset;
+  push(u32(0x04034b50));push(u16(20));push(u16(0x0800));push(u16(0));
+  push(u16(0));push(u16(0x5c21));push(u32(crc));push(u32(data.length));push(u32(data.length));
+  push(u16(name.length));push(u16(0));push(name);push(data);
+  var cen=[];
+  function cpush(a){cen.push(a)}
+  cpush(u32(0x02014b50));cpush(u16(20));cpush(u16(20));cpush(u16(0x0800));cpush(u16(0));
+  cpush(u16(0));cpush(u16(0x5c21));cpush(u32(crc));cpush(u32(data.length));cpush(u32(data.length));
+  cpush(u16(name.length));cpush(u16(0));cpush(u16(0));cpush(u16(0));cpush(u16(0));
+  cpush(u32(0));cpush(u32(localOffset));cpush(name);
+  central.push(cen);
+ });
+ var centralStart=offset;
+ central.forEach(function(cen){cen.forEach(push)});
+ var centralSize=offset-centralStart;
+ push(u32(0x06054b50));push(u16(0));push(u16(0));push(u16(files.length));push(u16(files.length));
+ push(u32(centralSize));push(u32(centralStart));push(u16(0));
+ var total=parts.reduce(function(t,p){return t+p.length},0),out=new Uint8Array(total),pos=0;
+ parts.forEach(function(p){out.set(p,pos);pos+=p.length});
+ return out;
+}
+function xlsxCol(n){
+ var s='';n++;
+ while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}
+ return s;
+}
+function xlsxSheetXml(sheet){
+ var rows=sheet.rows,opts=sheet.opts||{};
+ var cols=(opts.widths||[]).map(function(w,i){
+  return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';
+ }).join('');
+ var body=rows.map(function(row,r){
+  var cells=row.map(function(v,c){
+   if(v==null||v==='')return '';
+   var ref=xlsxCol(c)+(r+1),style='';
+   if(opts.title&&r===0)style=' s="3"';
+   else if(opts.header===r)style=' s="1"';
+   else if(opts.moneyCols&&opts.moneyCols.indexOf(c)>=0&&typeof v==='number')style=' s="2"';
+   if(typeof v==='number'&&isFinite(v))return '<c r="'+ref+'"'+style+'><v>'+v+'</v></c>';
+   return '<c r="'+ref+'"'+style+' t="inlineStr"><is><t xml:space="preserve">'+esc(String(v))+'</t></is></c>';
+  }).join('');
+  return '<row r="'+(r+1)+'">'+cells+'</row>';
+ }).join('');
+ var freeze=opts.header!=null?'<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+(opts.header+1)+'" topLeftCell="A'+(opts.header+2)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>':'';
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+  +freeze+(cols?'<cols>'+cols+'</cols>':'')+'<sheetData>'+body+'</sheetData></worksheet>';
+}
+function xlsxBlob(sheets){
+ var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+  +'<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts>'
+  +'<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font>'
+  +'<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+  +'<font><b/><sz val="15"/><color rgb="FF00632E"/><name val="Calibri"/></font></fonts>'
+  +'<fills count="3"><fill><patternFill patternType="none"/></fill>'
+  +'<fill><patternFill patternType="gray125"/></fill>'
+  +'<fill><patternFill patternType="solid"><fgColor rgb="FF00963F"/><bgColor rgb="FF00963F"/></patternFill></fill></fills>'
+  +'<borders count="1"><border/></borders>'
+  +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+  +'<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+  +'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
+  +'<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+  +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>'
+  +'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ var workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+  +'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+  +sheets.map(function(sh,i){return '<sheet name="'+esc(sh.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join('')
+  +'</sheets></workbook>';
+ var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+  +sheets.map(function(sh,i){
+    return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+   }).join('')
+  +'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+  +'</Relationships>';
+ var rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+  +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+  +'</Relationships>';
+ var types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+  +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+  +'<Default Extension="xml" ContentType="application/xml"/>'
+  +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+  +'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+  +sheets.map(function(sh,i){
+    return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+   }).join('')+'</Types>';
+ var files=[
+  {name:'[Content_Types].xml',data:types},
+  {name:'_rels/.rels',data:rootRels},
+  {name:'xl/workbook.xml',data:workbook},
+  {name:'xl/_rels/workbook.xml.rels',data:wbRels},
+  {name:'xl/styles.xml',data:styles}
+ ];
+ sheets.forEach(function(sh,i){files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:xlsxSheetXml(sh)})});
+ return new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function reportExcelBlob(p,r){
+ var labels=reportLabels(),patron=isPatron();
+ var resume=[
+  [labels[p]+' WAARI'],
+  ['Entreprise',shopLine()],
+  ['Depuis le',r.from.toLocaleDateString('fr-FR')],
+  [],
+  ['Indicateur','Montant'],
+  ['Nombre de ventes',r.sales.length],
+  ['Total des ventes',Math.round(r.totalSales)]
+ ];
+ if(r.discounts)resume.push(['Remises données',Math.round(r.discounts)]);
+ Object.keys(r.byMethod).forEach(function(k){resume.push(['Entré '+reportMethodLabel(k),Math.round(r.byMethod[k])])});
+ resume.push(['Nouveau crédit',Math.round(r.creditCreated)]);
+ resume.push(['Dépenses',Math.round(r.depenses)]);
+ resume.push(['Achats fournisseurs payés',Math.round(r.achatsPayes)]);
+ if(patron)resume.push(['Bénéfice estimé',Math.round(r.profit)]);
+ resume.push(['Dettes clients restantes',Math.round(r.debtsTotal)]);
+ resume.push(['Nombre de dettes ouvertes',r.debtsCount]);
+ resume.push(['À payer aux fournisseurs',Math.round(r.supplierDue)]);
+ resume.push(['Produits en stock faible',r.low]);
+ var ventes=[['Date','Vente','Client','Téléphone','Montant','Remise','Paiement','Crédit restant']];
+ r.sales.forEach(function(x){
+  ventes.push([reportDateFr(x.createdAt),x.label||'',x.customer||'',x.customerPhone||'',
+   Math.round(Number(x.amount)||0),Math.round(Number(x.discount)||0),
+   reportMethodLabel(x.payment||'especes'),Math.round(Number(x.creditAmount)||0)]);
+ });
+ var depenses=[['Date','Dépense','Catégorie','Paiement','Montant']];
+ (r.expenses||[]).forEach(function(e){
+  depenses.push([reportDateFr(e.createdAt),e.label||'',e.category||'',
+   reportMethodLabel(e.payment||'especes'),Math.round(Number(e.amount)||0)]);
+ });
+ var stock=[['Produit','Détail','Catégorie','Code-barres','Quantité','Unité','Prix de vente','Valeur du stock']
+  .concat(patron?['Prix d’achat','Valeur au prix d’achat']:[])];
+ (r.products||[]).forEach(function(pr){
+  var row=[pr.name||'',pr.detail||'',pr.category||'',pr.barcode||'',
+   Number(pr.quantity)||0,pr.unit||'pièce',Math.round(Number(pr.price)||0),
+   Math.round((Number(pr.quantity)||0)*(Number(pr.price)||0))];
+  if(patron)row.push(Math.round(Number(pr.costPrice)||0),
+   Math.round((Number(pr.quantity)||0)*(Number(pr.costPrice)||0)));
+  stock.push(row);
+ });
+ var dettes=[['Client','Téléphone','Reste à payer','Date de promesse']];
+ (r.debtsOpen||[]).forEach(function(d){
+  dettes.push([d.customer||'',d.phone||'',Math.round(d.reste||0),
+   d.promiseDate?new Date(d.promiseDate+'T00:00:00').toLocaleDateString('fr-FR'):'']);
+ });
+ return xlsxBlob([
+  {name:'Résumé',rows:resume,opts:{title:true,header:4,widths:[38,20],moneyCols:[1]}},
+  {name:'Ventes',rows:ventes,opts:{header:0,widths:[19,42,24,18,15,13,18,16],moneyCols:[4,5,7]}},
+  {name:'Dépenses',rows:depenses,opts:{header:0,widths:[19,44,22,18,15],moneyCols:[4]}},
+  {name:'Stock',rows:stock,opts:{header:0,widths:[34,20,24,18,12,12,15,17,15,20],moneyCols:[6,7,8,9]}},
+  {name:'Dettes',rows:dettes,opts:{header:0,widths:[30,20,18,20],moneyCols:[2]}}
+ ]);
+}
+function reportPdfHtml(p,r){
+ var labels=reportLabels(),patron=isPatron();
+ function kpi(label,value){
+  return '<div style="flex:1;min-width:150px;background:#f4faf5;border:1.5px solid #cfe6d6;border-radius:16px;padding:14px">'
+   +'<div style="color:#5b6b60;font-weight:800;font-size:13px">'+esc(label)+'</div>'
+   +'<div style="font-size:23px;font-weight:950;margin-top:4px">'+esc(value)+'</div></div>';
+ }
+ function table(head,rows){
+  if(!rows.length)return '<p style="color:#5b6b60;font-weight:700">Rien à montrer pour cette période.</p>';
+  return '<table style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr>'
+   +head.map(function(h){return '<th style="text-align:left;background:#e6f6ec;color:#00632e;padding:9px 8px;border-bottom:2px solid #00963f">'+esc(h)+'</th>'}).join('')
+   +'</tr></thead><tbody>'
+   +rows.map(function(row){
+     return '<tr>'+row.map(function(c,i){
+       return '<td style="padding:8px;border-bottom:1px solid #dfe8e1;font-weight:700;'+(i===row.length-1?'text-align:right;white-space:nowrap':'')+'">'+esc(c)+'</td>';
+      }).join('')+'</tr>';
+    }).join('')+'</tbody></table>';
+ }
+ var paiements=Object.keys(r.byMethod).map(function(k){return [reportMethodLabel(k),money(r.byMethod[k])]});
+ paiements.push(['Nouveau crédit',money(r.creditCreated)]);
+ var top=r.top.map(function(t){return [t.label,qty(t.quantity),money(t.amount)]});
+ var dormant=r.dormant.map(function(pr){
+  return [pr.name+(pr.detail?' '+pr.detail:''),qty(pr.quantity)+' '+(pr.unit||'pièce'),
+   money(Number(pr.quantity)*Number(pr.price||0))];
+ });
+ return '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+  +'<title>'+esc(labels[p])+' WAARI</title>'
+  +'<style>@page{size:A4;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#10231a;margin:0}'
+  +'h2{font-size:19px;margin:26px 0 4px}*{box-sizing:border-box}</style></head><body>'
+  +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:3px solid #00963f;padding-bottom:16px">'
+  +'<div><div style="font-size:34px;font-weight:900;color:#007a33">WAA<span style="color:#ff8a00">↗</span>RI</div>'
+  +'<div style="font-size:20px;font-weight:900;margin-top:4px">'+esc(shopLine())+'</div></div>'
+  +'<div style="text-align:right"><div style="font-size:27px;font-weight:950">'+esc(labels[p])+'</div>'
+  +'<div style="color:#43534a;font-weight:700;margin-top:4px">Depuis le '+esc(r.from.toLocaleDateString('fr-FR'))+'</div>'
+  +'<div style="color:#43534a;font-weight:700">Généré le '+esc(reportDateFr(Date.now()))+'</div></div></div>'
+  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">'
+  +kpi('Ventes ('+r.sales.length+')',money(r.totalSales))
+  +kpi('Argent entré',money(r.cashIn))
+  +kpi('Dépenses',money(r.depenses))
+  +(patron?kpi('Bénéfice estimé',money(r.profit)):'')
+  +'</div>'
+  +(patron&&r.unknownCost?'<p style="color:#9a5700;font-weight:800">Prix d’achat manquant sur '+r.unknownCost+' vente(s) : le bénéfice est estimé.</p>':'')
+  +'<h2>Argent entré par paiement</h2>'+table(['Paiement','Montant'],paiements)
+  +'<h2>Meilleures ventes</h2>'+table(['Produit','Quantité','Montant'],top)
+  +'<h2>À suivre</h2>'+table(['Point','Montant'],[
+    ['Dettes clients restantes ('+r.debtsCount+')',money(r.debtsTotal)],
+    ['À payer aux fournisseurs',money(r.supplierDue)],
+    ['Achats fournisseurs payés',money(r.achatsPayes)],
+    ['Remises données',money(r.discounts)],
+    ['Produits en stock faible',String(r.low)]
+   ])
+  +(dormant.length?'<h2>Stock qui dort, pas vendu depuis 30 jours</h2>'+table(['Produit','Reste','Valeur'],dormant):'')
+  +'<p style="text-align:center;margin:34px 0 0;font-weight:900">Aw ni baraka ! Merci de votre confiance.</p>'
+  +'<p style="text-align:center;margin:5px 0 0;color:#7a877e;font-size:12px;font-weight:700">Document généré avec WAARI</p>'
+  +'</body></html>';
+}
+function printReportPdf(p,r){
+ var w=window.open('','_blank');
+ if(!w){alert('Autorise les fenêtres pour imprimer ou enregistrer en PDF.');return}
+ w.document.write(reportPdfHtml(p,r));
+ w.document.close();
+ w.focus();
+ setTimeout(function(){try{w.print()}catch(e){}},450);
+}
+
 function viewRapports(){
  var r=reportData(reportPeriod),labels={jour:'Aujourd’hui',semaine:'Cette semaine',mois:'Ce mois',tout:'Tout'};
  var html=head('Rapports','Les chiffres viennent de tes vraies ventes, dettes et dépenses.',true)
@@ -11599,21 +12026,15 @@ function viewRapports(){
  +'<div style="'+CARD+'"><pre style="white-space:pre-wrap;font:inherit;font-weight:700;line-height:1.6;margin:0">'+esc(reportText(reportPeriod,r))+'</pre></div>'
  +(r.dormant.length?'<div style="'+CARD+'"><b>😴 Stock qui dort (pas vendu depuis 30 jours)</b>'+r.dormant.map(function(p){return '<p style="margin:7px 0;font-weight:700">• '+esc(p.name)+' — reste '+qty(p.quantity)+' '+esc(p.unit||'pièce')+' ('+money(Number(p.quantity)*Number(p.price||0))+')</p>'}).join('')+'</div>':'')
  +'<button id="wp-rep-wa" style="'+BG+'">Envoyer sur WhatsApp</button>'
- +'<button id="wp-rep-csv" style="'+BS+'">Télécharger CSV (Excel)</button>'
- +'<button id="wp-rep-print" style="'+BO+'">Imprimer / PDF</button>';
+ +'<button id="wp-rep-xlsx" style="'+BS+'">Télécharger Excel (.xlsx)</button>'
+ +'<button id="wp-rep-print" style="'+BO+'">Imprimer / PDF du rapport</button>';
  overlay(html);
  document.querySelectorAll('[data-period]').forEach(function(b){b.onclick=function(){reportPeriod=b.getAttribute('data-period');viewRapports()}});
  document.getElementById('wp-rep-wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(reportText(reportPeriod,r)),'_blank')};
- document.getElementById('wp-rep-csv').onclick=function(){
-  var rows=[['date','vente','client','montant','remise','paiement','credit_restant']];
-  r.sales.forEach(function(x){rows.push([x.createdAt,x.label,x.customer||'',x.amount,x.discount||0,x.payment,x.creditAmount||0])});
-  var csv=rows.map(function(row){return row.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
-  download(new Blob(['\ufeff'+csv],{type:'text/csv'}),'WAARI-rapport-'+reportPeriod+'.csv');
+ document.getElementById('wp-rep-xlsx').onclick=function(){
+  download(reportExcelBlob(reportPeriod,r),'WAARI-rapport-'+reportPeriod+'.xlsx');
  };
- document.getElementById('wp-rep-print').onclick=function(){
-  var w=window.open('','_blank');if(!w){alert('Autorise les fenêtres pour imprimer.');return}
-  w.document.write('<html><head><title>Rapport WAARI</title><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;padding:28px;color:#10231a}pre{white-space:pre-wrap;font:16px/1.6 Arial}</style></head><body><pre>'+esc(reportText(reportPeriod,r))+'</pre><script>window.print()<\/script></body></html>');w.document.close();
- };
+ document.getElementById('wp-rep-print').onclick=function(){printReportPdf(reportPeriod,r)};
 }
 function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
 
