@@ -3592,7 +3592,7 @@ run();
       try{
         var d=await api('/api/compte/inscription',{
           telephone:tel,motDePasse:pw,codeSecret:code,nom:nom,boutique:boutique,
-          appareilId:appareilId(),appareilType:appareilType(),appareilNom:appareilNom(),donnees:cleanData()
+          appareilId:appareilId(),appareilType:appareilType(),appareilNom:appareilNom(),parrain:(function(){try{return localStorage.getItem('waari_parrain_v1')||''}catch(e){return ''}})(),source:(function(){try{return localStorage.getItem('waari_source_v1')||''}catch(e){return ''}})(),donnees:cleanData()
         });
         setRecognised(tel,code,{nom:d.nom||nom,boutique:d.boutique||boutique});
         await sendBackup(true);
@@ -10869,6 +10869,63 @@ function waLink(phone,text){return 'https://wa.me/'+phoneIntl(phone)+'?text='+en
 function shopLine(){var s=state(),set=s.settings||{};return (set.shopName||'WAARI')+(set.ownerName?' · '+set.ownerName:'')}
 function ownerPhone(){try{var id=JSON.parse(localStorage.getItem('waari_sauvegarde_auto_v1')||'null');return id&&id.telephone?id.telephone:''}catch(e){return''}}
 
+/* ---------- Parrainage v59 : inviter un commerçant ---------- */
+function parrainCode(){return phoneIntl(ownerPhone()||'')}
+function parrainLink(){var c=parrainCode();return 'https://dianguinet31-wq.github.io/waari/'+(c?'?parrain='+c:'')}
+function parrainText(){
+ return 'Bonjour 👋\n'
+  +'Je te conseille WAARI pour ta boutique 📱\n'
+  +'Stock, ventes, caisse et dettes au même endroit, même sans internet.\n'
+  +'🎁 Essai gratuit 30 jours.\n'
+  +'Clique ici pour commencer :\n'+parrainLink()+'\n'
+  +'Si tu as besoin d’aide pour installer, écris-moi.';
+}
+function parrainCopy(txt,btn){
+ function ok(){if(btn){var old=btn.textContent;btn.textContent='✅ Copié';setTimeout(function(){btn.textContent=old},1800)}}
+ function secours(){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');ok()}catch(e){}
+  ta.remove();
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(ok).catch(secours);
+ }else secours();
+}
+function viewParrainage(){
+ var c=parrainCode(),link=parrainLink();
+ var html=head('Inviter un commerçant','Invite 3 commerçants actifs et gagne 1 mois gratuit.')
+  +'<div style="'+CARD+';text-align:center">'
+  +'<div style="font-size:42px;line-height:1">🎁</div>'
+  +'<p style="margin:10px 0 4px;font-weight:900;font-size:17px">Ton lien personnel</p>'
+  +(c?'<p style="margin:0;color:'+MUTED+';font-weight:700;font-size:13.5px">Ton code parrain : +'+esc(c)+'</p>'
+     :'<p style="margin:0;color:'+MUTED+';font-weight:700;font-size:13.5px">Crée ton compte WAARI pour avoir ton code parrain personnel.</p>')
+  +'<p style="margin:10px 0 0;word-break:break-all;background:'+SOFT+';border-radius:14px;padding:12px;font-weight:800;font-size:14px">'+esc(link)+'</p>'
+  +'</div>'
+  +'<button id="wp-par-wa" style="'+BG+'">Envoyer sur WhatsApp</button>'
+  +'<button id="wp-par-share" style="'+BO+'">Partager ailleurs</button>'
+  +'<button id="wp-par-copy" style="'+BS+'">Copier le message</button>'
+  +'<button id="wp-par-link" style="'+BS+'">Copier seulement le lien</button>'
+  +'<div style="'+CARD+'">'
+  +'<p style="margin:0 0 8px;font-weight:900">Comment ça marche</p>'
+  +'<p style="margin:0;color:'+MUTED+';font-weight:650;line-height:1.55">'
+  +'1. Tu envoies ton lien à un commerçant.<br>'
+  +'2. Il crée son compte avec ton lien, WAARI reconnaît ton numéro automatiquement.<br>'
+  +'3. Quand 3 invités utilisent vraiment WAARI, tu gagnes 1 mois gratuit. La récompense est validée par WAARI.'
+  +'</p></div>';
+ overlay(html);
+ document.getElementById('wp-par-wa').onclick=function(){
+  location.href='https://wa.me/?text='+encodeURIComponent(parrainText());
+ };
+ document.getElementById('wp-par-share').onclick=function(){
+  if(navigator.share){navigator.share({title:'WAARI',text:parrainText()}).catch(function(){})}
+  else parrainCopy(parrainText(),this);
+ };
+ document.getElementById('wp-par-copy').onclick=function(){parrainCopy(parrainText(),this)};
+ document.getElementById('wp-par-link').onclick=function(){parrainCopy(link,this)};
+}
+
+
 /* ---------- Hub : ordre du système d'information ----------
    1 Vendre -> 2 Clients -> 3 Stock -> 4 Contrôler -> 5 Équipe -> 6 Réglages
    Une fonction = une seule place. L'IA reste sur son bouton, pas ici. */
@@ -10896,6 +10953,9 @@ function openHub(){
   ['6 · Réglages et sécurité',[
    ['pays','🌍','Pays et devise','Pays, devise, limites de remise'],
    ['sauvegarde','🛡️','Sauvegarde du téléphone','Fichier de secours : exporter, restaurer']
+  ]],
+  ['7 · Grandir',[
+   ['parrainage','🎁','Inviter un commerçant','Invite 3 commerçants, gagne 1 mois gratuit']
   ]]
  ];
  function row(it){
@@ -10930,6 +10990,7 @@ function openView(v){
  if(v==='sauvegarde')return viewSauvegarde();
  if(v==='pays')return viewPays();
  if(v==='ia')return viewIA();
+ if(v==='parrainage')return viewParrainage();
 }
 
 
@@ -11816,6 +11877,31 @@ function schedule(){
 }
 try{new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
+})();
+</script>
+<script id="waari-v59-parrainage">
+(function(){
+'use strict';
+try{
+ var q=new URLSearchParams(location.search);
+ var p=(q.get('parrain')||'').replace(/\D/g,'');
+ var src=(q.get('source')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,30);
+ if(p.length>=8&&p.length<=15){
+  try{localStorage.setItem('waari_parrain_v1',p)}catch(e){}
+  var b=document.createElement('div');
+  b.setAttribute('role','status');
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top));z-index:99990;background:#10231a;color:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;font-weight:900;box-shadow:0 14px 34px rgba(16,35,26,.30);text-align:center;max-width:92vw;box-sizing:border-box';
+  b.textContent='🎁 Tu as été invité sur WAARI, essai gratuit 30 jours';
+  document.body.appendChild(b);
+  setTimeout(function(){b.remove()},8000);
+ }
+ if(src){try{localStorage.setItem('waari_source_v1',src)}catch(e){}}
+ if(p||src){
+  q.delete('parrain');q.delete('source');
+  var reste=q.toString();
+  history.replaceState(null,'',location.pathname+(reste?'?'+reste:'')+location.hash);
+ }
+}catch(e){}
 })();
 </script>
 </body>
