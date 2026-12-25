@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded',function(){st=load();calc().then(as
 </script><script data-metaai-app-links>(()=>{var at=Object.defineProperty;var r=(t,n)=>at(t,"name",{value:n,configurable:!0});(()=>{const t=window.open,n=window.fetch,o=HTMLAnchorElement.prototype.click,i=window.Worker,l=window.AbortController,a=URL.createObjectURL.bind(URL),c=Event.prototype.preventDefault,f=Event.prototype.stopPropagation,p=Event.prototype.stopImmediatePropagation,P=Object.getOwnPropertyDescriptor(Event.prototype,"defaultPrevented").get,k=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble"),u="/__metaai/blobs/",C="/assets/_metaai/pdfjs-5.4.296/",M=100,L=16777216,y=32*1024*1024,h=4e3,g=new WeakMap,A=new WeakSet,d=[];let s=null,x=null,w=null,m=null,b=null;function v(t){if(typeof t!="string"||t.trim()==="")return null;let e;try{e=new URL(t,document.baseURI)}catch{return null}return(e.protocol==="http:"||e.protocol==="https:")&&e.origin===window.location.origin?e:null}r(v,"sameAppUrl");function $(t){const e=t.trim(),n=e.toLowerCase();return n===""||n==="_self"||n==="_parent"||n==="_top"?!1:![...document.getElementsByName(e)].some(t=>/^(IFRAME|OBJECT|EMBED)$/.test(t.tagName))}r($,"opensNewContext");function H(t){return/^\/(__metaai|api|assets)\//.test(t.pathname)}r(H,"isFileRoute");function I(t){const e=new URL(window.location.href);return t.hash!==""&&!/^#!?\//.test(t.hash)&&t.pathname===e.pathname&&t.search===e.search}r(I,"samePage");function N(t){return(t.querySelector("img[alt]")?.getAttribute("alt")||t.getAttribute("aria-label")||t.textContent||"").trim().slice(0,200)}r(N,"labelFor");function E(t,e){const n=document.createElement(t);return n.style.cssText=e,n}r(E,"styled");function B(t){const e=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),t=>t.charCodeAt(0));return new TextDecoder("utf-8",{fatal:!0}).decode(e)}r(B,"textOf");function W(t){let e={disposition:t.searchParams.get("disposition")};try{const n=t.searchParams.get("token");n&&t.pathname.startsWith(u)&&(e=JSON.parse(B(n.split(".")[0]))||e)}catch{}return e.disposition==="attachment"}r(W,"isAttachment");function _(){try{const t=document.querySelectorAll(":modal");return t[t.length-1]||document.body}catch{return document.body}}r(_,"layerHost");function z(t,e){m===null&&(m=E("div","position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"),m.setAttribute("role","status"),m.setAttribute("data-metaai-link-status","")),m.parentNode!==e&&e.append(m);const n=m;n.textContent="",window.setTimeout(()=>{n.textContent=t},100)}r(z,"announce");function V(){x?.remove();const t=_();w?.isConnected||(w=document.createElement("style"),w.textContent="[data-metaai-link-note]::backdrop{display:none!important;background:none!important;backdrop-filter:none!important}",(document.head||document.documentElement).append(w));const e="This app cannot open its pages in a new tab.",n=E("div","position:fixed;inset:auto 16px calc(var(--safe-area-inset-bottom, 0px) + 24px);z-index:2147483647;box-sizing:border-box;width:auto;height:auto;max-width:360px;margin:0 auto;padding:12px 16px;border:0;border-radius:10px;background:rgba(17,17,17,0.92);color:#fff;font:400 14px/1.4 system-ui,sans-serif;text-align:center;overflow:visible;pointer-events:none;");n.setAttribute("data-metaai-link-note",""),n.setAttribute("aria-hidden","true"),n.textContent=e;const o=typeof n.showPopover=="function";o&&n.setAttribute("popover","manual"),t.append(n),o&&n.showPopover(),x=n,z(e,t),window.setTimeout(()=>{n.remove(),x===n&&(x=null)},h)}r(V,"showNote");function q(t){for(const e of t)if(!(!(e instanceof Element)||e===document.body||!e.isConnected||typeof e.focus!="function")&&(e.focus({preventScroll:!0}),document.activeElement===e))return}r(q,"focusBack");function R(){if(s===null)return;const{root:t,opener:e,before:n,release:o}=s;s=null,t.open&&t.close(),t.remove();try{o?.()}catch{}q([e,n,...d.slice().reverse()])}r(R,"closeViewer");function T(t){const e=E("p","margin:0;font:400 15px/1.4 system-ui,sans-serif;text-align:center;");return e.textContent=t,e}r(T,"viewerMessage");function U(t){const e=Math.min(t.length-4,1024);for(let n=0;n<e;n++)if(t[n]===37&&t[n+1]===80&&t[n+2]===68&&t[n+3]===70&&t[n+4]===45)return!0;return!1}r(U,"isPdf");function j(t,e){const n=new Uint8Array(e);let o=0;for(const e of t)n.set(e,o),o+=e.length;return n}r(j,"joined");async function K(t){if(!t.body){const e=new Uint8Array(await t.arrayBuffer());if(e.length>y)throw new Error("The file is too large to show.");return U(e)?e:null}const e=t.body.getReader(),n=[];let o=0,i=!1;for(;;){const{done:t,value:l}=await e.read();if(t)break;if(n.push(l),o+=l.length,o>y)throw e.cancel().catch(()=>{}),new Error("The file is too large to show.");if(!i&&o>=1028){if(!U(j(n,o)))return e.cancel().catch(()=>{}),null;i=!0}}const l=j(n,o);return i||U(l)?l:null}r(K,"pdfBytes");function J(){if(b===null){const t=new URL(C,window.location.href).href;b=Promise.all([import(`${t}pdf.min.mjs`),Reflect.apply(n,window,[`${t}pdf.worker.min.mjs`]).then(t=>{if(!t.ok)throw new Error("The pdf.js worker is missing.");return t.blob()})]).then(([e,n])=>({pdfjs:e,base:t,workerUrl:a(new Blob([n],{type:"text/javascript"}))})),b.catch(()=>{b=null})}return b}r(J,"loadPdfLibrary");async function Y(t,o,a,c){if(s?.root!==o)return;const f=new l;s.release=()=>f.abort();const p=await Reflect.apply(n,window,[t,{signal:f.signal}]);if(!p.ok)throw new Error("The file is not available.");const P=await K(p);if(P===null)throw new Error("The file is not a PDF.");const{pdfjs:k,base:u,workerUrl:C}=await J();if(s?.root!==o)return;const y=new i(C,{type:"module"}),h=new k.PDFWorker({port:y}),g=k.getDocument({data:P,worker:h,isEvalSupported:!1,wasmUrl:`${u}wasm/`});let A=null;s.release=()=>{A?.disconnect(),g.destroy().finally(()=>{h.destroy(),y.terminate()})};const d=await g.promise;if(s?.root!==o)return;let x={width:612,height:792};try{x=(await d.getPage(1)).getViewport({scale:1})}catch{}if(s?.root!==o)return;const w=E("div","flex:1 1 auto;min-height:0;box-sizing:border-box;width:100%;max-width:820px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;");w.tabIndex=0,w.setAttribute("role","region"),w.setAttribute("aria-label",c||"PDF");const m=new Map,b=Math.min(d.numPages,M);for(let t=1;t<=b;t++){const e=E("canvas",`display:block;box-sizing:border-box;width:100%;aspect-ratio:${x.width} / ${x.height};margin:0 0 12px;background:#fff;border-radius:2px;`);e.setAttribute("role","img"),e.setAttribute("aria-label",`Page ${t} of ${d.numPages}`),m.set(e,{number:t,busy:!1,drawing:null,drawn:!1,failed:!1,near:!1}),w.append(e)}d.numPages>b&&w.append(T(`This viewer shows the first ${b} of ${d.numPages} pages.`));const v=r(async(t,e)=>{if(!(e.busy||e.drawn||e.failed)){e.busy=!0;try{const n=await d.getPage(e.number);if(!e.near)return;const o=n.getViewport({scale:1});t.style.aspectRatio=`${o.width} / ${o.height}`;const i=Math.sqrt(L/(o.width*o.height)),l=Math.min(t.clientWidth*Math.min(window.devicePixelRatio||1,3)/o.width,i),a=n.getViewport({scale:l});t.width=Math.floor(a.width),t.height=Math.floor(a.height),e.drawing=n.render({canvasContext:t.getContext("2d"),viewport:a}),await e.drawing.promise,e.drawn=!0}catch(n){n?.name!=="RenderingCancelledException"&&(e.failed=!0,A?.unobserve(t),t.replaceWith(T(`Page ${e.number} cannot be shown.`)))}finally{e.drawing=null,e.busy=!1}e.near&&!e.drawn&&await v(t,e)}},"draw");A=new IntersectionObserver(t=>{for(const e of t){const t=m.get(e.target);t.near=e.isIntersecting,e.isIntersecting?v(e.target,t).catch(()=>{}):(t.drawn||t.busy)&&(t.drawing?.cancel(),t.drawn=!1,e.target.width=0,e.target.height=0)}},{root:w,rootMargin:"200% 0px"}),a.replaceWith(w);for(const t of m.keys())A.observe(t)}r(Y,"showPdf");function D(t,e,n){const o=document.activeElement;R();const i=typeof HTMLDialogElement=="function"&&typeof HTMLDialogElement.prototype.showModal=="function",l="var(--safe-area-inset-top, 0px)",a=E(i?"dialog":"div",`position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:calc(${l} + 68px) 16px 24px;background:rgba(0,0,0,0.88);color:#fff;overflow:hidden;overscroll-behavior:contain;pointer-events:auto;`);a.setAttribute("data-metaai-file-viewer",""),a.setAttribute("aria-label",e||"File"),i||(a.setAttribute("role","dialog"),a.setAttribute("aria-modal","true"));const f=E("button",`position:absolute;top:calc(${l} + 12px);right:12px;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:rgba(255,255,255,0.18);color:#fff;font:400 28px/44px system-ui,sans-serif;cursor:pointer;pointer-events:auto;`);f.type="button",f.textContent="\xD7",f.setAttribute("aria-label","Close"),f.setAttribute("data-metaai-file-viewer-close","");const p=E("img","display:block;flex:0 1 auto;min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;");p.alt=e,p.addEventListener("error",()=>{const n=T("Loading\u2026");p.replaceWith(n),Y(t,a,n,e).catch(()=>{n.isConnected&&n.replaceWith(T("This file cannot be shown here."))})},{once:!0}),p.src=t,a.append(f,p),a.addEventListener("cancel",t=>{Reflect.apply(c,t,[]),s?.root===a&&R()}),a.addEventListener("close",()=>{s?.root===a&&R()}),s={root:a,opener:n,before:o,release:null},document.body.append(a),i&&a.showModal(),f.focus({preventScroll:!0})}r(D,"showViewer");function G(t,e,o){const i=new AbortController;Reflect.apply(n,window,[t.href,{signal:i.signal}]).then(n=>{i.abort(),n.ok?window.location.assign(t.href):D(t.href,e,o)},()=>D(t.href,e,o))}r(G,"download");function S(t,e,n){H(t)?W(t)?G(t,e,n):D(t.href,e,n):I(t)?window.location.hash=t.hash:V()}r(S,"openOutside");function Q(n,o){let i=null,l=0,a=n.href;const c=r(e=>{try{const n=v(String(e));if(n===null){i!==null&&s===i&&R(),i=null,l=0,Reflect.apply(t,window,[String(e)]);return}const c=s;S(n,"",o),i=s!==c?s:null,l=i===null?Date.now()+h:0,a=n.href}catch{}},"go"),f={get href(){return a},set href(t){c(t)},assign:c,replace:c,reload(){},toString:r(()=>a,"toString")};return c(n.href),{opener:null,get closed(){return i!==null?s!==i:Date.now()>=l},get location(){return f},set location(t){c(t)},focus(){},blur(){},close(){i!==null&&s===i&&R(),i=null,l=0},postMessage(){},addEventListener(){},removeEventListener(){}}}r(Q,"standIn");function X(t){if(s===null)return!1;const e=t.relatedTarget;return t.composedPath().includes(s.root)||e instanceof Node&&s.root.contains(e)}r(X,"insideViewer");function Z(t){const e=[...s.root.querySelectorAll('button, a[href], [tabindex="0"]')],n=e.indexOf(document.activeElement);(t.shiftKey?e[n<=0?e.length-1:n-1]:e[n<0||n===e.length-1?0:n+1])?.focus()}r(Z,"moveFocus");function tt(t){try{if(s!==null&&!s.root.isConnected&&(s=null),s===null){t.type==="focusin"&&t.target instanceof Element&&d[d.length-1]!==t.target&&(d.push(t.target),d.length>5&&d.shift());return}if(t.type==="keydown"&&(t.key==="Escape"||t.key==="Tab")){Reflect.apply(c,t,[]),Reflect.apply(p,t,[]),t.key==="Escape"?R():Z(t);return}if(!X(t)||(Reflect.apply(p,t,[]),t.type!=="click"))return;if(t.detail>1){Reflect.apply(c,t,[]);return}const e=t.target;(e===s.root||e instanceof Element&&e.closest("[data-metaai-file-viewer-close]"))&&R()}catch{}}r(tt,"shield");function et(t,e){return t instanceof HTMLInputElement?/^(checkbox|radio|file|color)$/.test(t.type)||/^(submit|reset|image)$/.test(t.type)&&t.form!==null:t instanceof HTMLButtonElement?t.type!=="button"&&t.form!==null:t instanceof HTMLLabelElement?t.control!==null&&!t.control.contains(e):t instanceof HTMLMediaElement?t.controls:t instanceof HTMLElement&&t.tagName==="SUMMARY"&&t.parentElement?.tagName==="DETAILS"}r(et,"ownClickAction");function nt(t){for(const e of t){if(e instanceof Element&&e.matches("a[href], area[href]"))return e;if(et(e,t[0]))return null}return null}r(nt,"anchorFor");function ot(t){const e=g.get(t);if(!(e===void 0||e.held)){g.delete(t);try{if(e.host.removeEventListener(t.type,e.last),Reflect.apply(P,t,[]))return;e.done=!0,Reflect.apply(c,t,[]),S(e.url,e.label,e.opener)}catch{}}}r(ot,"decide");function rt(t){const e=g.get(t);if(e!==void 0){g.delete(t);try{e.host.removeEventListener(t.type,e.last),e.held&&!e.appCancelled&&S(e.url,e.label,e.opener)}catch{}}}r(rt,"settle");function it(t,n){const o=[];for(const i of t)try{const t=i[n];if(typeof t!="function"||A.has(t))continue;const l=r(function(...e){const n=Reflect.apply(t,this,e),o=n===!1?g.get(e[0]):void 0;return o&&(o.appCancelled=!0),n},"wrapper");A.add(l),i[n]=l,o.push(()=>{i[n]===l&&(i[n]=t)})}catch{}return()=>o.forEach(t=>t())}r(it,"watchHandlers");function O(t,n,o,i,l,a){const u={url:n,label:o,opener:i,host:l,held:!1,done:!1,appCancelled:!1,last:null};u.last=e=>{e===t&&ot(t)},g.set(t,u),l.addEventListener(t.type,u.last);const C=it(a,`on${t.type}`),M=r(()=>{C(),rt(t)},"end");window.setTimeout(M,0);const L=r(()=>{u.held||u.done||g.get(t)!==u||(u.held=!0,Reflect.apply(P,t,[])?u.appCancelled=!0:Reflect.apply(c,t,[]))},"hold"),y=r(t=>u.held||u.done?u.appCancelled:Reflect.apply(P,t,[]),"appView"),h=r((e,n)=>Object.defineProperty(t,e,{configurable:!0,...n}),"define");return h("stopPropagation",{writable:!0,value(){return L(),Reflect.apply(f,this,arguments)}}),h("stopImmediatePropagation",{writable:!0,value(){return L(),Reflect.apply(p,this,arguments)}}),h("preventDefault",{writable:!0,value(){return u.appCancelled=!0,Reflect.apply(c,this,arguments)}}),h("defaultPrevented",{get(){return y(this)}}),h("returnValue",{get(){return!y(this)},set(t){t||(u.appCancelled=!0,Reflect.apply(c,this,[]))}}),k?.get&&k.set&&h("cancelBubble",{get(){return Reflect.apply(k.get,this,[])},set(t){t&&L(),Reflect.apply(k.set,this,[t])}}),M}r(O,"track");function F(t){try{if(!t.cancelable||t.button!==(t.type==="auxclick"?1:0))return;const e=t.composedPath(),n=nt(e);if(!n||n.hasAttribute("download")||n.isContentEditable||!t.bubbles&&e[0]!==n)return;const o=v(n.getAttribute("href"));if(o===null)return;(t.type==="auxclick"||t.ctrlKey||t.metaKey||t.shiftKey||$(n.getAttribute("target")||""))&&O(t,o,N(n),n,t.bubbles?window:n,e)}catch{}}r(F,"remember");try{for(const t of["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","auxclick","dblclick","focusin","focusout","keydown","keyup"])window.addEventListener(t,tt,!0);window.addEventListener("click",F,!0),window.addEventListener("auxclick",F,!0),window.open=r(function(n,o){try{const t=o==null?"":String(o);if(t.trim()===""||$(t)){const t=v(n==null?"":String(n));if(t!==null)return Q(t,document.activeElement)}}catch{}return Reflect.apply(t,this,arguments)},"open"),HTMLAnchorElement.prototype.click=r(function(){try{if(!this.isConnected&&!this.hasAttribute("download")){const t=v(this.getAttribute("href"));if(t!==null&&$(this.getAttribute("target")||"")){const e=new MouseEvent("click",{bubbles:!0,cancelable:!0,composed:!0,view:window}),n=[];for(let t=this;t!==null;t=t.parentNode)n.push(t);const o=O(e,t,N(this),document.activeElement,this.getRootNode(),n);this.dispatchEvent(e),o();return}}}catch{}return Reflect.apply(o,this,arguments)},"click")}catch{}})();})();
 </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="waari-version" content="2026.12.25.22"><meta name="description" content="WAARI : gestion de boutique, stock, ventes, dettes et caisse, sur téléphone, tablette et ordinateur."><meta name="color-scheme" content="light"><meta name="theme-color" content="#007a33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="WAARI"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAbeElEQVR42u2deXAcx3X/3+uemd0FsLgB4iZIATxAHDzEU6JoSpRIRmJsSZZEi0qU2OXkl1/iUlIVJ7HKluuX/Fyxk6gs25U4Tir34UOHJTuxTJmSaZniJYkieAA8AJEECIAkQALEAnvMTPfLH707WCwWB0mIAJn+1haKBGZ6Z2c+887uWYRnV4CWVjoxfQq0NBxaGg4tDYeWhkNLw6Gl4dDScGhpOLQ0HFoaDi0tDYeWhkNLw6Gl4dDScGhpOLQ0HFoaDi0Nh5aGQ0tLw6E1qQx9CmaDEIADXd++BIAALqCG4/YUAbrEb4wvwYHEtCKi4Zh5m0GABejca4XS2g4GIAErWWy9MaSMRFpxgO3heWFChOs1QRqO2Rf0kSC+xIj8IOvDG7mqV6Rh0zR7Fg3HrJAD6BJKup4EQQIwgCFiDAATpoU0HLeTczGAJFw/HAhgAwIgjcSpGg7tmAAAoIQ5HwRbPSIeG57fLgIMpdRwaJlAS42w999MFNpy3D4SgHJCZ0AADGgCvyMJCBCBXEB7OsqbGo7ZIo5TK3TQRP5FADCEo27glHujPkXDMYv0rpMRIs7Gv/r/YhfexUOf9fdNmtS4gBKQ3XBMquGYeW8CKA6JjFWhOqC0bCCABDJrjNBz/m5JiJNd9ekqd2g4ZoWixBCIoTvGh6AJMkbmWnPgjeDJLJREk197XSG93UTKiqReHoqRudoIvR48lQVSEE6lP+ebJjx0y372ygByyVhthN4InspBIQCn2Lk9IX0AiBqO25oMc7UR2pl1KhuFnJrNUFvscbMAJg9NNBy3sM1YZQzuzDqVw4QkGJt6SO1W/heTEdoZ9MhIYyEYfuQBqYZj9pKRC2nIUHErInwlUtotLUjnPDQct3kEmgtCQHoyONLnwxV/Gi3NQkHpQDC1W7ldydg5kpukIcNA+mKk7K8iVY9Z/dlMiKSshAA4kCT4uZsNKOUNF8N0nWNW5SaDbwTT5yYeGV+IlH81Us7QFenmfak5ghfI1JbjNrMZg17WysYjI1z+1UiFH52J+7fardxWNmN0bpKejGfD5V+NVpjoqFUIbPxURQekt1c9I3gqB4QYJzdRNuPPoxUmOk4ikoiME1Jw3Xi73SJQEBJgvAj0T8LlX4tWGElkAMAKHk477BAxe5rw0HDMNBlZp3IgTd8kOQJVZHhr2tR2y3nYBUxe6Kay3H1uZpfwc3SFzlZu9XpGNgoxSW4yigxPFpKBZCTtaAABQmDaQg4Nx8xlreN11EblJtE0ZEhAQPnlaNl37EIgAGB1PNzEwwKQI/RJjkB63cotHoHi5LlJWptBAAC01wkmhZ75I6UOFNNSAdNwzAgZoSQyYFxvMg4ZI1kJirR/m8bl9hqOmyTmeROVm0yYtU5KBqSbNvYRHLPWzSADANh68+rridxkPDL+JDIlMm7iYWt9xEIAH8C3AufymLAnzlojs4UMDcdNEgFEAR4Zrm0TPgsp+dqn9E1mDxkajpskCYAgPxT+TUML26XPwPgjeFLiDHM2kaHhuJl8IEf3nPDdG1rYLnwcSa1L83ITc3R1XMPxv0sCkKPoEL77hha2C5+BxBM10FlIhoZjZvg4J/z3hha2Cd+XI2UqzpiFZOg6x8zwwdDtkL47Q4uvksHQdWclGdpyzFj8wVBeJQOB5Cw+Tg3HDOYvRLP7IDUcM1n8AA2H1i0qDYeWhkNLw6Gl4dDScGhpOLQ0HFq3mKaht8IQWeq0NxBS0jhlHs4YjukmuHLcZ3UbLPXJvpJIjl935oyn7VVIkvJ6a5JpPyOoCRlySk8ZH++oUkYDIgkENKUDvdYzedPhQJROTDrR1N/7soDxtI9cFZEhkG7KIOAPjvcObvhqagvCsMAKjFd9FmO3VzL9YPqup2Y93mcEAGTgz5rCEDTuUSWNBYjAOHADuGkwPinNIhKCsSj4swDZzMOBiOTai0oXrChbTECY9HTD/z6xZyA8gMxIth8ISNK9d/GG0uxCIkL1wDuEqBN7tfUXQripz0ckMrixbfm2DMuvtlR7ne7rPHjuMBrm2BsMAbYtezDoywAibzS118Hzx9sutqNhXZP9YIjk2jVzalZVLokfs3ebIwzFIj9q3T3ZcGQw48HlD2ZZGTDeF3ERuFIMO5G+4YFzAz09g5fc4RCYPm4FxrVMRJvrNxVm5iYflZTytdZfhO0wIqOZhYMhE05sUVH1vz/+Zyl/2v69L3z/4CssM9f7bAhIJC3T9x9P/P+SrIKU7ete+GRr90lmBTx/wZBJJzKvaO4rO/4yZeMv/uzbB0+9w818l0TywUg7XF+x5LWnnk97tD9qffvj//DbzPBdU1sDAaVjf23L5x6u25h2g6Xf+lRz51FmZaT1dOpT+wzrHx95Lj+QM5V3HLLDLZfO7Dy1918O/bi95xQLBNPTTPT81t9fMueOlF9X/+W2c5EQmpxoRh81KUmC6XvnXPPl8FVXCke4rhRR13alWFvVCDDq2TOICG6stnBuYUaOK4UjhSuF2l6QvLO8DoTNkiwHIoJw7ixfLEnGXEdt7EjXlWLn6b0wxgAwRHDtJxo3S5LqGLyX2mvj/BXlRfOEG2NTfn4rQxRurLSo+t75K71x3KQjlyS3N24G18YJxyQgdYpsMWqElJfCK8vKWFWx5Ev3fvbQ5777zMc+I2Ph8Q64PxJypYgJxzu2YTsip28WwA3BQURoWL2Dl072nTMYZ4wZjFvMMBhfU1kPVoZI+lIHhgius7KizmAGApqMG4kXR3bX3KVjHQQQ3VXVxJBxxgzGGTKTGb3D/Sf7OsCwku8MBBDC9WXmPd6wiSGzuGEkjW8yAxGCvsyH6z4GdoRN2SUzZGBHPlG3IcefhQAmGzWsxQ2G7LH6Tb6sfCHciYlL3tF7pXxejM86JknSlSLbl/nCts//7j1Py0iIM542IJ14zBlOZTkysCP7Oo4oVgAAGQLA4uL5pbmlJEZuKQIAhLuqmtTnH2UhAFZW1DFfZrJ/FVKCL2N1ZYO3DZEEgOaeU6HQZcbN5EEYY2SH18+/s7agShKlufyEAPBk0xawAmLK95YgCWZgR9OW8dCRJO8oqPjY/JVohxm75pOZfFE544goiRCQIUsEpPJrmz9XUTxfOFHEmz1hbDrCWmR7O47EbYNy0iSzfZlLS2vBHfEUUgruD66sqPO2VDCpfy8umleeW0aJ7RkiCbsir2xxUTUAsMREfgDY23EkxQHFbzwidRWT7aoHEGeMiFZV1DdVLKGpGQ+GjOxIQ0Xd6soGIvLu3WQolWt7smkLEU39iTpq/2E78tf7f/CNvf/5jb3f/fbBl356ck/YiTH0vsFPwUeZVuDR+vvAjnC82UWpG01lJUkwfO93t0bdmN/wERACSiKGsG5u0+vNP1WmkiFKJ1ZZVL2osNqzBJgEU8D0rShb1HmxDa0AkEBk4MSWlS7ItAKSpLqW6uf+zqPAeIrtEW4sP79826J74sYsKR5MNgMG49sbHmj+8D3my5Q0KRwoXfuJhvsNxl0pjMSjH5PHVO/10KK7Cwsq+kJ9yM2phIEqv+iPDP7eK38G9jAgB8YA+aLS2pd+7et1RfMkjBg/AlpZUQc4A/NMbxRGIkLD7LzSfaL37IhnAQSAtZUNYPiUDUdk4Noryhb7DMu7sw91n3CE691/a6sagCSOBBxy3dyl3l+JiCFejQ4dvnAaDF9yNKpc20ML7y7IyBFSIqJCp2ew9/tH3vBsiTI2KkRwJwsREFAI15eZ/3j9/d6+apwXj+06f/Wid42FlPmBnIcWrofYtd3cDFl2Vr6RVWhmFRoZuWZGzomOI3/61t9hkvFQgUhhRi5wS970+aY3DAcAY1zGhg6eb/EupDqVTaULcrMLSbiYCBnWVjWobRQ939z7vf5oyBtqTVUjmH5JEuN5kH9NZb1nYNTIRy+29V69mFLhkCSBmzuatlLCZkspCWBPR/Nzb37HK8BcU4iQCGJW1BZWeqZLjfPlN//u7bMfkIpIEu+4Y+lWuMYKiqpmutJ1petKIaRg/mBr71kC4KOrFK4UcC1uaxbFHCoceOfcYUgcPiISUWFGbuOcGnBiDJkgCZZ/bWWDt9eV8OCPT7x9tr/b+03DnDsKc4qlcBgyKZyC7KKmktqkgIMA4EDnMbCjyTcoQ5ROtKakdsO85QjAVGSAiACvn3rnVOeR4xc/REB1IRVSO+IhwuRWcUfTFkpwKUkiYGvv2daO5p+e2ut997N6x3uqly0oXSCvJRUaW1FEACNRZfe+WJqIekJ96cKsWwEOSQSm9W5Xi5CSM05enA+wprIBpKuKjHNySpIrNq29Z670njncc9IbJC+Q3TinBhybMw6O3VRSmxfIlonyn/q5t6M5xfsyZODEHqu/z2dYrhQIQEAc2WB0+I22Ayjcl47tGgl+GQOABxfeXVhQIRwbx7kXEVC4tgpiEIAz5pmul4+9ia7zs/aD/ZEQZ5yAEMCVwuLm4/Wb4FqKKOrgEy+UJMVw//q5SyGpX4MAiPjzM+9Dkq+5leAgkmBYbX2d7VfOJ4UdAADr5jYCNxEQXLuxpCbHn+Xdsvs6j6Id3ddxVG2sHOqaqkYFEwh3TWWj5+bV9Y669qHukynWW0jB/cHtjZs9gISUBPBm+8Gu3g7yB19p2S2kULkGAgop8zNyti1aD3aEj+NZGGNghx9auL4gI0eQVAxxZEKKl1veIn/Whcudu9oPKP/ludEnGh8wAtliyn0vIhqKDcvYkIgNSyeWyfjDax7/0sbPUiIVd6XgjJ/p7/7xsTfRl3nzY45p6MoSAGeGExl4v7t1QWGVJMmQIzIAWF62OJCZF3NjQKpmCoKE+uR7zx0my3+w67grhUoHAGBdVSNw0yUJhrlubqMHmSTiiCd7z3b0dyEfgYMjE7Hh1bVrGkpqJJFyNwwQAV48tguka/hzjnWfeL/7xKqKJYIkx/jXL+5o2vpP+18aL0QgIuDmU0u3qEgYEFTYcbjnVPP5Fm4FZPjqi8d2PVa/CeK5GCOi+jl3rKletufkO9yfNXEpRcFUlJX39m/9gyQBgAbj5dlF1XllyYGUwXjUtT/98pdD4QHmD8rpa7fexDqHOkOS9pw9PKonB1CRU1xXPE86UTD8KhoFQIYs4kTf624Ff7C9r6PtcudIn6J0QTBY4NqRYLBwWdnCeJqTsEbvdrXIyBDnSc1eRBDuk42bVT4cT2oYuxK++kbbfjD9iEix4ZePv5nsWQhgffWyBaULpZMmRGCI0onUlCy4p1oFMck+5S2KDTNEsgK72g72Dver8onnRnc0bgYppph2WtxcX710w7wVG+Ytv2tuU3VemSRSoRUBMWQn+s5t/cf/u/vEHubPuvlkTBsckgi4cfD8cSLijKnAWkiBgKsr6iEWyQsWLi1Z6G3fculsV38PtwKx8MB7XS3e/VqWXVRXPB8iofo588uCRQSU7MLfOdecHCQgoHCdYM6ch5ds9EoOgiQB7Ty973J/Nzd9QkowfK+1vm0LNxEioFAhQsN94KQJEcYEMUgAnDFHuK+27gbDJ6Tkhtnf373z9H4vZ1GQfaLuY9m5JWKyVkuyT0y8pCRiiCrwjjqxP3z9hcV/8eDutv0skC3lzCyanB44iAhMX8ulD7sHexEwORdYX70UhVNXPK8kWOD9/mDXMRkdNhgHKd851+wVqRBwbWUD2pE1lQ3xCjoAAHHGXSne62oBbo74FMbQDj9Qu6YsWKTKG+q+R8Aftuw2kZmMc2SWP6v90oeHulsRQMqRTPuJBi9EwJQLxv3B7Y0PJJc3EPCDnpNtF9stfyZHZjLD5MarrbsxsQ1DlFKWBAu3LFiLdniKBQ+mFHd25IVNFjc/veJXn175KADgzC2anCY4gBg3wsNX3u854TVBWLxpsoR8GSvKFnuXHwD2nmtWkzPAsA6cP0ZAXmy4tqqRDHNdVVOyWUKAjoGeU30dYPgo4c6JiJDtWPorXqKruipn+rtfPPwTxw5HB3udoT57uN+9cv5v9r/obabK0vVz7lhbvYzsME/6tjTOGNnh1dVLG0tqvcBQzQ/66/0/cC6ft4f7naG+6GCvEwu/fPj1D6+cV+UTAJBABLCj6VeIcTm1WQEIiICIyBn3xkEAznhd8fx/fuz//c7dT4nIIJ/WdtpNDUgTlKEU7t5zR3510T0UjwcYAMzLKy8rql5evsg7+64U73W1AreElGBYJ3rPdgxcmJtbqjZoKlmQWVDVqCocifIXQ3ivq9UOD3B/0DPjwolVFM+7v2Y1JLJNpagTe3bjZ3iiiqraNCU5pQTkNS1V1Pxk05Zfnnh7tOVAEOLJxs3xcjtyAFDXZlVFfdUjX/TCYdXNj7q2F3RxxhBgU82qquL5HX0dzPSNF/AqD9I73P/Qv/5+1IkGrEDTnJrfW7e9YU5N3LkASJIE8I2H/vBA59FDZ5u5f1SL+xaDgwCAGfs7j3juHwFUgrCldu2S4pEKR/uV8+2XO8GwJAnOjchQ/6HuEx4c5TnFWxbcVZFT7OEFXr9NCkx8W6oKGx+p25hlBVS+M9LDK573lS3PTN6LB/jE4g1/nFMyGB1ENOLhiApi6jZ623j63TWPTZx9qGgmw/Q/smTjC7u+w6yApImiSNt1Dp4/DrFhYPzAyXe++8F//eQzf3v33KUqM2LIhBQmM1548PMbvv00zYRzmbZGn5r4c+RC2+XwgKqQesXNz658uKagwtvy/a5WJ3yVc4NUF0a6XtgBABmm75l12wOmz8tjOTIiOtB5FJLaWoIkszI+1bQlpROm3E2iJj3ySik/qKJTSbBwy4J1EIuolCQRxKwtyy6SJFNiVTFS6h55pV4zRAB4snELWpmT3uiImGVlMF8mtzKtYFEoEvr1F58bjA0DxHtDnHEh5frqpdsaNsnI0M13LtMGBxEhN/pDfc0XTnu5nwqv1lQ25CbNH95zrhkoPkmMiIAb+zuPeq6BIVtfvcy73qq5dXHoyvFLZ8CwZCJoIDvSVFm/qqIuOV5RWIh09ysBpSBCRKR6Iiw+o04SEbKnlm4lGDX9W2GRdjK9IJGMiOJ4Rfni5VX1NIWwVM3YkCRtYZuB4Jmu1m/t+76KbZOKBPDsht9kpkVS3qpwxL2JEy96Jp/KRO4en1Tx7vnjwI14wwIIDN/Ri+2Xhq54ac7oCRMSAA73nAwNXWYJy4GI4NrbG+5nyJJvUEQ0mDHBy6vuq0wBATbdsaqqeL50opxx6cYqiudtqlntlTcSh80nHjY5cRUkGbJPNT4AwrmmPrsrBfozv7nve/2RQRUyq1MqSa6urN9ct1FGb7bxmM5nghEQML63o9lzw15M7vXcz4cutfSeAdNHXiOem4Ohvg96Tm6uXStJcuQ4+hmuqtYOrq0mYSCAFG4gq+CT9Zsgad4QInYOXHh+z7+lnXitJpQsLK39nVWfVOGFFyI8umTj13f9renPEnY8iPHK7WrLv3/3h8e7W5kZGFvARgCS4pm7n5qXV6ZiSXU8jy6570s/+3bEiTHGphgtEBE3fJd6z/79u6/+0T2/LqRgyOOpEsIX7nn69eNv0c2toE8nHJIIDOtwz6lQLBz0ZagzO6oFg/yD7hPhoSssqVOg5tTs6zi6uXYtjRM57u04Aoyrs8wYk5HQhoV3zc8v95rpKrP4j+affuO/nofMHBhrgRHBta3c0k8uua8oMy8xnR8B4FONm1/45b/ZwkFf5pPxGYHokdEfGXzmv5+PXO5Mv+aFcRjuz8/Mfe7e31IZkMpIq/PK7q1Z9ZPDO3lGtoSpd1skWoFv7vve/1n9aNCKn0DOmCS5vnrZfYvWv3n8LX4t7ZtZ5FaICLnV3d/T2nsGIHXVVtwGdBwF4STbFQJIa288YzMQDR25cBoMH4G65EhETzVt9SIbz/y+0vJzI6fYl1VgZOWnvjLzfHllTuTqG237vWq3cnMryuvunNsoh64sr2y4s6JOFXm9EtwbbQeiw/2+/HIjM2/ssL7MPCO35LXWtyVJL/SR8YkBW6/1ixolETP9XRfb/un9H6tpRCM1RoAv3PMbwAxKzIe6xeCIB5V2ZH/n0bHT8IlIkNzXeQRGr3RSEw2bL5zujwxKIidpLzXCsYvtl65eRMNU7XvhxPLzyx6oXaPGdKWwhSNIHrvYfuj8MWFYsdHrEkYdg5QvHX1Lvan6TUw4kuQT9fdDJPR4wyYiUjP9XSnUis4Xj+0CKcQ4A8aEI7h5uKuluee0kNIWjndU99esKcgvd92YskNpd09/g5n+F/b+57AdISC14IAAbOFsmLd8Xc0qGQmxROQhpJzKmLMFjoR5OGIw7jesUesDuCGkONrTBqOrQ2qi4aWBC+1XutRm3i4+wzQYP9R1wptey5GBHX562baizDxvY4ubBuOvtuwW4dAEIZskCVbGWx8eGIwNq128g/z0io/PnX/nZ1Z8PPmwfYY5bEd2te2nCSesc8ZldOi11t3ekaijKszI+c0V28COIDIELMjIUasZvJ+FGbljJ5RIkswKnO0++e+HXzeZ4S2GUCN/fesfmJafEoXmvEDQYNyn3pQZBuOZVoBN3zxkhGdXTCMcasFjbkbug4vuTrkjALE/PPiTk3vGxvBqWeXq6mU1BZXJi/vUv/d3HG3vPYOGpf5LrnPX/BXVuWUjCzAJAOHN9oMXBi6mXSM5+o2cjbVryrKLUt7o4PnjK8vrWFJWjIjdg70/bzuA3JhkTOHMyS7eVLPaG5OIELDjas8v298DbhiMP7jo7pHlkASAEHFiP2r9hSvdlOYOIoLrFOUU31+zOnlRJxAQ0A9bdkfsMCInkpsXrPtIl0NOMxzxMaWA2FA6O8XBlzneOQY7AvFqdEpvOwCGNRIMIkIsDMJJ3cyXCdyYdJ00IlJ0OHUlNwCYfhi7VJoZ6M+cQnUSQboQGx5jVUxQq3aBIDqcupAaEfxZ6WeGIoJINyAA+IMjuMSGP9KF1B8FHKBi7LROZ4JImyNL2+keu9hczasbU4+SU6wxp31yQWIqUGpyPsWOBiKO3T35URFpH8EwQYiQdsCUXWb9IxjGKXhcxyEKmmIvU+Fy/Yc33vV26fpPKxFNvPu15p+TDjjBB5mlAanW7SQNh5aGQ0vDoaXh0NJwaGk4tDQcWhoOLQ2HloZDS8OhpaXh0NJwaGk4tDQcWhoOLQ2HloZDS8OhpeHQ0nBoaWk4tDQcWhoOLQ2HloZDS8OhpeHQ0nBoaTi0NBxaWhoOrfFlAOqToDUeHANCnwWtceCISH0WtLRb0dIBqZaGQ0vDoaXh0NJwaGk4tDQcWhoOLQ2HlpaGQ0vDoaXh0NJwaGk4tDQcWhoOLQ2HloZDS8OhpaXh0NJwaGk4tDQcWhoOLQ2HloZDS8OhpeHQ0nBoaTi0tDQcWhoOLQ2HloZDS8OhpeHQupX0PzyFSi2xr1qcAAAAAElFTkSuQmCC"><link rel="icon" href="data:image/png;base64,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">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="waari-version" content="2026.12.25.23"><meta name="description" content="WAARI : gestion de boutique, stock, ventes, dettes et caisse, sur téléphone, tablette et ordinateur."><meta name="color-scheme" content="light"><meta name="theme-color" content="#007a33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="WAARI"><link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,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">
   <title>WAARI</title>
 <link rel="manifest" href="manifest.webmanifest">
   <script data-metaai-device-permissions="1">(function installDevicePermissionRuntime() {
@@ -5631,39 +5631,57 @@ function redact(s){
 }
 function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
 function dayOffset(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x}
-function inPeriod(date,period){
- var d=new Date(date);if(isNaN(d))return false;var now=new Date();
- if(period==='mois')return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
- if(period==='moispasse'){var pm=new Date(now.getFullYear(),now.getMonth()-1,1);return d.getFullYear()===pm.getFullYear()&&d.getMonth()===pm.getMonth()}
- if(period==='semaine')return d.getTime()>=now.getTime()-7*86400000&&d.getTime()<=now.getTime()+86400000;
- if(period==='semainepassee')return d.getTime()>=now.getTime()-14*86400000&&d.getTime()<now.getTime()-7*86400000;
- if(period==='hier')return sameDay(d,dayOffset(now,-1));
- if(period==='avanthier')return sameDay(d,dayOffset(now,-2));
- if(period==='tout')return true;
- return sameDay(d,now);
+function inPeriod(v,period){
+ var d=new Date(v);if(isNaN(d))return false;
+ var n=new Date(),day=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ function between(a,b){return d>=a&&d<b}
+ if(period==='jour')return between(day,new Date(day.getTime()+86400000));
+ if(period==='hier')return between(new Date(day.getTime()-86400000),day);
+ if(period==='avanthier')return between(new Date(day.getTime()-2*86400000),new Date(day.getTime()-86400000));
+ if(period==='3jours')return between(new Date(day.getTime()-2*86400000),new Date(day.getTime()+86400000));
+ if(period==='3jourspasse')return between(new Date(day.getTime()-5*86400000),new Date(day.getTime()-2*86400000));
+ if(period==='semaine'){var start=new Date(day);start.setDate(day.getDate()-((day.getDay()+6)%7));return between(start,new Date(day.getTime()+86400000))}
+ if(period==='semainepassee'){var s2=new Date(day);s2.setDate(day.getDate()-((day.getDay()+6)%7)-7);return between(s2,new Date(s2.getTime()+7*86400000))}
+ if(period==='14jours')return between(new Date(day.getTime()-13*86400000),new Date(day.getTime()+86400000));
+ if(period==='14jourspasse')return between(new Date(day.getTime()-27*86400000),new Date(day.getTime()-13*86400000));
+ if(period==='30jours')return between(new Date(day.getTime()-29*86400000),new Date(day.getTime()+86400000));
+ if(period==='30jourspasse')return between(new Date(day.getTime()-59*86400000),new Date(day.getTime()-29*86400000));
+ if(period==='mois')return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();
+ if(period==='moispasse'){var pm=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getFullYear()===pm.getFullYear()&&d.getMonth()===pm.getMonth()}
+ if(period==='annee')return d.getFullYear()===n.getFullYear();
+ if(period==='anneepassee')return d.getFullYear()===n.getFullYear()-1;
+ return true;
 }
 function periodOf(q){
  if(/(avant hier)/.test(q))return 'avanthier';
- if(/(hier)/.test(q))return 'hier';
+ if(/(30 jours avant|30 jours precedents)/.test(q))return '30jourspasse';
+ if(/(14 jours avant|14 jours precedents)/.test(q))return '14jourspasse';
+ if(/(3 jours avant|3 jours precedents)/.test(q))return '3jourspasse';
+ if(/(3 derniers jours|trois derniers jours|3 jours|trois jours)/.test(q))return '3jours';
+ if(/(14 jours|2 semaines|deux semaines)/.test(q))return '14jours';
+ if(/(30 jours|trente jours)/.test(q))return '30jours';
+ if(/(annee passee|an passe|l an dernier)/.test(q))return 'anneepassee';
+ if(/(cette annee|annee|depuis janvier)/.test(q))return 'annee';
  if(/(mois passe|mois dernier)/.test(q))return 'moispasse';
  if(/(semaine passee|semaine derniere)/.test(q))return 'semainepassee';
- if(q.indexOf('mois')>=0)return 'mois';
- if(q.indexOf('semaine')>=0||q.indexOf('7 jours')>=0)return 'semaine';
- if(/(tout|depuis le debut|total general)/.test(q))return 'tout';
+ if(/(cette semaine|semaine|depuis lundi)/.test(q))return 'semaine';
+ if(/(ce mois|mois|depuis le 1er)/.test(q))return 'mois';
+ if(/(hier)/.test(q))return 'hier';
+ if(/(tout|depuis le debut|toujours)/.test(q))return 'tout';
  return 'jour';
 }
-function hasPeriod(q){return /(aujourd|hier|jour|mois|semaine|7 jours|tout|depuis)/.test(q)}
-function periodLabel(p){return {mois:'ce mois',moispasse:'le mois passé',semaine:'ces 7 derniers jours',semainepassee:'la semaine passée',hier:'hier',avanthier:'avant-hier',tout:'depuis le début',jour:'aujourd’hui'}[p]||'aujourd’hui'}
-function previousPeriod(p){return {jour:'hier',hier:'avanthier',semaine:'semainepassee',mois:'moispasse'}[p]||null}
+function hasPeriod(q){return/(aujourd|hier|avant hier|ce mois|mois passe|mois dernier|cette semaine|semaine passee|semaine derniere|cette annee|annee passee|3 jours|trois jours|14 jours|30 jours|2 semaines|depuis lundi|tout)/.test(q)}
+function periodLabel(p){return{jour:'aujourd’hui',hier:'hier',avanthier:'avant-hier','3jours':'ces 3 jours','3jourspasse':'les 3 jours avant',semaine:'cette semaine',semainepassee:'la semaine passée','14jours':'ces 14 jours','14jourspasse':'les 14 jours avant','30jours':'ces 30 jours','30jourspasse':'les 30 jours avant',mois:'ce mois',moispasse:'le mois passé',annee:'cette année',anneepassee:'l’année passée',tout:'depuis le début'}[p]||'aujourd’hui'}
+function previousPeriod(p){return{jour:'hier',hier:'avanthier','3jours':'3jourspasse',semaine:'semainepassee','14jours':'14jourspasse','30jours':'30jourspasse',mois:'moispasse',annee:'anneepassee'}[p]||null}
 function productLabel(p){return p.name+(p.detail?' · '+p.detail:'')}
-
-/* ---------- Cerveau WAARI premium : contexte, fautes, suivi ---------- */
+/* ---------- Cerveau WAARI : contexte, mémoire, fautes, suivi ---------- */
 var CTXKEY='waari_assistant_context_v2';
 var brain=loadBrain();
 function loadBrain(){try{var b=JSON.parse(localStorage.getItem(CTXKEY)||'{}');return b&&typeof b==='object'?b:{}}catch(e){return{}}}
 function saveBrain(){try{brain.updatedAt=Date.now();localStorage.setItem(CTXKEY,JSON.stringify(brain))}catch(e){}}
 function remember(patch){Object.keys(patch||{}).forEach(function(k){if(patch[k]==null)delete brain[k];else brain[k]=patch[k]});saveBrain()}
 function firstName(){
+ if(brain.callName)return brain.callName;
  var st=state(),id=identity()||{},n=(st.settings&&st.settings.ownerName)||id.nom||'';
  n=String(n||'').trim().split(/\s+/)[0]||'';
  return /^[A-Za-zÀ-ÖØ-öø-ÿ-]{2,24}$/.test(n)?n:'';
@@ -5679,6 +5697,10 @@ function lev(a,b){
 }
 function canonical(raw){
  var q=' '+norm(raw)+' ';
+ var aliases=(brain&&brain.aliases)||{};
+ Object.keys(aliases).sort(function(a,b){return b.length-a.length}).forEach(function(k){
+  if(k&&aliases[k])q=q.split(' '+k+' ').join(' '+aliases[k]+' ');
+ });
  var phrases=[
   ['ka feere','vendre'],['feereli','vente'],['feere','vente'],['ka san','acheter'],['sanni','achat'],
   ['juru','dette'],['wari','argent'],['sugu','boutique'],['aw ni ce','bonjour'],['i ni ce','bonjour'],
@@ -5687,11 +5709,22 @@ function canonical(raw){
   ['chiffre d affaires','ventes'],['recette','ventes'],['caisse','argent'],['marchandise arrive','achat fournisseur'],
   ['produit fini','stock faible'],['bientot fini','stock faible'],['va finir','stock faible'],
   ['client doit','dette client'],['doit combien','dette combien'],['gagne combien','benefice combien'],
-  ['argent entre','ventes'],['argent rentre','ventes'],['whats ap','whatsapp'],['orange moni','orange money']
+  ['argent entre','ventes'],['argent rentre','ventes'],['whats ap','whatsapp'],['orange moni','orange money'],
+   ['chiffre affaire','ventes'],['chiffre d affaire','ventes'],['recette du jour','ventes aujourd hui'],
+   ['argent bloque','argent bloque'],['sante boutique','sante boutique'],['etat boutique','sante boutique'],
+   ['que faire','quoi faire'],['quefaire','quoi faire'],['planjour','plan du jour'],
+   ['aw ni sogoma','bonjour'],['aw ni tile','bonjour'],['aw ni wula','bonjour'],['aw ni baraka','merci'],
+   ['ka feere','vendre'],['ka san','acheter'],['juru be','dette'],['wari te','pas argent'],
+   ['stockfaible','stock faible'],['quimedoit','qui me doit'],['santeboutique','sante boutique'],
+   ['previsionmois','prevision mois'],['objectifmois','objectif mois']
  ];
  phrases.forEach(function(pair){q=q.split(' '+pair[0]+' ').join(' '+pair[1]+' ')});
- var words={vandre:'vendre',ventte:'vente',vante:'vente',stok:'stock',stokc:'stock',invantaire:'inventaire',inventair:'inventaire',fourniseur:'fournisseur',fournisser:'fournisseur',grossiste:'fournisseur',det:'dette',dettes:'dette',credi:'credit',benefis:'benefice',benefisse:'benefice',depens:'depense',depenses:'depense',factur:'facture',instaler:'installer',telephon:'telephone',ordinater:'ordinateur',oublier:'oublie',passeword:'mot de passe',motdepass:'mot de passe',produi:'produit',produits:'produit',clientt:'client',clients:'client',prixx:'prix',combienn:'combien',pourkoi:'pourquoi',koman:'comment',commen:'comment',feere:'vente',juru:'dette',wari:'argent',sugu:'boutique'};
- var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte'];
+ var words={vandre:'vendre',ventte:'vente',vante:'vente',stok:'stock',stokc:'stock',invantaire:'inventaire',inventair:'inventaire',fourniseur:'fournisseur',fournisser:'fournisseur',grossiste:'fournisseur',det:'dette',dettes:'dette',credi:'credit',benefis:'benefice',benefisse:'benefice',depens:'depense',depenses:'depense',factur:'facture',instaler:'installer',telephon:'telephone',ordinater:'ordinateur',oublier:'oublie',passeword:'mot de passe',motdepass:'mot de passe',produi:'produit',produits:'produit',clientt:'client',clients:'client',prixx:'prix',combienn:'combien',pourkoi:'pourquoi',koman:'comment',commen:'comment',feere:'vente',juru:'dette',wari:'argent',sugu:'boutique',songo:'prix',previzon:'prevision',previsionn:'prevision',objectiff:'objectif',
+   diagnosic:'diagnostic',santte:'sante',riske:'risque',promosyon:'promotion',messaj:'message',
+   tendanse:'tendance',kapitale:'capital',valer:'valeur',rotasion:'rotation',fidel:'fidele',
+   demen:'demain',ajourdhui:'aujourd hui',aujourdui:'aujourd hui',semene:'semaine',moii:'mois',
+   anne:'annee',caise:'caisse',bloquee:'bloque',alertte:'alerte',promesse:'promesse'};
+ var vocab=['vendre','vente','stock','inventaire','fournisseur','dette','credit','benefice','depense','facture','installer','telephone','ordinateur','produit','client','prix','combien','pourquoi','comment','whatsapp','boutique','argent','achat','devis','sauvegarde','abonnement','relancer','rembourser','commander','rupture','alerte','prevision','objectif','diagnostic','sante','risque','promotion','message','tendance','capital','valeur','rotation','fidele','demain','semaine','annee','caisse','bloque','marge','plan','rapport','fermeture','opportunite','memoire','souviens','retiens'];
  q=q.trim().split(/\s+/).filter(Boolean).map(function(t){
   if(words[t])return words[t];
   if(t.length>=5&&!/^\d+$/.test(t)){
@@ -5707,8 +5740,17 @@ function arr(st,k){return Array.isArray(st[k])?st[k]:[]}
 function num(v){return Number(v)||0}
 function metrics(period){
  var st=state(),sales=arr(st,'sales').filter(function(s){return inPeriod(s.createdAt,period)}),expenses=arr(st,'expenses').filter(function(e){return inPeriod(e.createdAt,period)});
- var total=sales.reduce(function(a,s){return a+num(s.amount)},0),cost=sales.reduce(function(a,s){return a+num(s.costAmount)},0),dep=expenses.reduce(function(a,e){return a+num(e.amount)},0),credit=sales.filter(function(s){return s.payment==='credit'}).reduce(function(a,s){return a+num(s.amount)},0);
- return{sales:sales,expenses:expenses,total:total,cost:cost,dep:dep,credit:credit,profit:total-cost-dep};
+ var operating=expenses.filter(function(e){return !e.achatId&&e.category!=='Marchandise'});
+ var total=sales.reduce(function(a,s){return a+num(s.amount)},0);
+ var cost=sales.reduce(function(a,s){return a+num(s.costAmount)},0);
+ var known=sales.filter(function(s){return num(s.costAmount)>0});
+ var gross=known.reduce(function(a,s){return a+num(s.amount)-num(s.costAmount)},0);
+ var dep=operating.reduce(function(a,e){return a+num(e.amount)},0);
+ var depTotal=expenses.reduce(function(a,e){return a+num(e.amount)},0);
+ var credit=sales.filter(function(s){return s.payment==='credit'}).reduce(function(a,s){return a+num(s.amount)},0);
+ var payments=arr(st,'payments').filter(function(p){return inPeriod(p.createdAt,period)}).reduce(function(a,p){return a+num(p.amount)},0);
+ var cashSales=sales.filter(function(s){return s.payment!=='credit'}).reduce(function(a,s){return a+num(s.amount)},0);
+ return{sales:sales,expenses:expenses,total:total,cost:cost,gross:gross,dep:dep,depTotal:depTotal,credit:credit,payments:payments,cashIn:cashSales+payments,cashNet:cashSales+payments-depTotal,profit:gross-dep,unknownCost:sales.length-known.length};
 }
 function lowProducts(){
  return arr(state(),'products').filter(function(p){return num(p.quantity)<=(p.threshold==null?5:num(p.threshold))}).sort(function(a,b){return num(a.quantity)-num(b.quantity)});
@@ -5746,6 +5788,23 @@ function findNamed(q,names){
  names.forEach(function(n){var s=tokenScore(q,n);if(s>bs){bs=s;best=n}});
  return bs>=3?best:null;
 }
+function frenchWordNumbers(raw){
+ var vals={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,trente:30,quarante:40,cinquante:50,soixante:60};
+ var toks=norm(raw).replace(/-/g,' ').split(/\s+/),out=[],cur=0,started=false;
+ function flush(){if(started){out.push(cur);cur=0;started=false}}
+ for(var i=0;i<toks.length;i++){
+  var t=toks[i];
+  if(t==='et'&&started)continue;
+  if(vals[t]!=null){cur+=vals[t];started=true;continue}
+  if(t==='cent'||t==='cents'){cur=(cur||1)*100;started=true;continue}
+  if(t==='mille'){cur=(cur||1)*1000;started=true;continue}
+  if(t==='million'||t==='millions'){cur=(cur||1)*1000000;started=true;continue}
+  if(t==='milliard'||t==='milliards'){cur=(cur||1)*1000000000;started=true;continue}
+  flush();
+ }
+ flush();
+ return out.filter(function(n){return n>0});
+}
 function parseNumbers(raw){
  var s=String(raw||'').toLowerCase().replace(/(\d)[\s.]+(?=\d{3}\b)/g,'$1'),out=[],m;
  var re=/(\d+(?:[,.]\d+)?)\s*(millions?|mille|k)?/g;
@@ -5755,7 +5814,7 @@ function parseNumbers(raw){
   if(m[2]&&m[2].indexOf('million')===0)v*=1000000;
   if(isFinite(v))out.push(v);
  }
- return out;
+ return out.length?out:frenchWordNumbers(raw);
 }
 function pctText(v){return String(Math.round(v*10)/10).replace('.',',')+' %'}
 function calcAnswer(q,raw){
@@ -5793,42 +5852,57 @@ function calcAnswer(q,raw){
 }
 function productAnswer(q){
  var p=findProduct(q);if(!p)return null;
+ if(typeof productDeepAnswer==='function'&&/(quand|fini|rupture|commander|rotation|vitesse|conseil|marge|rentable|historique)/.test(q))return productDeepAnswer(q);
  var qte=num(p.quantity),seuil=p.threshold==null?5:num(p.threshold),buy=num(p.costPrice),sell=num(p.price);
  var etat=qte<=0?'⚠️ Il est fini.':qte<=seuil?'⚠️ Il va bientôt finir.':'✅ Le stock est encore bon.';
- var conseil=qte<=seuil?'\n\nÀ commander : au moins '+qty(Math.max(seuil*2-qte,seuil))+' '+(p.unit||'pièce')+' pour être tranquille.':'';
- return{text:etat+'\n\n• '+productLabel(p)+' : reste '+qty(qte)+' '+(p.unit||'pièce')+'\n• Alerte à : '+qty(seuil)+'\n• Prix d’achat : '+money(buy)+'\n• Prix de vente : '+money(sell)+(buy&&sell?'\n• Gain par produit : '+money(sell-buy):'')+'\n• Valeur du reste au prix de vente : '+money(qte*sell)+conseil,actions:['stock','fournisseurs'],safe:false,topic:'produit',product:productLabel(p),followups:['Stock faible ?','Achat fournisseur','Produit qui se vend le plus']};
+ var x=(typeof productStats==='function')?productStats(30).filter(function(s){return s.product&&String(s.product.id)===String(p.id)})[0]:null;
+ var extra=x?('\n• Vendu ces 30 jours : '+qty(x.qtySold)+' '+(p.unit||'pièce')+' · '+money(x.revenue)+(x.cover!=null?'\n• Stock pour environ '+Math.max(0,Math.round(x.cover))+' jour(s) au rythme actuel':'')):'';
+ var conseil=qte<=seuil?'\n\nÀ commander : environ '+qty(x&&x.velocity>0?Math.max(1,Math.ceil(x.velocity*14-qte)):Math.max(seuil*2-qte,seuil))+' '+(p.unit||'pièce')+' pour être tranquille.':'';
+ return{text:etat+'\n\n• '+productLabel(p)+' : reste '+qty(qte)+' '+(p.unit||'pièce')+'\n• Alerte à : '+qty(seuil)+'\n• Prix d’achat : '+money(buy)+'\n• Prix de vente : '+money(sell)+(buy&&sell?'\n• Gain par produit : '+money(sell-buy):'')+'\n• Valeur du reste au prix de vente : '+money(qte*sell)+extra+conseil,actions:['stock','fournisseurs'],safe:false,topic:'produit',product:productLabel(p),followups:['Stock faible ?','Commande intelligente','Produit le plus rentable']};
 }
 function clientAnswer(q){
- var debts=openDebts(),names=[];debts.forEach(function(d){if(names.indexOf(d.customer)<0)names.push(d.customer)});
- var name=findNamed(q,names);if(!name)return null;
- var list=debts.filter(function(d){return d.customer===name}),total=list.reduce(function(a,d){return a+d.reste},0);
- var oldest=list.slice().sort(function(a,b){return new Date(a.createdAt)-new Date(b.createdAt)})[0];
- return{text:'💳 '+name+' te doit **'+money(total)+'**'+(list.length>1?' sur '+list.length+' dettes':'')+'.'+(oldest&&oldest.createdAt?'\n\nLa plus ancienne date du '+new Date(oldest.createdAt).toLocaleDateString('fr-FR')+'.':'')+'\n\nTu peux le relancer doucement sur WhatsApp depuis Dettes.',actions:['dettes','relances'],safe:false,topic:'client',client:name,followups:['Qui me doit ?','Relancer les dettes','Dette la plus ancienne']};
+ var clients=(typeof clientStats==='function')?clientStats():[];
+ var name=findNamed(q,clients.map(function(c){return c.name}));
+ if(!name){
+  var debts=openDebts(),names=[];debts.forEach(function(d){if(names.indexOf(d.customer)<0)names.push(d.customer)});
+  name=findNamed(q,names);if(!name)return null;
+  var list=debts.filter(function(d){return d.customer===name}),total=list.reduce(function(a,d){return a+d.reste},0);
+  return{text:'💳 '+name+' te doit **'+money(total)+'**'+(list.length>1?' sur '+list.length+' dettes':'')+'.\n\nTu peux le relancer doucement sur WhatsApp depuis Dettes.',actions:['dettes','relances'],safe:false,topic:'client',client:name,followups:['Qui me doit ?','Relancer les dettes','Dette la plus ancienne']};
+ }
+ var c=clients.filter(function(x){return x.name===name})[0];
+ if(c.open>0)return{text:'💳 '+name+' te doit **'+money(c.open)+'**'+(c.openCount>1?' sur '+c.openCount+' dettes':'')+'.'+(c.oldest?'\n\nPlus ancienne dette : '+dateFr(c.oldest)+' ('+c.oldestAge+' jour(s)).':'')+(c.promise?'\n'+promiseText(c.promise)+'.':'')+'\nAchats enregistrés : '+money(c.bought)+' · déjà remboursé : '+money(c.debtPaid)+'.\n\nTu peux le relancer doucement sur WhatsApp depuis Dettes.',actions:['dettes','relances'],safe:false,topic:'client',client:name,followups:['Écris un message de relance douce','Qui me doit ?','Client à risque']};
+ return{text:'👤 '+name+' ne te doit rien.\n\nAchats enregistrés : '+money(c.bought)+' · '+c.sales+' vente(s).'+(c.lastBuy?'\nDernier achat : '+dateFr(c.lastBuy)+'.':''),actions:['ventes'],safe:false,topic:'client',client:name,followups:['Meilleur client','Résumé de ma boutique']};
 }
 function supplierAnswer(q){
- var list=supplierDebts(),name=findNamed(q,list.map(function(x){return x.name}));if(!name)return null;
- var one=list.filter(function(x){return x.name===name})[0];
- return{text:'🧾 Tu dois encore **'+money(one.reste)+'** à '+name+'.',actions:['fournisseurs'],safe:false,topic:'fournisseur',supplier:name,followups:['Je dois combien aux fournisseurs ?','Achat fournisseur','Résumé de ma boutique']};
+ var suppliers=(typeof supplierStats==='function')?supplierStats():[];
+ var name=findNamed(q,suppliers.map(function(x){return x.name}));
+ if(!name){
+  var list=supplierDebts();name=findNamed(q,list.map(function(x){return x.name}));if(!name)return null;
+  var one=list.filter(function(x){return x.name===name})[0];
+  return{text:'🧾 Tu dois encore **'+money(one.reste)+'** à '+name+'.',actions:['fournisseurs'],safe:false,topic:'fournisseur',supplier:name,followups:['Je dois combien aux fournisseurs ?','Commande intelligente','Résumé de ma boutique']};
+ }
+ var s=suppliers.filter(function(x){return x.name===name})[0];
+ return{text:'🧾 '+name+'\n\n• Reste à payer : **'+money(s.open)+'**\n• Achats enregistrés : '+money(s.total)+' · déjà payé : '+money(s.paid)+(s.promise?'\n• '+promiseText(s.promise):'')+(s.last?'\n• Dernier achat : '+dateFr(s.last):''),actions:['fournisseurs'],safe:false,topic:'fournisseur',supplier:name,followups:['Commande intelligente','Je dois combien aux fournisseurs ?','Résumé de ma boutique']};
 }
 function bestAnswer(q){
  var st=state(),period=hasPeriod(q)?periodOf(q):'mois';
  var sales=arr(st,'sales').filter(function(s){return inPeriod(s.createdAt,period)});
  if(/(ne se vend pas|se vend mal|stock mort|produit lent|dort)/.test(q)){
-  var sold={};arr(st,'sales').filter(function(s){return inPeriod(s.createdAt,'mois')}).forEach(function(s){sold[s.productId||s.label]=1});
+  var sold={};arr(st,'sales').filter(function(s){return inPeriod(s.createdAt,'mois')}).forEach(function(s){saleLines(s).forEach(function(l){if(l.productId!=null)sold[l.productId]=1;sold[l.label]=1})});
   var slow=arr(st,'products').filter(function(p){return !sold[p.id]&&!sold[p.name]&&num(p.quantity)>0}).slice(0,6);
   if(!slow.length)return{text:'Je ne vois pas de produit complètement arrêté ce mois-ci. Continue à regarder les ventes chaque semaine.',actions:['stock','ventes'],safe:false,topic:'stockmort',period:period,followups:['Produit qui se vend le plus','Conseil pour vendre plus']};
   return{text:'Ces produits dorment un peu ce mois-ci :\n'+slow.map(function(p){return '• '+productLabel(p)+' : reste '+qty(p.quantity)+' '+(p.unit||'pièce')}).join('\n')+'\n\nIdée simple : mets-les devant, baisse un peu le prix si la marge le permet, ou propose-les avec un produit qui marche.',actions:['stock'],safe:false,topic:'stockmort',period:period,followups:['Conseil pour vendre plus','Stock faible ?']};
  }
  if(!sales.length)return{text:'Je n’ai pas encore assez de ventes '+periodLabel(period)+' pour dire ce qui marche le plus.\n\nEnregistre les ventes dans WAARI, et je pourrai te montrer le produit champion.',actions:['ventes'],safe:false,topic:'meilleur',period:period,followups:['Comment vendre ?','Résumé de ma boutique']};
  var by={};
- sales.forEach(function(s){var k=s.label||'Vente';if(!by[k])by[k]={label:k,qte:0,total:0};by[k].qte+=num(s.quantity)||1;by[k].total+=num(s.amount)});
+ sales.forEach(function(s){saleLines(s).forEach(function(l){var k=l.label||'Vente';if(!by[k])by[k]={label:k,qte:0,total:0};by[k].qte+=num(l.quantity)||1;by[k].total+=num(l.amount)})});
  var top=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.total-a.total}).slice(0,5);
  return{text:'🏆 Ce qui marche le plus '+periodLabel(period)+' :\n'+top.map(function(x,i){return (i+1)+'. '+x.label+' : '+qty(x.qte)+' vendu(s), '+money(x.total)}).join('\n')+'\n\nProtège le premier : ne le laisse pas finir.',actions:['ventes','stock'],safe:false,topic:'meilleur',period:period,followups:['Stock faible ?','Produit qui ne se vend pas','Et ce mois ?']};
 }
 function expensesAnswer(q){
  var period=periodOf(q),list=metrics(period).expenses;
  if(!list.length)return{text:'Aucune dépense enregistrée '+periodLabel(period)+'.',actions:['plus'],safe:false,topic:'depenses',period:period,followups:['Bénéfice '+periodLabel(period),'Résumé de ma boutique']};
- var by={};list.forEach(function(e){var k=e.category||e.description||'Dépense';by[k]=(by[k]||0)+num(e.amount)});
+ var by={};list.forEach(function(e){var k=e.achatId?'Marchandise fournisseurs':(e.category&&e.category!=='Autre'?e.category:(e.label||e.description||'Dépense'));by[k]=(by[k]||0)+num(e.amount)});
  var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).slice(0,5);
  var total=list.reduce(function(a,e){return a+num(e.amount)},0);
  return{text:'🧾 Dépenses '+periodLabel(period)+' : **'+money(total)+'**.\n'+top.map(function(k){return '• '+k+' : '+money(by[k])}).join('\n'),actions:['plus'],safe:false,topic:'depenses',period:period,followups:['Bénéfice '+periodLabel(period),'Et le mois passé ?']};
@@ -5837,25 +5911,25 @@ function cashAnswer(q){
  var period=hasPeriod(q)?periodOf(q):'jour',m=metrics(period),labels={especes:'Espèces',orange:'Orange Money',wave:'Wave',moov:'Moov Money',sama:'SAMA Money',carte:'Carte',credit:'À crédit'};
  var by={};m.sales.forEach(function(s){by[s.payment||'especes']=(by[s.payment||'especes']||0)+num(s.amount)});
  var lines=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).map(function(k){return '• '+(labels[k]||k)+' : '+money(by[k])});
- return{text:'Je te montre l’argent enregistré '+periodLabel(period)+' :\n'+(lines.length?lines.join('\n'):'• Aucune vente enregistrée')+'\n• Dépenses : '+money(m.dep)+'\n\nJe ne connais pas l’argent qu’il y avait déjà dans la caisse au départ, donc je ne peux pas promettre le total exact en poche.',actions:['ventes','plus'],safe:false,topic:'caisse',period:period,followups:['Ventes aujourd’hui','Bénéfice ce mois','Résumé de ma boutique']};
+ return{text:'Je te montre l’argent enregistré '+periodLabel(period)+' :\n'+(lines.length?lines.join('\n'):'• Aucune vente enregistrée')+'\n• Remboursements de dettes reçus : '+money(m.payments)+'\n• Argent reçu estimé : '+money(m.cashIn)+'\n• Dépenses totales : '+money(m.depTotal)+'\n• Mouvement caisse estimé : '+money(m.cashNet)+'\n\nJe ne connais pas l’argent qu’il y avait déjà dans la caisse au départ, donc je ne peux pas promettre le total exact en poche.',actions:['ventes','plus'],safe:false,topic:'caisse',period:period,followups:['Ventes aujourd’hui','Bénéfice ce mois','Résumé de ma boutique']};
 }
 function summaryAnswer(){
  var st=state(),products=arr(st,'products'),today=metrics('jour'),yesterday=metrics('hier'),month=metrics('mois'),low=lowProducts(),debts=openDebts(),sup=supplierDebts();
  var debtTotal=debts.reduce(function(a,d){return a+d.reste},0),supTotal=sup.reduce(function(a,d){return a+d.reste},0);
- var name=firstName(),priorities=[];
- if(!products.length)priorities.push('ajoute ton premier produit dans Stock');
- if(low.length)priorities.push('commande '+productLabel(low[0])+' (reste '+qty(low[0].quantity)+')');
- if(debts.length)priorities.push('relance '+debts[0].customer+' pour '+money(debts[0].reste));
- if(supTotal)priorities.push('prépare '+money(supTotal)+' pour les fournisseurs');
- if(products.length&&!today.sales.length)priorities.push('enregistre chaque vente, même petite, pour voir ton vrai bénéfice');
- if(today.profit<0)priorities.push('regarde les dépenses et les prix : le bénéfice du jour est négatif');
- if(!priorities.length)priorities.push('continue comme ça, et vérifie le stock faible avant de fermer');
- var inv=arr(st,'inventaires'),invText='';
- if(inv.length){var d=new Date(inv[inv.length-1].createdAt);if(!isNaN(d)){var days=Math.floor((Date.now()-d.getTime())/86400000);if(days>=14)invText='\n• Dernier inventaire : il y a '+days+' jours, ce serait bien de recompter.'}}
- return{text:'Je regarde ta boutique'+(name?', '+name:'')+'.\n\n• Ventes aujourd’hui : '+today.sales.length+' vente(s), '+money(today.total)+(yesterday.total?' (hier : '+money(yesterday.total)+')':'')+'\n• Bénéfice estimé aujourd’hui : '+money(today.profit)+'\n• Bénéfice estimé ce mois : '+money(month.profit)+'\n• Stock faible : '+low.length+' produit(s)'+(low.length?' — '+low.slice(0,3).map(function(p){return productLabel(p)+' ('+qty(p.quantity)+')'}).join(', '):'')+'\n• Dettes clients : '+money(debtTotal)+' sur '+debts.length+' dette(s)\n• Fournisseurs à payer : '+money(supTotal)+invText+'\n\nÀ faire d’abord : '+priorities[0]+'.',actions:['stock','dettes','plus'],safe:false,topic:'resume',period:'jour',followups:['Stock faible ?','Qui me doit ?','Produit qui se vend le plus','Conseil pour vendre plus']};
+ var name=firstName(),h=healthScore(),f=forecastInfo(),p=priorities(1),goal=goalInfo(),inv=inventoryInfo();
+ var invText=inv.age!=null&&inv.age>=14?'\n• Dernier inventaire : il y a '+inv.age+' jours, ce serait bien de recompter.':'';
+ var goalText=goal?'\n• Objectif '+goal.type+' : '+money(goal.current)+' / '+money(goal.amount)+' ('+pctText(goal.pct)+')':'';
+ return{text:'Je regarde ta boutique'+(name?', '+name:'')+'.'+(h.score!=null?' Santé : **'+h.score+' / 100** — '+h.label+'.':'')+'\n\n• Ventes aujourd’hui : '+today.sales.length+' vente(s), '+money(today.total)+(yesterday.total?' (hier : '+money(yesterday.total)+')':'')+'\n• Bénéfice estimé aujourd’hui : '+money(today.profit)+'\n• Bénéfice estimé ce mois : '+money(month.profit)+'\n• Prévision ventes fin du mois : environ '+money(f.forecastSales)+'\n• Stock faible : '+low.length+' produit(s)'+(low.length?' — '+low.slice(0,3).map(function(p2){return productLabel(p2)+' ('+qty(p2.quantity)+')'}).join(', '):'')+'\n• Dettes clients : '+money(debtTotal)+' sur '+debts.length+' dette(s)\n• Fournisseurs à payer : '+money(supTotal)+goalText+invText+'\n\nÀ faire d’abord : '+p[0].text+'.',actions:[p[0].action,'stock','dettes'],safe:false,topic:'resume',period:'jour',followups:['Plan du jour','Santé de ma boutique','Prévision du mois','Alertes importantes']};
 }
 function shopContext(){
  var today=metrics('jour'),yesterday=metrics('hier'),month=metrics('mois'),low=lowProducts(),debts=openDebts(),sup=supplierDebts();
+ var h=healthScore(),f=forecastInfo(),week=metricsRange(7,0),prevWeek=metricsRange(7,7),stats=productStats(30),clients=clientStats(),dq=dataQuality(),goal=goalInfo(),inv=inventoryInfo();
+ var stockCost=stats.reduce(function(a,x){return a+x.stockCost},0);
+ var deadCost=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0}).reduce(function(a,x){return a+x.stockCost},0);
+ var overdue=clients.filter(function(c){return c.open>0&&c.promiseIn!=null&&c.promiseIn<0}).length;
+ var promiseToday=clients.filter(function(c){return c.open>0&&c.promiseIn===0}).length;
+ var top=stats.filter(function(x){return x.revenue>0}).sort(function(a,b){return b.revenue-a.revenue})[0];
+ var totalRev30=stats.reduce(function(a,x){return a+x.revenue},0);
  return{
   heureLocale:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
   produits:arr(state(),'products').length,
@@ -5868,7 +5942,28 @@ function shopContext(){
   depensesMois:month.dep,
   dettesClientsNombre:debts.length,
   dettesClientsTotal:debts.reduce(function(a,d){return a+d.reste},0),
-  fournisseursReste:sup.reduce(function(a,d){return a+d.reste},0)
+  fournisseursReste:sup.reduce(function(a,d){return a+d.reste},0),
+  santeBoutique:h.score,
+  ventes7Jours:week.total,
+  ventes7JoursAvant:prevWeek.total,
+  previsionVentesFinMois:Math.round(f.forecastSales),
+  previsionBeneficeFinMois:Math.round(f.forecastProfit),
+  valeurStockAchat:Math.round(stockCost),
+  stockQuiDort:Math.round(deadCost),
+  promessesEnRetard:overdue,
+  promessesAujourdHui:promiseToday,
+  creditMois:month.credit,
+  ventesMois:month.total,
+  produitsSansPrixAchat:dq.noCost,
+  produitsSansGain:dq.badMargin,
+  inventaireAgeJours:inv.age,
+  concentrationProduitChampionPct:top&&totalRev30?Math.round(top.revenue/totalRev30*100):null,
+  objectifType:goal?goal.type:null,
+  objectifMontant:goal?goal.amount:null,
+  objectifActuel:goal?Math.round(goal.current):null,
+  objectifPourcent:goal?Math.round(goal.pct):null,
+  modeReponse:brain.mode||'normal',
+  planEnCours:brain.plan?((brain.plan.index||0)+1)+'/'+brain.plan.steps.length:null
  };
 }
 function defaultFollowups(topic){
@@ -5880,6 +5975,13 @@ function defaultFollowups(topic){
   dettes:['Relancer les dettes','Dette la plus ancienne','Résumé de ma boutique'],
   stockfaible:['Achat fournisseur','Produit qui se vend le plus','Résumé de ma boutique'],
   vente:['Stock faible ?','Qui me doit ?','Résumé de ma boutique'],
+  sante:['Plan du jour','Prévision du mois','Alertes importantes'],
+  prevision:['Plan du jour','Objectif du mois','Santé de ma boutique'],
+  diagnostic:['Plan du jour','Santé de ma boutique','Alertes importantes'],
+  plan:['Étape suivante','Résumé de ma boutique'],
+  objectif:['Prévision du mois','Plan du jour'],
+  commande:['Écris un message de commande fournisseur','Stock faible ?'],
+  memoire:['Tu te souviens de quoi ?','Résumé de ma boutique'],
   fournisseur:['Je dois combien aux fournisseurs ?','Stock faible ?'],
   inventaire:['Stock faible ?','Résumé de ma boutique'],
   resume:['Stock faible ?','Qui me doit ?','Conseil pour vendre plus']
@@ -5888,6 +5990,10 @@ function defaultFollowups(topic){
 function finishResult(result,q){
  if(!result)return null;
  result.topic=result.topic||'general';
+ if(brain.mode==='court'&&['message','plan','calcul'].indexOf(result.topic)<0&&String(result.text||'').length>420){
+  var lines=String(result.text).split('\n').filter(function(l){return l.trim()});
+  result.text=lines.slice(0,6).join('\n');
+ }
  if(!result.followups||!result.followups.length)result.followups=defaultFollowups(result.topic);
  remember({topic:result.topic,period:result.period||brain.period||null,product:result.product||brain.product||null,client:result.client||brain.client||null,supplier:result.supplier||brain.supplier||null,entity:result.client?'client':result.product?'product':result.supplier?'supplier':brain.entity||null,lastQuestion:q});
  return result;
@@ -5912,7 +6018,7 @@ function contextAnswer(q,raw){
   if(brain.topic==='resume'||!brain.topic)return summaryAnswer();
   return{text:'D’accord. On continue sur '+(brain.topic||'ta boutique')+'.\n\nTu peux me demander : « et hier ? », « et ce mois ? », ou « que faire maintenant ? »',actions:[],safe:true,topic:brain.topic,followups:defaultFollowups(brain.topic)};
  }
- var periodOnly=q.match(/^(et\s+)?(le\s+|la\s+)?(aujourd hui|hier|avant hier|ce mois|mois passe|mois dernier|cette semaine|semaine passee|tout)$/);
+ var periodOnly=q.match(/^(et\s+)?(le\s+|la\s+|les\s+)?(aujourd hui|hier|avant hier|ce mois|mois passe|mois dernier|cette semaine|semaine passee|3 jours avant|14 jours avant|30 jours avant|3 jours|14 jours|30 jours|cette annee|annee passee|tout)$/);
  if(periodOnly&&brain.topic){
   var p=periodOf(q),base={ventes:'ventes',benefice:'benefice',depenses:'depenses',meilleur:'produit qui se vend le plus'}[brain.topic];
   if(base)return dataAnswer(canonical(base+' '+q),raw);
@@ -5955,7 +6061,7 @@ function dataAnswer(q,raw){
  var calc=calcAnswer(q,raw||q);if(calc)return calc;
  if(/(produit qui se vend|meilleur produit|top produit|qui marche le plus|se vend le plus|ne se vend pas|se vend mal|stock mort|produit lent)/.test(q))return bestAnswer(q);
  if(/(depense|frais|transport|loyer|electricite)/.test(q)&&/(combien|total|mois|semaine|hier|aujourd|voir)/.test(q)&&!/(comment|ajouter|enregistrer|nouvelle)/.test(q))return expensesAnswer(q);
- if(/(argent en caisse|dans la caisse|combien en caisse|combien en argent|argent recu|entrees argent|par moyen de paiement|orange money combien|especes combien)/.test(q))return cashAnswer(q);
+ if(/(argent en caisse|dans la caisse|combien en caisse|combien en argent|argent recu|entrees argent|argent (aujourd|hier|ce mois|cette semaine)|par moyen de paiement|orange money combien|especes combien)/.test(q))return cashAnswer(q);
  if(/(dernieres ventes|derniere vente|ventes recentes)/.test(q)){
   var recent=sales.slice().sort(function(a,b){return new Date(b.createdAt)-new Date(a.createdAt)}).slice(0,5);
   if(!recent.length)return{text:'Aucune vente enregistrée pour le moment.',actions:['ventes'],safe:false,topic:'ventes',followups:['Comment vendre ?','Résumé de ma boutique']};
@@ -5996,7 +6102,7 @@ function dataAnswer(q,raw){
  if(/(benefice|profit|gain|gagne)/.test(q)&&!/(comment|calcul|augmenter|ameliorer|conseil|prix)/.test(q)){
   var per2=periodOf(q),m2=metrics(per2),prev2=previousPeriod(per2),pm2=prev2?metrics(prev2):null;
   var intro=m2.profit>=0?'📈 Ton bénéfice estimé ':'⚠️ Ton bénéfice estimé est négatif ';
-  return{text:intro+periodLabel(per2)+' : '+money(m2.profit)+'.\n• Ventes : '+money(m2.total)+'\n• Prix d’achat des produits vendus : '+money(m2.cost)+'\n• Dépenses : '+money(m2.dep)+(pm2?compareText(m2.profit,pm2.profit,'Bénéfice'):'')+'\n\nSi le prix d’achat de certains produits n’est pas écrit, le bénéfice peut être incomplet.',actions:['plus'],safe:false,topic:'benefice',period:per2,followups:defaultFollowups('benefice')};
+  return{text:intro+periodLabel(per2)+' : '+money(m2.profit)+'.\n• Ventes : '+money(m2.total)+'\n• Prix d’achat des produits vendus : '+money(m2.cost)+'\n• Dépenses hors marchandise : '+money(m2.dep)+(pm2?compareText(m2.profit,pm2.profit,'Bénéfice'):'')+'\n\nLa marchandise fournisseur n’est pas comptée deux fois.'+(m2.unknownCost?'\\n⚠️ '+m2.unknownCost+' vente(s) sans prix d’achat : bénéfice incomplet.':'')+'',actions:['plus'],safe:false,topic:'benefice',period:per2,followups:defaultFollowups('benefice')};
  }
  if(/(combien.*produit|nombre.*produit|valeur.*stock|stock.*valeur)/.test(q)){
   var buy=products.reduce(function(a,p){return a+num(p.quantity)*num(p.costPrice)},0),sell=products.reduce(function(a,p){return a+num(p.quantity)*num(p.price)},0);
@@ -6005,10 +6111,698 @@ function dataAnswer(q,raw){
  if(/(dernier inventaire|inventaires|ecart.*inventaire)/.test(q)&&!/(comment|faire)/.test(q)){
   var inv=arr(st,'inventaires');
   if(!inv.length)return{text:'Aucun inventaire enregistré pour le moment.\n\nVa dans Stock, puis touche « Inventaire · compter le stock réel ».',actions:['inventaire'],safe:false,topic:'inventaire',followups:['Comment faire un inventaire ?','Stock faible ?']};
-  var last=inv[inv.length-1],d=new Date(last.createdAt);
-  return{text:'📦 Dernier inventaire : '+(isNaN(d)?'date inconnue':d.toLocaleDateString('fr-FR'))+'.\n• Produits comptés : '+(last.compte||0)+'\n• Manquants : '+money(last.manquant||0)+'\n• Surplus : '+money(last.surplus||0),actions:['inventaire'],safe:false,topic:'inventaire',followups:['Stock faible ?','Résumé de ma boutique']};
+  var last=inv.slice().sort(function(a,b){return new Date(b.createdAt)-new Date(a.createdAt)})[0],d=new Date(last.createdAt);
+  return{text:'📦 Dernier inventaire : '+(isNaN(d)?'date inconnue':d.toLocaleDateString('fr-FR'))+'.\n• Produits comptés : '+(last.countedCount||0)+'\n• Écarts : '+(last.ecartCount||0)+'\n• Manque estimé : '+money(last.manqueValue||0)+'\n• Surplus estimé : '+money(last.surplusValue||0),actions:['inventaire'],safe:false,topic:'inventaire',followups:['Stock faible ?','Résumé de ma boutique']};
  }
  return null;
+}
+
+/* ---------- Cerveau WAARI niveau maximum : analyse, mémoire, prévision, décision ---------- */
+var multiGuard=false;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function dparse(v){var d=new Date(v);return isNaN(d)?null:d}
+function startDay(offset){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+(offset||0))}
+function ageDays(v){var d=dparse(v);if(!d)return null;return Math.max(0,Math.floor((startDay(0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000))}
+function dateFr(v){var d=dparse(v);return d?d.toLocaleDateString('fr-FR'):''}
+function promiseDays(v){
+ if(!v)return null;var d=dparse(String(v).length===10?v+'T12:00:00':v);if(!d)return null;
+ return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-startDay(0))/86400000);
+}
+function promiseText(v){
+ var n=promiseDays(v);if(n==null)return '';
+ if(n<0)return 'promesse en retard de '+Math.abs(n)+' jour(s)';
+ if(n===0)return 'promesse aujourd’hui';
+ if(n===1)return 'promesse demain';
+ return 'promesse dans '+n+' jours';
+}
+function saleLines(s){
+ if(s&&Array.isArray(s.items)&&s.items.length)return s.items.map(function(l){return{productId:l.productId,label:l.label||s.label||'Produit',quantity:num(l.quantity)||1,amount:num(l.amount),unitPrice:num(l.unitPrice)}});
+ return[{productId:s?s.productId:null,label:(s&&s.label)||'Produit',quantity:num(s&&s.quantity)||1,amount:num(s&&s.amount),unitPrice:0}];
+}
+function metricsRange(days,offset){
+ var st=state(),end=startDay(-(offset||0)+1).getTime(),begin=startDay(-(offset||0)-days+1).getTime();
+ function inside(v){var d=dparse(v);return d&&d.getTime()>=begin&&d.getTime()<end}
+ var sales=arr(st,'sales').filter(function(s){return inside(s.createdAt)});
+ var expenses=arr(st,'expenses').filter(function(e){return inside(e.createdAt)});
+ var operating=expenses.filter(function(e){return !e.achatId&&e.category!=='Marchandise'});
+ var total=sales.reduce(function(a,s){return a+num(s.amount)},0);
+ var known=sales.filter(function(s){return num(s.costAmount)>0});
+ var gross=known.reduce(function(a,s){return a+num(s.amount)-num(s.costAmount)},0);
+ var dep=operating.reduce(function(a,e){return a+num(e.amount)},0);
+ var depTotal=expenses.reduce(function(a,e){return a+num(e.amount)},0);
+ var credit=sales.filter(function(s){return s.payment==='credit'}).reduce(function(a,s){return a+num(s.amount)},0);
+ var payments=arr(st,'payments').filter(function(p){return inside(p.createdAt)}).reduce(function(a,p){return a+num(p.amount)},0);
+ var cashSales=sales.filter(function(s){return s.payment!=='credit'}).reduce(function(a,s){return a+num(s.amount)},0);
+ return{sales:sales,expenses:expenses,total:total,gross:gross,dep:dep,depTotal:depTotal,credit:credit,payments:payments,cashIn:cashSales+payments,cashNet:cashSales+payments-depTotal,profit:gross-dep,unknownCost:sales.length-known.length,days:days};
+}
+function productStats(days){
+ days=days||30;var st=state(),products=arr(st,'products'),byId={},byLabel={},out=[];
+ products.forEach(function(p){
+  var x={product:p,label:productLabel(p),qtySold:0,revenue:0,cost:0,profit:0,sales:0,lastSale:null,stock:num(p.quantity),unit:p.unit||'pièce',buy:num(p.costPrice),sell:num(p.price),threshold:p.threshold==null?5:num(p.threshold)};
+  byId[String(p.id)]=x;byLabel[norm(x.label)]=x;byLabel[norm(p.name)]=x;out.push(x);
+ });
+ var begin=startDay(-days+1).getTime();
+ arr(st,'sales').forEach(function(s){
+  var d=dparse(s.createdAt);if(!d||d.getTime()<begin)return;
+  saleLines(s).forEach(function(l){
+   var x=(l.productId!=null&&byId[String(l.productId)])||byLabel[norm(l.label)];
+   if(!x){
+    x={product:null,label:l.label,qtySold:0,revenue:0,cost:0,profit:0,sales:0,lastSale:null,stock:0,unit:'pièce',buy:0,sell:l.quantity?l.amount/l.quantity:0,threshold:5};
+    byLabel[norm(l.label)]=x;out.push(x);
+   }
+   var cost=x.buy?x.buy*l.quantity:0;
+   if(!s.items&&num(s.costAmount)>0)cost=num(s.costAmount);
+   x.qtySold+=l.quantity;x.revenue+=l.amount;x.cost+=cost;x.profit+=cost?l.amount-cost:0;x.sales++;
+   if(!x.lastSale||d>x.lastSale)x.lastSale=d;
+  });
+ });
+ out.forEach(function(x){
+  x.velocity=x.qtySold/days;
+  x.cover=x.velocity>0?x.stock/x.velocity:null;
+  x.margin=x.buy&&x.sell?(x.sell-x.buy)/x.buy*100:null;
+  x.marginRate=x.sell&&x.buy?(x.sell-x.buy)/x.sell*100:null;
+  x.stockCost=x.stock*x.buy;x.stockSell=x.stock*x.sell;
+  x.deadDays=x.lastSale?ageDays(x.lastSale):null;
+ });
+ return out;
+}
+function clientStats(){
+ var st=state(),by={},debtById={};
+ function get(name){
+  name=String(name||'').trim();if(!name)return null;var k=norm(name);
+  if(!by[k])by[k]={name:name,bought:0,creditBought:0,sales:0,lastBuy:null,debtTotal:0,debtPaid:0,open:0,openCount:0,oldest:null,promise:null,lastReminded:null,payments:0,lastPayment:null,phone:''};
+  if(name.length>by[k].name.length)by[k].name=name;
+  return by[k];
+ }
+ arr(st,'clients').forEach(function(c){var x=get(c.name);if(x&&c.phone)x.phone=c.phone});
+ arr(st,'sales').forEach(function(s){
+  var x=get(s.customer);if(!x)return;x.bought+=num(s.amount);x.sales++;
+  if(s.payment==='credit')x.creditBought+=num(s.amount);
+  var d=dparse(s.createdAt);if(d&&(!x.lastBuy||d>x.lastBuy))x.lastBuy=d;
+  if(s.customerPhone)x.phone=s.customerPhone;
+ });
+ arr(st,'debts').forEach(function(d){
+  var x=get(d.customer);if(!x)return;debtById[String(d.id)]=x;
+  var reste=Math.max(0,num(d.amount)-num(d.paidAmount));
+  x.debtTotal+=num(d.amount);x.debtPaid+=num(d.paidAmount);x.open+=reste;
+  if(reste>0){
+   x.openCount++;var cd=dparse(d.createdAt);
+   if(cd&&(!x.oldest||cd<x.oldest))x.oldest=cd;
+   if(d.promiseDate&&(!x.promise||promiseDays(d.promiseDate)<promiseDays(x.promise)))x.promise=d.promiseDate;
+  }
+  if(d.phone)x.phone=d.phone;
+  if(d.lastRemindedAt&&(!x.lastReminded||dparse(d.lastRemindedAt)>x.lastReminded))x.lastReminded=dparse(d.lastRemindedAt);
+ });
+ arr(st,'payments').forEach(function(p){
+  var x=debtById[String(p.debtId)];if(!x)return;x.payments+=num(p.amount);
+  var d=dparse(p.createdAt);if(d&&(!x.lastPayment||d>x.lastPayment))x.lastPayment=d;
+ });
+ return Object.keys(by).map(function(k){
+  var x=by[k];x.paidRatio=x.debtTotal?x.debtPaid/x.debtTotal*100:100;
+  x.oldestAge=x.oldest?ageDays(x.oldest):null;
+  x.promiseIn=promiseDays(x.promise);
+  x.risk=0;
+  if(x.open>0)x.risk+=25;
+  if(x.oldestAge>=30)x.risk+=30;else if(x.oldestAge>=14)x.risk+=18;else if(x.oldestAge>=7)x.risk+=8;
+  if(x.promiseIn!=null&&x.promiseIn<0)x.risk+=25;
+  if(x.debtTotal&&x.paidRatio<25)x.risk+=15;else if(x.debtTotal&&x.paidRatio<60)x.risk+=7;
+  if(x.open>50000)x.risk+=10;
+  x.risk=clamp(x.risk,0,100);
+  return x;
+ }).sort(function(a,b){return b.open-a.open||b.bought-a.bought});
+}
+function supplierStats(){
+ var st=state(),by={};
+ function get(name){
+  name=String(name||'Fournisseur').trim()||'Fournisseur';var k=norm(name);
+  if(!by[k])by[k]={name:name,total:0,paid:0,open:0,count:0,last:null,promise:null,products:{},phone:''};
+  return by[k];
+ }
+ arr(st,'fournisseurs').forEach(function(f){var x=get(f.name);if(f.phone)x.phone=f.phone});
+ arr(st,'achats').forEach(function(a){
+  var x=get(a.fournisseur),reste=Math.max(0,num(a.total)-num(a.paidAmount));
+  x.total+=num(a.total);x.paid+=num(a.paidAmount);x.open+=reste;x.count++;
+  if(a.label)x.products[a.label]=1;
+  var d=dparse(a.createdAt);if(d&&(!x.last||d>x.last))x.last=d;
+  if(reste>0&&a.promiseDate&&(!x.promise||promiseDays(a.promiseDate)<promiseDays(x.promise)))x.promise=a.promiseDate;
+  if(a.phone)x.phone=a.phone;
+ });
+ return Object.keys(by).map(function(k){var x=by[k];x.paidRatio=x.total?x.paid/x.total*100:100;x.promiseIn=promiseDays(x.promise);x.productCount=Object.keys(x.products).length;return x}).sort(function(a,b){return b.open-a.open||b.total-a.total});
+}
+function inventoryInfo(){
+ var inv=arr(state(),'inventaires');if(!inv.length)return{count:0,last:null,age:null,manque:0,surplus:0,ecarts:0,counted:0};
+ var last=inv.slice().sort(function(a,b){return dparse(b.createdAt)-dparse(a.createdAt)})[0];
+ return{count:inv.length,last:last,age:ageDays(last.createdAt),manque:num(last.manqueValue),surplus:num(last.surplusValue),ecarts:num(last.ecartCount),counted:num(last.countedCount)};
+}
+function dataQuality(){
+ var st=state(),products=arr(st,'products'),sales=arr(st,'sales'),clients=clientStats();
+ var seen={},dup=0;
+ products.forEach(function(p){var k=norm(productLabel(p));if(seen[k])dup++;seen[k]=1});
+ return{
+  products:products.length,
+  noCost:products.filter(function(p){return !num(p.costPrice)}).length,
+  noPrice:products.filter(function(p){return !num(p.price)}).length,
+  badMargin:products.filter(function(p){return num(p.costPrice)&&num(p.price)&&num(p.price)<=num(p.costPrice)}).length,
+  noThreshold:products.filter(function(p){return p.threshold==null}).length,
+  duplicates:dup,
+  salesNoCost:sales.filter(function(s){return !num(s.costAmount)}).length,
+  debtNoPhone:clients.filter(function(c){return c.open>0&&!c.phone}).length
+ };
+}
+function goalInfo(){
+ if(!brain.goal||!brain.goal.amount)return null;
+ var now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ var m=metrics('mois'),current=brain.goal.type==='benefice'?m.profit:m.total;
+ var daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=now.getDate();
+ var expected=brain.goal.amount*day/daysInMonth,remain=Math.max(0,brain.goal.amount-current),daysLeft=Math.max(1,daysInMonth-day+1);
+ return{type:brain.goal.type,amount:brain.goal.amount,current:current,pct:brain.goal.amount?current/brain.goal.amount*100:0,expected:expected,remain:remain,perDay:remain/daysLeft,daysLeft:daysLeft,month:key,onTrack:current>=expected};
+}
+function priorities(limit){
+ var st=state(),products=arr(st,'products'),stats=productStats(30),clients=clientStats(),suppliers=supplierStats();
+ var today=metrics('jour'),month=metrics('mois'),week=metricsRange(7,0),prevWeek=metricsRange(7,7),inv=inventoryInfo(),dq=dataQuality(),out=[];
+ function add(score,text,action,topic){out.push({score:score,text:text,action:action||'stock',topic:topic||'conseil'})}
+ if(!products.length)add(100,'ajoute ton premier produit dans Stock avec quantité, prix d’achat et prix de vente','stock','stock');
+ var urgent=stats.filter(function(x){return x.product&&(x.stock<=0||(x.cover!=null&&x.cover<=3)||x.stock<=x.threshold)}).sort(function(a,b){
+  var av=a.cover==null?99:a.cover,bv=b.cover==null?99:b.cover;return av-bv||b.revenue-a.revenue;
+ })[0];
+ if(urgent){
+  if(urgent.stock<=0)add(96,'commande '+urgent.label+' : il est fini'+(urgent.revenue?' et il a rapporté '+money(urgent.revenue)+' ces 30 jours':''),'fournisseurs','stockfaible');
+  else if(urgent.cover!=null&&urgent.cover<=3)add(92,'commande '+urgent.label+' maintenant : au rythme actuel, il peut finir dans environ '+Math.max(1,Math.round(urgent.cover))+' jour(s)','fournisseurs','stockfaible');
+  else add(72,'surveille '+urgent.label+' : reste '+qty(urgent.stock)+' '+urgent.unit,'stock','stockfaible');
+ }
+ var overdue=clients.filter(function(c){return c.open>0&&c.promiseIn!=null&&c.promiseIn<0}).sort(function(a,b){return a.promiseIn-b.promiseIn||b.open-a.open})[0];
+ var oldDebt=clients.filter(function(c){return c.open>0&&c.oldestAge>=30}).sort(function(a,b){return b.oldestAge-a.oldestAge||b.open-a.open})[0];
+ var topDebt=clients.filter(function(c){return c.open>0})[0];
+ if(overdue)add(94,'relance '+overdue.name+' : '+money(overdue.open)+', '+promiseText(overdue.promise),'relances','dettes');
+ else if(oldDebt)add(86,'relance '+oldDebt.name+' : '+money(oldDebt.open)+' depuis '+oldDebt.oldestAge+' jours','relances','dettes');
+ else if(topDebt&&topDebt.open>=20000)add(68,'relance doucement '+topDebt.name+' pour '+money(topDebt.open),'relances','dettes');
+ var supOverdue=suppliers.filter(function(s){return s.open>0&&s.promiseIn!=null&&s.promiseIn<0})[0];
+ var supTop=suppliers.filter(function(s){return s.open>0})[0];
+ if(supOverdue)add(90,'parle au fournisseur '+supOverdue.name+' : reste '+money(supOverdue.open)+', '+promiseText(supOverdue.promise),'fournisseurs','fournisseur');
+ else if(supTop&&supTop.open>=50000)add(64,'prépare le paiement fournisseur '+supTop.name+' : '+money(supTop.open),'fournisseurs','fournisseur');
+ if(month.sales.length&&month.profit<0)add(88,'arrête la perte du mois : bénéfice estimé '+money(month.profit)+', regarde prix, dépenses et produits sans prix d’achat','plus','benefice');
+ if(prevWeek.total>0&&week.total<prevWeek.total*0.75)add(80,'les ventes baissent : '+money(week.total)+' ces 7 jours contre '+money(prevWeek.total)+' avant, mets le produit champion devant et relance les clients','ventes','ventes');
+ if(products.length&&!today.sales.length&&new Date().getHours()>=12)add(62,'enregistre chaque vente d’aujourd’hui, même petite, pour que je voie la vérité de la boutique','ventes','ventes');
+ var dead=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0&&x.stockCost>0}).sort(function(a,b){return b.stockCost-a.stockCost})[0];
+ if(dead&&dead.stockCost>=20000)add(58,'réveille '+dead.label+' : '+money(dead.stockCost)+' dorment dans le stock depuis 30 jours sans vente','stock','stockmort');
+ if(dq.noCost)add(66,'écris le prix d’achat de '+dq.noCost+' produit(s), sinon ton bénéfice est faux','stock','stock');
+ if(dq.badMargin)add(84,'corrige '+dq.badMargin+' produit(s) vendu(s) au prix d’achat ou en dessous','stock','stock');
+ if(inv.age!=null&&inv.age>=30)add(54,'refais un inventaire : le dernier date de '+inv.age+' jours','inventaire','inventaire');
+ else if(products.length>=5&&!inv.count)add(50,'fais ton premier inventaire pour vérifier le stock réel','inventaire','inventaire');
+ var goal=goalInfo();
+ if(goal&&!goal.onTrack&&goal.remain>0)add(70,'pour ton objectif, il faut encore environ '+money(goal.perDay)+' par jour jusqu’à la fin du mois','ventes','objectif');
+ if(!out.length)add(10,'continue comme ça : vérifie le stock faible et les promesses avant de fermer','stock','resume');
+ return out.sort(function(a,b){return b.score-a.score}).slice(0,limit||5);
+}
+function healthScore(){
+ var products=arr(state(),'products'),sales=arr(state(),'sales');
+ if(!products.length&&!sales.length)return{score:null,label:'pas assez de données',reasons:['Ajoute des produits et enregistre des ventes.']};
+ var stats=productStats(30),clients=clientStats(),suppliers=supplierStats(),month=metrics('mois'),week=metricsRange(7,0),prev=metricsRange(7,7),inv=inventoryInfo(),dq=dataQuality();
+ var score=100,reasons=[];
+ var low=stats.filter(function(x){return x.product&&x.stock<=x.threshold}).length;
+ var rupture=stats.filter(function(x){return x.product&&x.stock<=0}).length;
+ if(products.length){var lowRatio=low/products.length;score-=Math.min(18,lowRatio*35);if(low)reasons.push(low+' produit(s) en alerte stock')}
+ if(rupture){score-=Math.min(12,rupture*4);reasons.push(rupture+' produit(s) fini(s)')}
+ var debt=clients.reduce(function(a,c){return a+c.open},0),overdue=clients.filter(function(c){return c.open>0&&c.promiseIn!=null&&c.promiseIn<0}).length;
+ if(month.total>0)score-=clamp(debt/month.total*18,0,18);else if(debt)score-=10;
+ if(debt)reasons.push(money(debt)+' de dettes clients');
+ if(overdue){score-=Math.min(12,overdue*4);reasons.push(overdue+' promesse(s) client en retard')}
+ var sup=suppliers.reduce(function(a,s){return a+s.open},0);
+ if(month.total>0)score-=clamp(sup/month.total*10,0,10);
+ if(sup)reasons.push(money(sup)+' à payer aux fournisseurs');
+ if(month.sales.length){
+  var marginRate=month.total?month.profit/month.total*100:0;
+  if(month.profit<0){score-=18;reasons.push('bénéfice du mois négatif')}
+  else if(marginRate<5){score-=9;reasons.push('bénéfice du mois encore petit')}
+  else reasons.push('bénéfice du mois positif : '+money(month.profit));
+ }
+ if(prev.total>0){
+  var trend=(week.total-prev.total)/prev.total*100;
+  if(trend<-25){score-=12;reasons.push('ventes en baisse de '+Math.round(Math.abs(trend))+' % sur 7 jours')}
+  else if(trend>15){score+=3;reasons.push('ventes en hausse de '+Math.round(trend)+' % sur 7 jours')}
+ }
+ var stockCost=stats.reduce(function(a,x){return a+x.stockCost},0);
+ var deadCost=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0}).reduce(function(a,x){return a+x.stockCost},0);
+ if(stockCost>0&&deadCost/stockCost>0.25){score-=10;reasons.push(money(deadCost)+' de stock qui dort')}
+ if(inv.age==null&&products.length>=5){score-=5;reasons.push('aucun inventaire enregistré')}
+ else if(inv.age>=30){score-=7;reasons.push('inventaire vieux de '+inv.age+' jours')}
+ if(dq.noCost){score-=Math.min(10,dq.noCost*2);reasons.push(dq.noCost+' produit(s) sans prix d’achat')}
+ if(dq.badMargin){score-=Math.min(12,dq.badMargin*4);reasons.push(dq.badMargin+' produit(s) sans gain')}
+ score=Math.round(clamp(score,5,98));
+ var label=score>=85?'très bonne santé':score>=70?'bonne santé':score>=55?'à surveiller':score>=40?'fragile':'danger, il faut agir';
+ return{score:score,label:label,reasons:reasons.slice(0,5)};
+}
+function forecastInfo(){
+ var now=new Date(),month=metrics('mois'),last14=metricsRange(14,0),last7=metricsRange(7,0);
+ var daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),remain=Math.max(0,daysInMonth-now.getDate());
+ var saleDays={};last14.sales.forEach(function(s){var d=dparse(s.createdAt);if(d)saleDays[d.toDateString()]=1});
+ var activeDays=Object.keys(saleDays).length;
+ var dailySales=last14.total/14,dailyProfit=last14.profit/14;
+ if(activeDays>=5&&last7.total>0){dailySales=(last14.total/14+last7.total/7)/2;dailyProfit=(last14.profit/14+last7.profit/7)/2}
+ return{
+  monthSales:month.total,monthProfit:month.profit,dailySales:dailySales,dailyProfit:dailyProfit,remain:remain,
+  forecastSales:month.total+dailySales*remain,forecastProfit:month.profit+dailyProfit*remain,
+  tomorrowSales:dailySales,weekSales:dailySales*7,activeDays:activeDays,
+  confidence:activeDays>=10?'bonne':activeDays>=5?'moyenne':'faible, pas encore assez de jours de vente'
+ };
+}
+function resultAdv(text,topic,actions,followups,extra){
+ var r={text:text,topic:topic||'conseil',actions:actions||[],followups:followups||['Résumé de ma boutique','Plan du jour','Santé de ma boutique'],safe:false,score:58};
+ if(extra)Object.keys(extra).forEach(function(k){r[k]=extra[k]});
+ return r;
+}
+function healthAnswer(){
+ var h=healthScore(),p=priorities(3);
+ if(h.score==null)return resultAdv('Je n’ai pas encore assez de données pour noter la boutique.\n\n1. Ajoute tes produits dans Stock.\n2. Écris prix d’achat et prix de vente.\n3. Enregistre les ventes.\n\nAprès, je pourrai te donner une vraie note de santé.','sante',['stock','ventes'],['Ajouter un produit','Comment vendre ?','Résumé de ma boutique']);
+ return resultAdv('❤️ Santé de ta boutique : **'+h.score+' / 100** — '+h.label+'.\n\nCe que je vois :\n'+h.reasons.map(function(r){return '• '+r}).join('\n')+'\n\nÀ faire d’abord :\n'+p.map(function(x,i){return (i+1)+'. '+x.text}).join('\n'),'sante',[p[0].action,'plus'],['Plan du jour','Prévision du mois','Alertes importantes','Diagnostic complet']);
+}
+function forecastAnswer(){
+ var f=forecastInfo(),goal=goalInfo();
+ var text='🔮 Prévision WAARI, si le rythme continue :\n\n• Ventes déjà ce mois : '+money(f.monthSales)+'\n• Rythme moyen : environ '+money(f.dailySales)+' de ventes par jour\n• Demain : environ '+money(f.tomorrowSales)+' de ventes\n• 7 prochains jours : environ '+money(f.weekSales)+'\n• Fin du mois : environ '+money(f.forecastSales)+' de ventes\n• Bénéfice prévu fin du mois : environ '+money(f.forecastProfit)+'\n• Confiance : '+f.confidence+'.';
+ if(goal)text+='\n\nObjectif '+goal.type+' : '+money(goal.amount)+'.\n• Déjà : '+money(goal.current)+' ('+pctText(goal.pct)+')\n• Reste : '+money(goal.remain)+', soit environ '+money(goal.perDay)+' par jour.';
+ text+='\n\nCe n’est pas une promesse : un gros client, une rupture ou une dépense peut changer le résultat.';
+ return resultAdv(text,'prevision',['ventes','plus'],['Plan du jour','Santé de ma boutique','Objectif du mois','Produit qui se vend le plus']);
+}
+function diagnosisAnswer(q){
+ var month=metrics('mois'),week=metricsRange(7,0),prev=metricsRange(7,7),stats=productStats(30),clients=clientStats(),dq=dataQuality();
+ var causes=[];
+ if(prev.total&&week.total<prev.total)causes.push('ventes en baisse : '+money(week.total)+' ces 7 jours contre '+money(prev.total)+' avant');
+ if(month.total&&month.credit/month.total>0.35)causes.push('trop de crédit : '+pctText(month.credit/month.total*100)+' des ventes du mois ne sont pas encore payées');
+ if(month.total&&month.dep/month.total>0.2)causes.push('dépenses lourdes : '+money(month.dep)+' ce mois, soit '+pctText(month.dep/month.total*100)+' des ventes');
+ var lowMargin=stats.filter(function(x){return x.product&&x.margin!=null&&x.margin<10&&x.qtySold>0}).sort(function(a,b){return b.revenue-a.revenue})[0];
+ if(lowMargin)causes.push('marge faible sur '+lowMargin.label+' : environ '+pctText(lowMargin.margin)+' sur le prix d’achat');
+ var dead=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0&&x.stockCost>0}).sort(function(a,b){return b.stockCost-a.stockCost})[0];
+ if(dead)causes.push('argent bloqué dans '+dead.label+' : '+money(dead.stockCost)+' sans vente depuis 30 jours');
+ var debt=clients.reduce(function(a,c){return a+c.open},0);
+ if(debt)causes.push('dettes clients : '+money(debt)+' dehors, pas dans la caisse');
+ if(dq.noCost)causes.push(dq.noCost+' produit(s) sans prix d’achat : le bénéfice affiché peut être faux');
+ if(dq.badMargin)causes.push(dq.badMargin+' produit(s) vendu(s) sans gain ou à perte');
+ var lowTop=stats.filter(function(x){return x.product&&x.revenue>0&&(x.stock<=x.threshold||(x.cover!=null&&x.cover<=3))}).sort(function(a,b){return b.revenue-a.revenue})[0];
+ if(lowTop)causes.push(lowTop.label+' marche bien mais le stock est faible : risque de perdre des ventes');
+ if(!causes.length)causes.push('je ne vois pas de gros problème dans les chiffres enregistrés ; vérifie surtout les ventes oubliées et les prix d’achat');
+ var p=priorities(3);
+ return resultAdv('🧠 Diagnostic de ta boutique :\n\n• Ventes ce mois : '+money(month.total)+'\n• Bénéfice estimé : '+money(month.profit)+'\n• Dépenses hors marchandise : '+money(month.dep)+'\n• Crédit ce mois : '+money(month.credit)+'\n\nCauses probables :\n'+causes.slice(0,5).map(function(c){return '• '+c}).join('\n')+'\n\nPlan d’action :\n'+p.map(function(x,i){return (i+1)+'. '+x.text}).join('\n'),'diagnostic',[p[0].action,'plus'],['Plan du jour','Santé de ma boutique','Prévision du mois','Alertes importantes']);
+}
+function auditAnswer(){
+ var h=healthScore(),f=forecastInfo(),p=priorities(5),dq=dataQuality();
+ return resultAdv('🧠 Audit complet WAARI\n\n• Santé : '+(h.score==null?'pas assez de données':h.score+' / 100 — '+h.label)+'\n• Prévision ventes fin du mois : environ '+money(f.forecastSales)+'\n• Prévision bénéfice : environ '+money(f.forecastProfit)+'\n• Produits sans prix d’achat : '+dq.noCost+'\n• Produits sans gain : '+dq.badMargin+'\n\nPriorités :\n'+p.map(function(x,i){return (i+1)+'. '+x.text}).join('\n')+'\n\nDis « plan du jour » et je te guide étape par étape.','audit',[p[0].action,'plus'],['Plan du jour','Diagnostic complet','Prévision du mois','Santé de ma boutique']);
+}
+function planAnswer(q){
+ var weekly=/(semaine|7 jours)/.test(q),p=priorities(weekly?5:4);
+ var steps=p.map(function(x){return x.text});
+ if(weekly){
+  steps.push('fais un petit inventaire des produits qui marchent le plus');
+  steps.push('regarde le bénéfice de la semaine et choisis un produit à pousser sur WhatsApp');
+ }else{
+  steps.push('avant de fermer, vérifie stock faible, promesses clients et argent reçu');
+ }
+ steps=steps.filter(function(s,i){return steps.indexOf(s)===i}).slice(0,6);
+ brain.plan={title:weekly?'Plan de la semaine':'Plan du jour',steps:steps,index:0,createdAt:Date.now()};saveBrain();
+ return resultAdv('🗓️ '+brain.plan.title+'\n\n'+steps.map(function(s,i){return (i+1)+'. '+s}).join('\n')+'\n\nOn commence par le 1. Quand c’est fait, écris **fait** ou touche « Étape suivante ».','plan',[p[0].action],['Étape suivante','Santé de ma boutique','Prévision du mois']);
+}
+function planStepAnswer(){
+ var plan=brain.plan;
+ if(!plan||!Array.isArray(plan.steps)||!plan.steps.length)return planAnswer('plan du jour');
+ plan.index=(plan.index||0)+1;
+ if(plan.index>=plan.steps.length){
+  var title=plan.title||'Plan';delete brain.plan;saveBrain();
+  return resultAdv('✅ Bravo, '+title.toLowerCase()+' terminé.\n\nTu as avancé la boutique. Veux-tu un nouveau résumé pour voir ce qui a changé ?','plan',['plus'],['Résumé de ma boutique','Santé de ma boutique','Prévision du mois']);
+ }
+ brain.plan=plan;saveBrain();
+ return resultAdv('✅ Bien. Étape '+(plan.index+1)+' sur '+plan.steps.length+' :\n\n'+plan.steps[plan.index]+'\n\nQuand c’est fait, écris **fait**.','plan',[],['Étape suivante','Résumé de ma boutique']);
+}
+function goalAnswer(q,raw){
+ if(/(supprime|enleve|oublie).*(objectif)|objectif.*(supprime|enleve)/.test(q)){
+  delete brain.goal;saveBrain();
+  return resultAdv('D’accord, j’ai enlevé l’objectif du mois.','objectif',[],['Résumé de ma boutique','Prévision du mois'],{safe:true});
+ }
+ var nums=parseNumbers(raw),amount=nums.length?Math.max.apply(null,nums):0;
+ if(amount>=1000&&/(objectif|vise|veux atteindre|veux faire|je veux)/.test(q)){
+  brain.goal={type:/(benefice|gain|profit)/.test(q)?'benefice':'ventes',amount:amount};saveBrain();
+  var g=goalInfo();
+  return resultAdv('🎯 Objectif gardé : '+money(amount)+' de '+brain.goal.type+' ce mois.\n\n• Déjà : '+money(g.current)+' ('+pctText(g.pct)+')\n• Reste : '+money(g.remain)+'\n• Il faut environ '+money(g.perDay)+' par jour pendant '+g.daysLeft+' jour(s).\n\nJe vais le suivre dans le résumé et les prévisions.','objectif',['ventes'],['Prévision du mois','Plan du jour','Résumé de ma boutique'],{safe:false});
+ }
+ var g2=goalInfo();
+ if(g2)return resultAdv('🎯 Ton objectif du mois : '+money(g2.amount)+' de '+g2.type+'.\n\n• Déjà : '+money(g2.current)+' ('+pctText(g2.pct)+')\n• Reste : '+money(g2.remain)+'\n• Rythme nécessaire : environ '+money(g2.perDay)+' par jour\n• État : '+(g2.onTrack?'tu es dans le rythme ✅':'tu es un peu en retard, on peut rattraper')+'.','objectif',['ventes'],['Prévision du mois','Plan du jour','Résumé de ma boutique']);
+ return resultAdv('Tu n’as pas encore d’objectif du mois.\n\nÉcris par exemple :\n• « objectif ventes 500 000 ce mois »\n• « objectif bénéfice 100 000 »\n\nJe vais suivre l’avancement chaque jour.','objectif',[],['Objectif ventes 500 000','Prévision du mois','Résumé de ma boutique'],{safe:true});
+}
+function memoryAnswer(q,raw){
+ var aliasMatch=String(raw||'').match(/quand je dis\s+(.+?)\s+(?:ca|ça)\s+veut dire\s+(.+)$/i);
+ if(aliasMatch){
+  var from=norm(aliasMatch[1]).slice(0,40),to=canonical(aliasMatch[2]).slice(0,60);
+  if(from&&to){
+   brain.aliases=brain.aliases||{};brain.aliases[from]=to;saveBrain();
+   return resultAdv('🧠 C’est appris : quand tu dis « '+aliasMatch[1].trim().replace(/[,;:]+$/,'')+' », je comprendrai « '+aliasMatch[2].trim()+' ».\n\nEssaie maintenant avec ton mot.','memoire',[],['Résumé de ma boutique','Que sais-tu faire ?'],{safe:true});
+  }
+ }
+ if(/(oublie|supprime|enleve).*(mot|alias)|oublie ce mot/.test(q)){
+  brain.aliases={};saveBrain();
+  return resultAdv('D’accord, j’ai oublié les mots spéciaux que tu m’avais appris.','memoire',[],['Résumé de ma boutique'],{safe:true});
+ }
+ if(/(tes mots|mots appris|quels mots)/.test(q)){
+  var aliases=brain.aliases||{},keys=Object.keys(aliases);
+  return resultAdv(keys.length?'🧠 Mots que tu m’as appris :\n'+keys.map(function(k){return '• « '+k+' » = « '+aliases[k]+' »'}).join('\n'):'Tu ne m’as pas encore appris de mot spécial.\n\nExemple : « quand je dis sac, ça veut dire riz 25kg ».','memoire',[],['Résumé de ma boutique','Que sais-tu faire ?'],{safe:true});
+ }
+ var callMatch=String(raw||'').match(/appelle[-\s]moi\s+([A-Za-zÀ-ÖØ-öø-ÿ-]{2,24})/i);
+ if(callMatch){
+  brain.callName=callMatch[1];saveBrain();
+  return resultAdv('D’accord, je t’appellerai '+brain.callName+'.','memoire',[],['Résumé de ma boutique','Plan du jour'],{safe:true});
+ }
+ if(/(reponds|parle|mode).*(court|short)|reponses courtes/.test(q)){
+  brain.mode='court';saveBrain();
+  return resultAdv('D’accord. Réponses courtes maintenant.','preference',[],['Résumé de ma boutique','Plan du jour'],{safe:true});
+ }
+ if(/(reponds|parle|mode).*(simple|facile)|tres simple/.test(q)){
+  brain.mode='simple';saveBrain();
+  return resultAdv('D’accord. Je parle très simple, doucement, étape par étape.','preference',[],['Comment vendre ?','Résumé de ma boutique'],{safe:true});
+ }
+ if(/(reponds|parle|mode).*(detail|complet|profond)|plus de details/.test(q)){
+  brain.mode='detaille';saveBrain();
+  return resultAdv('D’accord. Je donne plus de détails et j’explique les chiffres.','preference',[],['Diagnostic complet','Santé de ma boutique'],{safe:true});
+ }
+ if(/(parle|reponds).*(bambara|bamanan)/.test(q)){
+  brain.mode='bambara';saveBrain();
+  return resultAdv('Aw ni ce. D’accord : je vais utiliser quelques mots bambara et du français très simple.\n\nTu peux écrire feere, juru, wari, sugu. Je comprends.','preference',[],['Résumé de ma boutique','Comment vendre ?'],{safe:true});
+ }
+ if(/(oublie|supprime|efface).*(memoire|ce que tu retiens|tes notes)/.test(q)){
+  brain.notes=[];brain.aliases={};delete brain.goal;delete brain.callName;saveBrain();
+  return resultAdv('D’accord, j’ai effacé ma mémoire personnelle : notes, mots appris, objectif et prénom préféré.\n\nLes données de la boutique ne sont pas touchées.','memoire',[],['Résumé de ma boutique'],{safe:true});
+ }
+ var noteMatch=String(raw||'').match(/(?:retiens|garde en m[ée]moire|souviens[-\s]toi)\s+(?:que\s+)?(.+)$/i);
+ if(noteMatch&&!/(mot de passe|code secret)/i.test(noteMatch[1])){
+  brain.notes=Array.isArray(brain.notes)?brain.notes:[];
+  var note=noteMatch[1].trim().slice(0,180);
+  if(note&&brain.notes.indexOf(note)<0)brain.notes.unshift(note);
+  brain.notes=brain.notes.slice(0,12);saveBrain();
+  return resultAdv('🧠 C’est gardé dans ma mémoire : « '+note+' ».\n\nJe le garde dans ce téléphone. Écris « tu te souviens de quoi ? » pour le revoir.','memoire',[],['Tu te souviens de quoi ?','Résumé de ma boutique'],{safe:true});
+ }
+ if(/(tu te souviens|que retiens tu|ta memoire|tes notes)/.test(q)){
+  var notes=Array.isArray(brain.notes)?brain.notes:[],g=goalInfo(),al=brain.aliases||{};
+  var lines=[];
+  if(brain.callName)lines.push('• Je t’appelle '+brain.callName);
+  if(g)lines.push('• Objectif : '+money(g.amount)+' de '+g.type+' ce mois');
+  if(brain.mode)lines.push('• Mode de réponse : '+brain.mode);
+  Object.keys(al).forEach(function(k){lines.push('• Mot appris : « '+k+' » = « '+al[k]+' »')});
+  notes.forEach(function(n){lines.push('• '+n)});
+  return resultAdv(lines.length?'🧠 Voici ce que je retiens pour toi :\n'+lines.join('\n'):'Je ne retiens encore rien de personnel.\n\nEssaie : « retiens que je vends surtout le riz » ou « objectif ventes 500 000 ».','memoire',[],['Résumé de ma boutique','Objectif du mois'],{safe:true});
+ }
+ return null;
+}
+function reorderAnswer(){
+ var stats=productStats(30).filter(function(x){return x.product&&(x.stock<=x.threshold||(x.cover!=null&&x.cover<=10))}).sort(function(a,b){
+  var av=a.cover==null?99:a.cover,bv=b.cover==null?99:b.cover;return av-bv||b.revenue-a.revenue;
+ });
+ if(!stats.length)return resultAdv('✅ Aucune commande urgente. Le stock peut respirer.\n\nRegarde quand même les produits qui dorment : l’argent ne doit pas rester bloqué.','commande',['stock'],['Produit qui ne se vend pas','Résumé de ma boutique']);
+ var totalCost=0;
+ var lines=stats.slice(0,8).map(function(x){
+  var target=x.velocity>0?Math.ceil(x.velocity*14):Math.max(x.threshold*2,1);
+  var need=Math.max(1,Math.ceil(target-x.stock));
+  var cost=need*x.buy;totalCost+=cost;
+  return '• '+x.label+' : reste '+qty(x.stock)+' '+x.unit+(x.cover!=null?', environ '+Math.max(0,Math.round(x.cover))+' jour(s)':'')+' → commander environ '+qty(need)+' '+x.unit+(cost?' ('+money(cost)+')':'');
+ });
+ return resultAdv('🛒 Commande intelligente pour environ 14 jours :\n'+lines.join('\n')+(totalCost?'\n\nBudget estimé au prix d’achat : '+money(totalCost)+'.':'')+'\n\nCommence par les premiers : ce sont les plus urgents.','commande',['fournisseurs','stock'],['Écris un message de commande fournisseur','Stock faible ?','Résumé de ma boutique']);
+}
+function deadStockAnswer(){
+ var stats=productStats(30).filter(function(x){return x.product&&x.stock>0&&x.qtySold===0}).sort(function(a,b){return b.stockCost-a.stockCost});
+ if(!stats.length)return resultAdv('✅ Je ne vois pas de produit complètement arrêté ces 30 derniers jours.','stockmort',['stock'],['Produit qui se vend le plus','Résumé de ma boutique']);
+ var total=stats.reduce(function(a,x){return a+x.stockCost},0);
+ return resultAdv('💤 Argent qui dort dans le stock : '+money(total)+' au prix d’achat.\n'+stats.slice(0,7).map(function(x){return '• '+x.label+' : reste '+qty(x.stock)+' '+x.unit+' · '+money(x.stockCost)}).join('\n')+'\n\nIdées : mets-les devant, fais un petit prix si la marge permet, propose-les avec un produit champion, ou envoie une promo WhatsApp.','stockmort',['stock'],['Écris une promo WhatsApp','Conseil pour vendre plus','Résumé de ma boutique']);
+}
+function abcAnswer(){
+ var stats=productStats(30).filter(function(x){return x.revenue>0}).sort(function(a,b){return b.profit-a.profit||b.revenue-a.revenue});
+ if(!stats.length)return resultAdv('Je n’ai pas encore assez de ventes ces 30 jours pour classer les produits rentables.','produit',['ventes'],['Comment vendre ?','Résumé de ma boutique']);
+ var totalProfit=stats.reduce(function(a,x){return a+Math.max(0,x.profit)},0);
+ return resultAdv('🏆 Produits les plus rentables ces 30 jours :\n'+stats.slice(0,6).map(function(x,i){
+  return (i+1)+'. '+x.label+' : bénéfice environ '+money(x.profit)+' · ventes '+money(x.revenue)+(totalProfit>0&&x.profit>0?' · '+pctText(x.profit/totalProfit*100)+' du bénéfice':'')+(x.margin!=null?' · marge '+pctText(x.margin):'');
+ }).join('\n')+'\n\nProtège les 2 premiers : stock toujours prêt, prix bien visible, promo WhatsApp de temps en temps.','produit',['stock','ventes'],['Produit qui ne se vend pas','Commande intelligente','Résumé de ma boutique']);
+}
+function productDeepAnswer(q){
+ var p=findProduct(q);if(!p)return null;
+ var x=productStats(30).filter(function(s){return s.product&&String(s.product.id)===String(p.id)})[0];
+ if(!x)return productAnswer(q);
+ var advice=[];
+ if(x.stock<=0)advice.push('commande maintenant, il est fini');
+ else if(x.cover!=null&&x.cover<=3)advice.push('commande aujourd’hui, rupture proche');
+ else if(x.stock<=x.threshold)advice.push('prépare la commande');
+ if(x.margin!=null&&x.margin<10)advice.push('marge faible : augmente un peu le prix ou négocie l’achat');
+ if(x.qtySold===0&&x.stock>0)advice.push('produit lent : mets-le devant ou fais une promo');
+ if(x.revenue>0&&x.margin>=25)advice.push('bon produit : pousse-le sur WhatsApp');
+ if(!advice.length)advice.push('continue, surveille le seuil d’alerte');
+ var need=x.velocity>0?Math.max(0,Math.ceil(x.velocity*14-x.stock)):Math.max(0,Math.ceil(x.threshold*2-x.stock));
+ return resultAdv('📦 '+x.label+'\n\n• Reste : '+qty(x.stock)+' '+x.unit+'\n• Vendu ces 30 jours : '+qty(x.qtySold)+' '+x.unit+' · '+money(x.revenue)+'\n• Bénéfice estimé : '+money(x.profit)+'\n• Prix achat / vente : '+money(x.buy)+' → '+money(x.sell)+(x.margin!=null?' · marge '+pctText(x.margin):'')+'\n• Vitesse : environ '+qty(Math.round(x.velocity*10)/10)+' '+x.unit+' par jour'+(x.cover!=null?'\n• Stock pour environ '+Math.max(0,Math.round(x.cover))+' jour(s)':'')+(x.lastSale?'\n• Dernière vente : '+dateFr(x.lastSale):'\n• Aucune vente ces 30 jours')+'\n• Commande conseillée pour 14 jours : environ '+qty(need)+' '+x.unit+(need&&x.buy?' ('+money(need*x.buy)+')':'')+'\n\nConseil : '+advice[0]+'.','produit',['stock','fournisseurs'],['Commande intelligente','Produit le plus rentable','Résumé de ma boutique'],{product:x.label});
+}
+function clientDeepAnswer(q){
+ var clients=clientStats();
+ if(/(promesse|doit payer aujourd|retard client)/.test(q)){
+  var list=clients.filter(function(c){return c.open>0&&c.promiseIn!=null&&c.promiseIn<=0}).sort(function(a,b){return a.promiseIn-b.promiseIn||b.open-a.open});
+  if(!list.length)return resultAdv('✅ Aucune promesse client en retard ou prévue aujourd’hui.','dettes',['dettes'],['Qui me doit ?','Résumé de ma boutique']);
+  return resultAdv('🔔 Promesses à suivre :\n'+list.slice(0,7).map(function(c){return '• '+c.name+' : '+money(c.open)+' · '+promiseText(c.promise)}).join('\n')+'\n\nRelance doucement, puis écris la nouvelle promesse dans Dettes.','dettes',['relances','dettes'],['Écris un message de relance douce','Qui me doit ?']);
+ }
+ if(/(meilleur client|client fidele|gros client)/.test(q)){
+  var top=clients.filter(function(c){return c.bought>0}).sort(function(a,b){return b.bought-a.bought}).slice(0,5);
+  if(!top.length)return resultAdv('Je n’ai pas encore de client nommé dans les ventes. Écris le nom du client quand tu vends, surtout à crédit.','client',['ventes'],['Comment vendre ?','Résumé de ma boutique']);
+  return resultAdv('⭐ Tes meilleurs clients :\n'+top.map(function(c,i){return (i+1)+'. '+c.name+' : '+money(c.bought)+' d’achats · '+c.sales+' vente(s)'+(c.open?' · doit encore '+money(c.open):' · rien à payer')}).join('\n')+'\n\nProtège-les : accueil, petit prix parfois, message quand un bon produit arrive.','client',['ventes','dettes'],['Client à risque','Qui me doit ?','Résumé de ma boutique']);
+ }
+ if(/(client.*risque|risque client|peut prendre credit|faire credit a qui|client dangereux)/.test(q)){
+  var risky=clients.filter(function(c){return c.open>0}).sort(function(a,b){return b.risk-a.risk||b.open-a.open}).slice(0,6);
+  if(!risky.length)return resultAdv('✅ Aucun client avec dette en cours. Pour un nouveau crédit, commence petit et écris toujours nom + WhatsApp.','client',['dettes'],['Vente à crédit','Résumé de ma boutique']);
+  return resultAdv('⚠️ Clients à surveiller pour le crédit :\n'+risky.map(function(c){return '• '+c.name+' : doit '+money(c.open)+' · risque '+c.risk+'/100'+(c.oldestAge!=null?' · depuis '+c.oldestAge+' jour(s)':'')+(c.promise?' · '+promiseText(c.promise):'')}).join('\n')+'\n\nRègle simple : pas de nouveau gros crédit tant que l’ancienne dette n’a pas baissé.','client',['dettes','relances'],['Qui me doit ?','Relancer les dettes','Résumé de ma boutique']);
+ }
+ if(/(client.*disparu|client.*revient pas|ancien client)/.test(q)){
+  var gone=clients.filter(function(c){return c.lastBuy&&ageDays(c.lastBuy)>=30}).sort(function(a,b){return ageDays(b.lastBuy)-ageDays(a.lastBuy)}).slice(0,6);
+  if(!gone.length)return resultAdv('Je ne vois pas de client nommé absent depuis 30 jours.','client',['ventes'],['Meilleur client','Résumé de ma boutique']);
+  return resultAdv('👋 Clients à réveiller :\n'+gone.map(function(c){return '• '+c.name+' : dernier achat il y a '+ageDays(c.lastBuy)+' jours · total '+money(c.bought)}).join('\n')+'\n\nUn petit message WhatsApp avec un produit utile peut les faire revenir.','client',['ventes'],['Écris une promo WhatsApp','Meilleur client']);
+ }
+ var name=findNamed(q,clients.map(function(c){return c.name}));
+ if(name&&(/(historique|risque|credit|fidele|dernier|promesse|message|tout sur)/.test(q))){
+  var c=clients.filter(function(x){return x.name===name})[0];
+  return resultAdv('👤 '+c.name+'\n\n• Achats enregistrés : '+money(c.bought)+' · '+c.sales+' vente(s)\n• Dette actuelle : '+money(c.open)+(c.openCount?' sur '+c.openCount+' dette(s)':'')+'\n• Déjà remboursé : '+money(c.debtPaid)+(c.debtTotal?' ('+pctText(c.paidRatio)+')':'')+(c.oldest?'\n• Plus ancienne dette : '+dateFr(c.oldest)+' ('+c.oldestAge+' jour(s))':'')+(c.promise?'\n• '+promiseText(c.promise):'')+(c.lastBuy?'\n• Dernier achat : '+dateFr(c.lastBuy):'')+'\n• Risque crédit : '+c.risk+'/100\n\n'+(c.risk>=60?'Conseil : relance et évite un nouveau gros crédit.':c.open?'Conseil : relance douce et garde une promesse de date.':'Conseil : bon client à protéger.'),'client',['dettes','relances'],['Qui me doit ?','Écris un message de relance douce','Résumé de ma boutique'],{client:c.name});
+ }
+ return null;
+}
+function supplierDeepAnswer(q){
+ var suppliers=supplierStats();
+ if(/(promesse|retard fournisseur|fournisseur.*retard)/.test(q)){
+  var list=suppliers.filter(function(s){return s.open>0&&s.promiseIn!=null&&s.promiseIn<=0});
+  if(!list.length)return resultAdv('✅ Aucune promesse fournisseur en retard ou prévue aujourd’hui.','fournisseur',['fournisseurs'],['Je dois combien aux fournisseurs ?','Résumé de ma boutique']);
+  return resultAdv('🧾 Fournisseurs à suivre :\n'+list.map(function(s){return '• '+s.name+' : reste '+money(s.open)+' · '+promiseText(s.promise)}).join('\n'),'fournisseur',['fournisseurs'],['Résumé de ma boutique','Commande intelligente']);
+ }
+ if(/(meilleur fournisseur|gros fournisseur|fournisseur principal)/.test(q)){
+  var top=suppliers.filter(function(s){return s.total>0}).sort(function(a,b){return b.total-a.total}).slice(0,5);
+  if(!top.length)return resultAdv('Aucun achat fournisseur enregistré pour le moment.','fournisseur',['fournisseurs'],['Achat fournisseur','Résumé de ma boutique']);
+  return resultAdv('🧾 Tes fournisseurs principaux :\n'+top.map(function(s,i){return (i+1)+'. '+s.name+' : achats '+money(s.total)+' · reste '+money(s.open)+' · payé '+pctText(s.paidRatio)}).join('\n')+'\n\nSi un seul fournisseur prend presque tout, garde aussi un deuxième contact en cas de rupture ou prix qui monte.','fournisseur',['fournisseurs'],['Commande intelligente','Résumé de ma boutique']);
+ }
+ var name=findNamed(q,suppliers.map(function(s){return s.name}));
+ if(name&&/(historique|tout sur|dernier|promesse|risque)/.test(q)){
+  var s=suppliers.filter(function(x){return x.name===name})[0];
+  return resultAdv('🧾 '+s.name+'\n\n• Achats : '+money(s.total)+' · '+s.count+' achat(s)\n• Déjà payé : '+money(s.paid)+' ('+pctText(s.paidRatio)+')\n• Reste : '+money(s.open)+(s.promise?'\n• '+promiseText(s.promise):'')+(s.last?'\n• Dernier achat : '+dateFr(s.last):'')+'\n• Produits différents : '+s.productCount,'fournisseur',['fournisseurs'],['Commande intelligente','Résumé de ma boutique'],{supplier:s.name});
+ }
+ return null;
+}
+function moneyLockedAnswer(){
+ var stats=productStats(30),clients=clientStats(),suppliers=supplierStats(),month=metrics('mois');
+ var stockCost=stats.reduce(function(a,x){return a+x.stockCost},0),stockSell=stats.reduce(function(a,x){return a+x.stockSell},0);
+ var debt=clients.reduce(function(a,c){return a+c.open},0),sup=suppliers.reduce(function(a,s){return a+s.open},0);
+ var dead=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0}).reduce(function(a,x){return a+x.stockCost},0);
+ return resultAdv('💰 Où est ton argent ?\n\n• Dans le stock au prix d’achat : '+money(stockCost)+'\n• Si tout le stock se vend : '+money(stockSell)+'\n• Chez les clients en dettes : '+money(debt)+'\n• À payer aux fournisseurs : '+money(sup)+'\n• Stock qui dort depuis 30 jours : '+money(dead)+'\n• Mouvement caisse estimé ce mois : '+money(month.cashNet)+'\n\nArgent bloqué net estimé : '+money(stockCost+debt-sup)+'.\n\nPour libérer l’argent : relance les dettes, réveille le stock mort, et ne commande pas trop de produits lents.','argent',['stock','dettes'],['Produit qui ne se vend pas','Qui me doit ?','Plan du jour']);
+}
+function breakEvenAnswer(){
+ var month=metrics('mois'),now=new Date(),daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),daysLeft=Math.max(1,daysInMonth-now.getDate()+1);
+ var marginRate=month.total&&month.gross>0?month.gross/month.total:0;
+ if(!month.dep)return resultAdv('Je ne vois pas de dépense hors marchandise ce mois. Écris loyer, transport, électricité dans Plus, puis je calculerai le seuil.','rentabilite',['plus'],['Dépenses ce mois','Bénéfice ce mois']);
+ if(!marginRate)return resultAdv('Je vois '+money(month.dep)+' de dépenses ce mois, mais je n’ai pas assez de ventes avec prix d’achat pour calculer la marge.\n\nÉcris les prix d’achat dans Stock, puis redemande-moi.','rentabilite',['stock','plus'],['Vérifier mes données','Bénéfice ce mois']);
+ var needed=month.dep/marginRate,remain=Math.max(0,needed-month.total);
+ return resultAdv('⚖️ Seuil de rentabilité du mois\n\n• Dépenses hors marchandise : '+money(month.dep)+'\n• Marge moyenne sur ventes : environ '+pctText(marginRate*100)+'\n• Ventes nécessaires pour couvrir les dépenses : environ '+money(needed)+'\n• Ventes déjà faites : '+money(month.total)+(remain>0?'\n• Reste à vendre : '+money(remain)+' · environ '+money(remain/daysLeft)+' par jour':'\n• Seuil déjà dépassé ✅')+'\n\nAprès ce seuil, chaque vente commence vraiment à construire ton bénéfice.','rentabilite',['ventes','plus'],['Prévision du mois','Plan du jour','Bénéfice ce mois']);
+}
+function trendAnswer(){
+ var w=metricsRange(7,0),pw=metricsRange(7,7),m=metricsRange(30,0),pm=metricsRange(30,30);
+ var byDay=[0,0,0,0,0,0,0],count=[0,0,0,0,0,0,0],names=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ arr(state(),'sales').forEach(function(s){var d=dparse(s.createdAt);if(d&&ageDays(d)<=90){byDay[d.getDay()]+=num(s.amount);count[d.getDay()]++}});
+ var best=0;for(var i=1;i<7;i++)if(byDay[i]>byDay[best])best=i;
+ function cmp(cur,prev){if(!prev)return 'pas de comparaison avant';var d=Math.round((cur-prev)/Math.abs(prev)*100);return (d>0?'+':'')+d+' %'}
+ return resultAdv('📈 Tendance de la boutique\n\n• 7 derniers jours : '+money(w.total)+' ('+cmp(w.total,pw.total)+' contre les 7 jours avant)\n• 30 derniers jours : '+money(m.total)+' ('+cmp(m.total,pm.total)+' contre les 30 jours avant)\n• Bénéfice 30 jours : '+money(m.profit)+'\n• Ticket moyen 30 jours : '+(m.sales.length?money(m.total/m.sales.length):money(0))+'\n• Jour le plus fort sur 90 jours : '+names[best]+(byDay[best]?' · '+money(byDay[best])+' de ventes':'')+'\n\nPrépare plus de stock et de présence le '+names[best]+'.','tendance',['ventes','plus'],['Prévision du mois','Produit qui se vend le plus','Plan du jour']);
+}
+function dataQualityAnswer(){
+ var dq=dataQuality(),inv=inventoryInfo(),issues=[];
+ if(dq.noCost)issues.push(dq.noCost+' produit(s) sans prix d’achat');
+ if(dq.noPrice)issues.push(dq.noPrice+' produit(s) sans prix de vente');
+ if(dq.badMargin)issues.push(dq.badMargin+' produit(s) vendu(s) sans gain ou à perte');
+ if(dq.duplicates)issues.push(dq.duplicates+' produit(s) en double possible');
+ if(dq.salesNoCost)issues.push(dq.salesNoCost+' vente(s) sans prix d’achat : bénéfice incomplet');
+ if(dq.debtNoPhone)issues.push(dq.debtNoPhone+' client(s) en dette sans numéro WhatsApp');
+ if(inv.age==null)issues.push('aucun inventaire enregistré');
+ else if(inv.age>=30)issues.push('inventaire vieux de '+inv.age+' jours');
+ return resultAdv(issues.length?'🧹 Données à corriger pour que je calcule juste :\n'+issues.map(function(x){return '• '+x}).join('\n')+'\n\nCommence par les prix d’achat : c’est la base du bénéfice.':'✅ Tes données sont propres : prix, dettes et inventaire sont bien suivis.','donnees',['stock','plus'],['Santé de ma boutique','Résumé de ma boutique','Inventaire']);
+}
+function messageAnswer(q){
+ var st=state(),shop=(st.settings&&(st.settings.shopName||st.settings.ownerName))||'ta boutique';
+ if(/(promo|promotion|publicite)/.test(q)){
+  var p=findProduct(q),x=p?productStats(30).filter(function(s){return s.product&&String(s.product.id)===String(p.id)})[0]:productStats(30).filter(function(s){return s.product&&s.stock>0}).sort(function(a,b){return b.revenue-a.revenue})[0];
+  if(!x)return resultAdv('Ajoute d’abord un produit dans Stock, puis je t’écris une promo WhatsApp.','message',['stock'],['Ajouter un produit'],{safe:true});
+  return resultAdv('📣 Message promo prêt à copier :\n\nBonjour 👋\n'+x.label+' est disponible chez '+shop+'.\nPrix : '+money(x.sell)+'.\nStock limité, écris-moi sur WhatsApp pour garder le tien.\nAw ni baraka, merci !\n\nTu peux toucher Copier sous ma réponse.','message',['stock'],['Produit qui se vend le plus','Résumé de ma boutique'],{product:x.label});
+ }
+ if(/(commande fournisseur|commander fournisseur|message fournisseur)/.test(q)){
+  var stats=productStats(30).filter(function(x){return x.product&&(x.stock<=x.threshold||(x.cover!=null&&x.cover<=10))}).slice(0,6);
+  var lines=stats.length?stats.map(function(x){var need=x.velocity>0?Math.max(1,Math.ceil(x.velocity*14-x.stock)):Math.max(1,Math.ceil(x.threshold*2-x.stock));return '- '+x.label+' : '+qty(need)+' '+x.unit}).join('\n'):'- Écris ici les produits et quantités';
+  return resultAdv('🧾 Message fournisseur prêt à copier :\n\nBonjour, c’est '+shop+'.\nJe veux commander :\n'+lines+'\n\nDonne-moi le total et le jour de livraison, s’il te plaît. Merci.','message',['fournisseurs'],['Commande intelligente','Résumé de ma boutique']);
+ }
+ if(/(remerci|merci client)/.test(q)){
+  return resultAdv('🙏 Message prêt à copier :\n\nBonjour, merci pour ta confiance chez '+shop+'.\nAw ni baraka !\nSi tu as besoin d’autre chose, écris-moi sur WhatsApp.','message',[],['Écris une promo WhatsApp','Résumé de ma boutique'],{safe:true});
+ }
+ var clients=clientStats().filter(function(c){return c.open>0});
+ var name=findNamed(q,clients.map(function(c){return c.name}))||brain.client;
+ var c=clients.filter(function(x){return x.name===name})[0]||clients[0];
+ if(!c)return resultAdv('Je ne vois aucune dette client pour écrire une relance.','message',['dettes'],['Qui me doit ?','Résumé de ma boutique']);
+ var ferme=/(ferme|fort|serieux|derniere fois)/.test(q);
+ var msg=ferme?
+  'Bonjour '+c.name+', je te rappelle le reste de '+money(c.open)+' chez '+shop+'.\nS’il te plaît, dis-moi aujourd’hui le jour exact du paiement, ou paie une partie maintenant.\nMerci de respecter notre accord.':
+  'Bonjour '+c.name+' 👋\nPetit rappel doux : il reste '+money(c.open)+' chez '+shop+'.\nTu peux payer une partie quand tu peux, ou me dire le jour que tu choisis.\nAw ni baraka, merci pour ta confiance.';
+ return resultAdv('💬 Message de relance '+(ferme?'ferme':'douce')+' prêt à copier :\n\n'+msg+'\n\nTu peux aussi ouvrir Relances pour l’envoyer directement sur WhatsApp.','message',['relances','dettes'],['Qui me doit ?','Relancer les dettes'],{client:c.name});
+}
+function simulatorAnswer(q,raw){
+ var nums=parseNumbers(raw),pctMatch=String(raw||'').match(/(\d+(?:[,.]\d+)?)\s*%/),pct=pctMatch?parseFloat(pctMatch[1].replace(',','.')):null;
+ var p=findProduct(q),x=p?productStats(30).filter(function(s){return s.product&&String(s.product.id)===String(p.id)})[0]:null;
+ if(pct!=null&&/(prix|augmente|baisse|remise|reduction)/.test(q)){
+  var base=x?x.sell:Math.max.apply(null,nums.filter(function(n){return n!==pct}).concat([0]));
+  if(!base)return null;
+  var down=/(baisse|remise|reduction|moins)/.test(q),newPrice=base*(down?1-pct/100:1+pct/100);
+  var qtyMonth=x?x.qtySold:0,buy=x?x.buy:0;
+  return resultAdv('🧪 Simulation prix'+(x?' pour '+x.label:'')+' :\n\n• Prix actuel : '+money(base)+'\n• Nouveau prix '+(down?'après baisse':'après hausse')+' de '+pctText(pct)+' : '+money(newPrice)+(buy?'\n• Gain par produit : '+money(base-buy)+' → '+money(newPrice-buy):'')+(qtyMonth?'\n• Si tu vends toujours '+qty(qtyMonth)+' par mois : '+(newPrice>base?'gain en plus environ '+money((newPrice-base)*qtyMonth):'tu perds environ '+money((base-newPrice)*qtyMonth)+' sauf si les ventes augmentent'):'')+'\n\nTeste petit, regarde 3 jours, puis décide.','simulation',['stock'],['Produit le plus rentable','Conseil pour vendre plus'],{product:x?x.label:null});
+ }
+ if(/(vends|vente).*(par jour|chaque jour)/.test(q)&&nums.length>=2){
+  var perDay=nums[0],price=x?x.sell:nums[1],buy2=x?x.buy:(nums[2]||0);
+  return resultAdv('🧪 Simulation :\n\n• '+qty(perDay)+' vente(s) par jour à '+money(price)+'\n• Par mois : environ '+money(perDay*price*30)+' de ventes'+(buy2?'\n• Bénéfice produit estimé : environ '+money(perDay*(price-buy2)*30)+' par mois avant dépenses':'')+'\n\nPour y arriver, le produit doit être visible et jamais en rupture.','simulation',['ventes','stock'],['Objectif du mois','Prévision du mois'],{product:x?x.label:null});
+ }
+ if(/(depense|frais).*(baisse|reduis|diminue)/.test(q)&&nums.length){
+  var amount=Math.max.apply(null,nums),month=metrics('mois');
+  return resultAdv('🧪 Si tu baisses les dépenses de '+money(amount)+' par mois :\n\n• En 1 mois : '+money(amount)+' gardés\n• En 12 mois : '+money(amount*12)+' gardés\n• Bénéfice du mois passerait environ de '+money(month.profit)+' à '+money(month.profit+amount)+'.\n\nPetite dépense répétée = gros argent à la fin.','simulation',['plus'],['Dépenses ce mois','Bénéfice ce mois']);
+ }
+ return null;
+}
+function unitCalcAnswer(q,raw){
+ var s=norm(raw),nums=parseNumbers(raw);
+ var pack=s.match(/(carton|paquet|boite|sac|pack) de (\d+(?: \d+)?)/);
+ if(pack&&nums.length>=2){
+  var count=parseFloat(pack[2].replace(' ','')),total=Math.max.apply(null,nums.filter(function(n){return n!==count}));
+  if(count&&total)return resultAdv('🧮 '+pack[1]+' de '+qty(count)+' à '+money(total)+' :\n\n• Prix par pièce : environ '+money(total/count)+'\n• Si tu vends la pièce à '+money(Math.ceil(total/count/25)*25)+', le '+pack[1]+' rapporte environ '+money(Math.ceil(total/count/25)*25*count)+'.\n\nÉcris ton prix de vente si tu veux le bénéfice exact.','calcul',['stock'],['Je achète 800, je vends 1000, bénéfice combien ?','Résumé de ma boutique'],{safe:true});
+ }
+ var kg=s.match(/(\d+(?:[,.]\d+)?)\s*(kg|kilo|litre|l)\b/);
+ if(kg&&nums.length>=2&&/(prix|combien|coute)/.test(q)){
+  var amount=Math.max.apply(null,nums),base=parseFloat(kg[1].replace(',','.'));
+  if(amount&&base)return resultAdv('🧮 '+qty(base)+' '+kg[2]+' à '+money(amount)+' :\n\n• 1 '+kg[2]+' : environ '+money(amount/base)+'\n• Moitié : environ '+money(amount/base/2)+'\n• Quart : environ '+money(amount/base/4),'calcul',['stock'],['Résumé de ma boutique'],{safe:true});
+ }
+ return null;
+}
+function searchAnswer(q){
+ var p=findProduct(q),clients=clientStats(),suppliers=supplierStats();
+ var cname=findNamed(q,clients.map(function(c){return c.name})),sname=findNamed(q,suppliers.map(function(s){return s.name}));
+ var parts=[];
+ if(p){var x=productStats(30).filter(function(s){return s.product&&String(s.product.id)===String(p.id)})[0];parts.push('📦 Produit : '+x.label+' · reste '+qty(x.stock)+' '+x.unit+' · prix '+money(x.sell)+' · vendu '+qty(x.qtySold)+' ces 30 jours')}
+ if(cname){var c=clients.filter(function(x){return x.name===cname})[0];parts.push('👤 Client : '+c.name+' · achats '+money(c.bought)+' · doit '+money(c.open))}
+ if(sname){var s=suppliers.filter(function(x){return x.name===sname})[0];parts.push('🧾 Fournisseur : '+s.name+' · achats '+money(s.total)+' · reste '+money(s.open))}
+ if(!parts.length)return resultAdv('Je n’ai rien trouvé avec ce nom dans produits, clients et fournisseurs.\n\nÉcris le nom doucement, même avec une faute, ou touche Stock / Dettes pour chercher.','recherche',['stock','dettes'],['Résumé de ma boutique','Stock faible ?']);
+ return resultAdv('🔎 Je trouve :\n'+parts.join('\n'),'recherche',['stock','dettes'],['Résumé de ma boutique','Plan du jour'],{product:p?productLabel(p):null,client:cname||null,supplier:sname||null});
+}
+function compareAnswer(q){
+ var stats=productStats(30).filter(function(x){return x.product});
+ var scored=stats.map(function(x){return{x:x,score:tokenScore(q,x.label)}}).filter(function(o){return o.score>=3}).sort(function(a,b){return b.score-a.score});
+ if(scored.length>=2){
+  var a=scored[0].x,b=scored[1].x;
+  var winner=a.profit===b.profit?(a.revenue>=b.revenue?a:b):(a.profit>b.profit?a:b);
+  return resultAdv('⚖️ Comparaison ces 30 jours :\n\n• '+a.label+' : ventes '+money(a.revenue)+' · bénéfice '+money(a.profit)+' · reste '+qty(a.stock)+'\n• '+b.label+' : ventes '+money(b.revenue)+' · bénéfice '+money(b.profit)+' · reste '+qty(b.stock)+'\n\nLe plus fort pour ton argent : **'+winner.label+'**.\nProtège son stock d’abord.','comparaison',['stock','ventes'],['Produit le plus rentable','Commande intelligente'],{product:winner.label});
+ }
+ if(/(mois|ventes|benefice)/.test(q)){
+  var cur=metrics('mois'),prev=metrics('moispasse');
+  return resultAdv('⚖️ Ce mois contre mois passé :\n\n• Ventes : '+money(cur.total)+' contre '+money(prev.total)+compareText(cur.total,prev.total,'Ventes')+'\n• Bénéfice : '+money(cur.profit)+' contre '+money(prev.profit)+compareText(cur.profit,prev.profit,'Bénéfice')+'\n• Dépenses : '+money(cur.dep)+' contre '+money(prev.dep),'comparaison',['plus'],['Prévision du mois','Tendance de ma boutique','Résumé de ma boutique']);
+ }
+ return null;
+}
+function reportAnswer(q){
+ var period=/(semaine)/.test(q)?'semaine':periodOf(q),m=metrics(period),p=priorities(3),f=forecastInfo();
+ return resultAdv('🧾 Rapport '+periodLabel(period)+'\n\n• Ventes : '+m.sales.length+' · '+money(m.total)+'\n• Bénéfice estimé : '+money(m.profit)+'\n• Dépenses hors marchandise : '+money(m.dep)+'\n• Ventes à crédit : '+money(m.credit)+'\n• Argent reçu estimé : '+money(m.cashIn)+'\n• Mouvement caisse estimé : '+money(m.cashNet)+(period==='mois'?'\n• Prévision fin du mois : '+money(f.forecastSales)+' de ventes':'')+'\n\nPriorités :\n'+p.map(function(x,i){return (i+1)+'. '+x.text}).join('\n'),'rapport',['plus','ventes'],['Plan du jour','Santé de ma boutique','Prévision du mois'],{period:period});
+}
+function closingAnswer(){
+ var today=metrics('jour'),low=lowProducts(),clients=clientStats(),promises=clients.filter(function(c){return c.open>0&&c.promiseIn!=null&&c.promiseIn<=0});
+ var p=priorities(2);
+ return resultAdv('🌙 Fermeture du jour\n\n• Ventes : '+today.sales.length+' · '+money(today.total)+'\n• Bénéfice estimé : '+money(today.profit)+'\n• Argent reçu estimé : '+money(today.cashIn)+'\n• Dépenses du jour : '+money(today.depTotal)+'\n• Stock faible : '+low.length+' produit(s)\n• Promesses clients à suivre : '+promises.length+'\n\nAvant de fermer : '+p[0].text+'.','fermeture',['ventes','stock'],['Résumé de ma boutique','Plan du jour','Stock faible ?']);
+}
+function opportunitiesAnswer(){
+ var stats=productStats(30),clients=clientStats(),out=[];
+ var star=stats.filter(function(x){return x.product&&x.revenue>0&&x.margin>=20}).sort(function(a,b){return b.profit-a.profit})[0];
+ if(star)out.push('pousse '+star.label+' : bénéfice '+money(star.profit)+' ces 30 jours, marge '+pctText(star.margin));
+ var dead=stats.filter(function(x){return x.product&&x.stock>0&&x.qtySold===0&&x.stockCost>0}).sort(function(a,b){return b.stockCost-a.stockCost})[0];
+ if(dead)out.push('libère '+money(dead.stockCost)+' bloqués dans '+dead.label+' avec promo ou petit prix');
+ var debt=clients.reduce(function(a,c){return a+c.open},0);
+ if(debt)out.push('récupère une partie des '+money(debt)+' de dettes avec relances douces');
+ var bestClient=clients.filter(function(c){return c.bought>0}).sort(function(a,b){return b.bought-a.bought})[0];
+ if(bestClient)out.push('protège '+bestClient.name+', ton gros client : '+money(bestClient.bought)+' d’achats');
+ if(!out.length)out.push('enregistre produits et ventes, puis je trouverai les opportunités dans tes chiffres');
+ return resultAdv('🚀 Opportunités pour gagner plus :\n'+out.slice(0,4).map(function(x,i){return (i+1)+'. '+x}).join('\n'),'opportunite',['ventes','stock'],['Plan du jour','Écris une promo WhatsApp','Produit le plus rentable']);
+}
+function capabilitiesAnswer(){
+ return resultAdv('🧠 Je suis le cerveau WAARI. Je peux réfléchir avec tes chiffres, même hors ligne.\n\nEssaie :\n• « santé de ma boutique »\n• « diagnostic complet »\n• « prévision du mois »\n• « plan du jour » puis « fait »\n• « objectif ventes 500 000 »\n• « retiens que je vends surtout le riz »\n• « quand je dis sac, ça veut dire riz 25kg »\n• « stock faible et qui me doit et bénéfice ce mois »\n• « riz va finir quand ? »\n• « écris une promo WhatsApp »\n• « où est mon argent ? »\n\nJe comprends les fautes, le français simple et quelques mots bambara : feere, juru, wari, sugu.','capacite',[],['Santé de ma boutique','Plan du jour','Prévision du mois','Résumé de ma boutique'],{safe:true});
+}
+function advancedAnswer(q,raw){
+ var mem=memoryAnswer(q,raw);if(mem)return mem;
+ if(/^(et )?(demain|semaine prochaine|fin du mois)$/.test(q))return forecastAnswer();
+ if(/^pourquoi/.test(q)&&/(sante|diagnostic|resume|benefice|ventes)/.test(brain.topic||''))return diagnosisAnswer(q);
+ if(/^(fait|etape suivante|suivant|continue le plan|j ai fait|termine)$/.test(q)&&brain.plan)return planStepAnswer();
+ if(/(que sais tu faire|tes capacites|tu sais faire quoi|cerveau waari|aide moi a te parler)/.test(q))return capabilitiesAnswer();
+ if(/(audit complet|analyse profonde|reflechis|analyse ma boutique|examine ma boutique)/.test(q))return auditAnswer();
+ if(/(sante.*boutique|note.*boutique|score.*boutique|etat.*sante)/.test(q))return healthAnswer();
+ if(/(diagnostic|pourquoi.*(benefice faible|ventes baissent|je gagne pas|argent.*reste pas|ca marche pas)|probleme.*boutique)/.test(q))return diagnosisAnswer(q);
+ if(/(prevision|prevoir|fin du mois|demain.*vente|vente.*demain|semaine prochaine|combien je vais vendre)/.test(q))return forecastAnswer();
+ if(/(plan du jour|plan de la semaine|organise ma journee|organise ma semaine|programme du jour|quoi faire|priorites)/.test(q))return planAnswer(q);
+ if(/(objectif)/.test(q))return goalAnswer(q,raw);
+ if(/(alerte|urgences|risques|danger boutique|quoi surveiller)/.test(q)){
+  var p=priorities(6);
+  return resultAdv('🚨 Alertes importantes :\n'+p.map(function(x,i){return (i+1)+'. '+x.text}).join('\n'),'alertes',[p[0].action],['Plan du jour','Santé de ma boutique','Résumé de ma boutique']);
+ }
+ if(/(opportunite|gagner plus d argent|idees pour gagner|strategie)/.test(q))return opportunitiesAnswer();
+ if(/(rapport|bilan complet|resume semaine|resume mois)/.test(q)&&!/(resume de ma boutique)/.test(q))return reportAnswer(q);
+ if(/(fermeture|bilan du soir|fin de journee|avant de fermer)/.test(q))return closingAnswer();
+ if(/(commande intelligente|commander intelligente|quoi commander|commander quoi|liste de commande|liste de commander)/.test(q))return reorderAnswer();
+ if(/(stock mort|produit.*dort|argent.*dort|produit lent|ne se vend pas)/.test(q))return deadStockAnswer();
+ if(/(produit.*rentable|rentable.*produit|meilleure marge|classement produit|abc)/.test(q))return abcAnswer();
+ if(/(ou est mon argent|argent bloque|tresorerie|capital bloque|argent dans le stock)/.test(q))return moneyLockedAnswer();
+ if(/(seuil.*rentabilite|rentabilite|combien vendre pour payer|payer le loyer| couvrir.*depenses)/.test(q))return breakEvenAnswer();
+ if(/(tendance|meilleur jour|jour.*fort|jour.*vente)/.test(q))return trendAnswer();
+ if(/(verifier.*donnees|qualite.*donnees|erreurs.*boutique|donnees propres|corriger.*donnees)/.test(q))return dataQualityAnswer();
+ if(/(ecris|prepare|message|texte whatsapp)/.test(q)&&/(promo|promotion|relance|fournisseur|remerci|commande|dette)/.test(q))return messageAnswer(q);
+ var sim=simulatorAnswer(q,raw);if(sim)return sim;
+ var unit=unitCalcAnswer(q,raw);if(unit)return unit;
+ if(/^(cherche|recherche|trouve)\b/.test(q))return searchAnswer(q);
+ if(/(compare|comparer|contre|lequel.*mieux|qui est mieux)/.test(q)){
+  var cmp=compareAnswer(q);if(cmp)return cmp;
+ }
+ var client=clientDeepAnswer(q);if(client)return client;
+ var supplier=supplierDeepAnswer(q);if(supplier)return supplier;
+ if(findProduct(q)&&/(quand|stock faible|va finir|rupture|commander|rotation|vitesse|conseil|marge|rentable|prevision|historique|tout sur)/.test(q))return productDeepAnswer(q);
+ return null;
+}
+function multiAnswer(raw){
+ if(multiGuard)return null;
+ var q=canonical(raw);
+ if(/(achat|acheter|achete).*(vente|vendre|vends)|prix d achat et prix de vente|quand je dis|retiens que/.test(q))return null;
+ var parts=String(raw||'').split(/\s+et\s+|;|\?/i).map(function(s){return s.trim()}).filter(function(s){return s.length>=3});
+ if(parts.length<2||parts.length>4)return null;
+ multiGuard=true;
+ try{
+  var answers=parts.map(function(part){return localAnswer(part)});
+  if(answers.some(function(a){return !a||a.topic==='clarification'}))return null;
+  var actions=[],followups=[];
+  answers.forEach(function(a){
+   (a.actions||[]).forEach(function(x){if(actions.indexOf(x)<0)actions.push(x)});
+   followups=a.followups||followups;
+  });
+  return finishResult({
+   text:answers.map(function(a,i){return (i+1)+'. '+a.text}).join('\n\n'),
+   actions:actions.slice(0,3),followups:followups,
+   safe:answers.every(function(a){return a.safe}),score:62,topic:answers[answers.length-1].topic,
+   period:answers[answers.length-1].period||null,product:answers[answers.length-1].product||null,
+   client:answers[answers.length-1].client||null,supplier:answers[answers.length-1].supplier||null
+  },q);
+ }finally{multiGuard=false}
 }
 
 var INTENTS=[
@@ -6053,6 +6847,8 @@ function localAnswer(raw){
  if(/(mot de passe|code secret|otp|code de confirmation)/.test(q)&&/(voici|est|je te donne|mon code|mon mot)/.test(q)&&!/oublie|changer/.test(q)){
   return finishResult({text:'⛔ Stop : n’écris jamais ton mot de passe ou ton code secret ici, ni sur WhatsApp.\n\nWAARI ne te demandera jamais ton mot de passe dans le chat. Si quelqu’un te le demande, ne réponds pas.',actions:[],safe:true,score:99,topic:'securite',followups:['Mot de passe oublié','Résumé de ma boutique']},q);
  }
+ var multi=multiAnswer(raw);if(multi)return multi;
+ var adv=advancedAnswer(q,raw);if(adv)return finishResult(adv,q);
  var ctx=contextAnswer(q,raw);if(ctx)return finishResult(ctx,q);
  var clar=clarificationAnswer(q);if(clar)return finishResult(clar,q);
  var d=dataAnswer(q,raw);if(d){d.score=50;return finishResult(d,q)}
@@ -6073,7 +6869,7 @@ function localAnswer(raw){
   var text=best.text;
   if(best.id==='salut'){
    var name=firstName();
-   text=greetingWord()+(name?' '+name:'')+' 👋 Je suis là.\n\nÉcris comme tu parles, même avec des fautes. Je peux t’expliquer WAARI ou regarder ta boutique : ventes, stock faible, dettes, bénéfice.\n\nEssaie : « résumé de ma boutique ».';
+   text=greetingWord()+(name?' '+name:'')+' 👋 Je suis là.\n\nÉcris comme tu parles, même avec des fautes. Je peux expliquer WAARI, analyser ta boutique, prévoir le mois et te faire un plan.\n\nEssaie : « santé de ma boutique » ou « plan du jour ».';
   }
   if(/(bloque|probleme|peur|difficile|urgent)/.test(q)&&best.id!=='emotion'&&!/^(pas de souci|je te comprends)/i.test(text))text='Pas de souci, on y va doucement.\n\n'+text;
   return finishResult({text:text,actions:best.actions||[],safe:true,score:bestScore,topic:best.id,followups:best.followups||defaultFollowups(best.id)},q);
@@ -6116,7 +6912,7 @@ function inferOnline(raw,ans){
  if(/(vente|client|prix)/.test(q))followups=['Produit qui se vend le plus','Stock faible ?','Résumé de ma boutique'];
  else if(/(dette|credit)/.test(q))followups=['Qui me doit ?','Dette la plus ancienne','Relancer les dettes'];
  else if(/(stock|produit|fournisseur)/.test(q))followups=['Stock faible ?','Achat fournisseur','Résumé de ma boutique'];
- else followups=['Résumé de ma boutique','Comment vendre ?','Stock faible ?'];
+ else followups=['Santé de ma boutique','Plan du jour','Prévision du mois'];
  return{actions:actions,followups:followups};
 }
 async function onlineAnswer(raw){
@@ -6125,7 +6921,7 @@ async function onlineAnswer(raw){
  if(navigator.onLine===false)throw{code:'hors_ligne'};
  var histSrc=messages.filter(function(m){return m.safe});
  if(histSrc.length&&histSrc[histSrc.length-1].role==='user'&&histSrc[histSrc.length-1].text===raw)histSrc.pop();
- var hist=histSrc.slice(-10).map(function(m){return{role:m.role==='user'?'user':'assistant',content:redact(m.text).slice(0,700)}});
+ var hist=histSrc.slice(-12).map(function(m){return{role:m.role==='user'?'user':'assistant',content:redact(m.text).slice(0,700)}});
  var ctrl=('AbortController' in window)?new AbortController():null;
  var timer=ctrl?setTimeout(function(){ctrl.abort()},30000):null;
  try{
@@ -6145,10 +6941,10 @@ async function onlineAnswer(raw){
 }
 function fallbackText(err){
  var code=err&&err.code;
- if(code==='ia_non_configuree')return 'Je te comprends, mais mon cerveau en ligne n’est pas encore branché sur le serveur.\n\nEn attendant, je peux déjà regarder ta boutique ici : « résumé de ma boutique », « stock faible ? », « qui me doit ? », « bénéfice ce mois ».';
+ if(code==='ia_non_configuree')return 'Je te comprends, mais mon cerveau en ligne n’est pas encore branché sur le serveur.\n\nEn attendant, je peux déjà regarder ta boutique ici : « santé de ma boutique », « plan du jour », « prévision du mois », « qui me doit ? ».';
  if(code==='limite_assistant')return 'On a beaucoup parlé avec l’IA en ligne aujourd’hui, la limite est atteinte.\n\nMon cerveau WAARI dans le téléphone continue : « résumé de ma boutique », « stock faible ? », « qui me doit ? ».';
- if(code==='compte_requis')return 'Je peux déjà t’aider ici. Pour l’IA en ligne, il faut d’abord entrer avec ton compte WAARI dans Plus.\n\nEssaie : « résumé de ma boutique », « comment vendre », « stock faible ? ».';
- if(code==='hors_ligne')return 'Tu es sans internet, donc l’IA en ligne dort un peu. Moi, je continue dans ton téléphone.\n\nEssaie : « résumé de ma boutique », « qui me doit ? », « bénéfice ce mois », « comment vendre ».';
+ if(code==='compte_requis')return 'Je peux déjà t’aider ici. Pour l’IA en ligne, il faut d’abord entrer avec ton compte WAARI dans Plus.\n\nEssaie : « santé de ma boutique », « plan du jour », « comment vendre ».';
+ if(code==='hors_ligne')return 'Tu es sans internet, donc l’IA en ligne dort un peu. Moi, je continue dans ton téléphone.\n\nEssaie : « santé de ma boutique », « plan du jour », « qui me doit ? », « prévision du mois ».';
  return 'Je veux bien t’aider, mais je n’ai pas assez compris ou l’IA en ligne ne répond pas.\n\nÉcris comme tu parles, par exemple : « je veux vendre », « produit fini », « client doit argent », « résumé boutique ».';
 }
 
@@ -6301,13 +7097,13 @@ function timeLabel(ts){
  return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 }
 function sourceLabel(m){
- if(m.source==='ia')return '<span class="waai-source ia">IA premium</span>';
+ if(m.source==='ia')return '<span class="waai-source ia">Cerveau en ligne</span>';
  if(m.source==='local')return '<span class="waai-source">Dans ton téléphone</span>';
  return '<span class="waai-source">Cerveau WAARI</span>';
 }
 function renderMessages(box,instant){
  if(!messages.length||(messages.length===1&&messages[0].role==='assistant'&&/(Je réponds tout de suite aux questions WAARI|Bonjour, je suis ton assistant WAARI)/.test(String(messages[0].text||'')))){
-  var prenom=firstName();messages=[{role:'assistant',text:greetingWord()+(prenom?' '+prenom:'')+' 👋 Je suis ton assistant WAARI.\n\nÉcris comme tu parles, même avec des fautes. Je peux t’expliquer, te conseiller, et regarder tes chiffres dans ton téléphone.\n\nEssaie : « résumé de ma boutique ».\n\n⚠️ Ne partage jamais ton mot de passe ici.',actions:[],followups:['Résumé de ma boutique','Stock faible ?','Qui me doit ?','Conseil pour vendre plus'],safe:true,source:'waari',ts:Date.now()}];
+  var prenom=firstName();messages=[{role:'assistant',text:greetingWord()+(prenom?' '+prenom:'')+' 👋 Je suis ton assistant WAARI.\n\nÉcris comme tu parles, même avec des fautes. Je peux analyser ta boutique, prévoir le mois, te faire un plan et retenir tes objectifs.\n\nEssaie : « santé de ma boutique ».\n\n⚠️ Ne partage jamais ton mot de passe ici.',actions:[],followups:['Santé de ma boutique','Plan du jour','Prévision du mois','Qui me doit ?'],safe:true,source:'waari',ts:Date.now()}];
   saveMessages();
  }
  var html='<div class="waai-day"><span>Aujourd’hui</span></div>';
@@ -6397,7 +7193,7 @@ function openChat(){
  +'</div>'
  +'<div class="waai-composer-wrap"><form id="wa-form" class="waai-composer">'
  +'<button id="wa-mic" class="waai-mic" type="button" aria-label="Parler">'+icon('mic',21)+'</button>'
- +'<textarea id="wa-input" class="waai-input" rows="1" maxlength="600" placeholder="Écris comme tu parles…" aria-label="Ta question"></textarea>'
+ +'<textarea id="wa-input" class="waai-input" rows="1" maxlength="600" placeholder="Écris comme tu parles… santé, plan, prévision…" aria-label="Ta question"></textarea>'
  +'<button id="wa-send" class="waai-send" type="submit" aria-label="Envoyer" disabled>'+icon('send',21)+'</button>'
  +'</form><div class="waai-hint">Je comprends les fautes · ne partage jamais ton mot de passe.</div></div>'
  +'</div>';
@@ -6416,7 +7212,7 @@ function openChat(){
  ov.querySelector('#wa-close').onclick=closeChat;
  ov.querySelector('#wa-clear').onclick=function(){
   if(confirm('Commencer une nouvelle conversation ?')){
-   messages=[];brain={};saveBrain();saveMessages();renderMessages(box,true);
+   messages=[];brain={notes:brain.notes||[],aliases:brain.aliases||{},goal:brain.goal||null,mode:brain.mode||null,callName:brain.callName||null};saveBrain();saveMessages();renderMessages(box,true);
   }
  };
  ov.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){ask(b.getAttribute('data-q'))}});
@@ -6487,7 +7283,7 @@ function openChat(){
     messages.push({role:'assistant',text:ans.text,actions:ans.actions||['whatsapp'],followups:ans.followups||[],safe:true,source:'ia',ts:Date.now()});
    }catch(err){
     messages=messages.filter(function(m){return !m.typing});
-    messages.push({role:'assistant',text:fallbackText(err),actions:['whatsapp'],followups:['Résumé de ma boutique','Stock faible ?','Qui me doit ?'],safe:true,source:'waari',ts:Date.now()});
+    messages.push({role:'assistant',text:fallbackText(err),actions:['whatsapp'],followups:['Santé de ma boutique','Plan du jour','Qui me doit ?'],safe:true,source:'waari',ts:Date.now()});
    }
    saveMessages();renderMessages(box);
   }
