@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supprimer un compte WAARI</title><meta name="description" content="Demander la suppression définitive d’un compte WAARI et des données associées.">
+<link rel="icon" href="icon-192.png"><style>
+:root{--green:#007a33;--dark:#00632e;--orange:#ff8a00;--ink:#17231b;--muted:#526157;--bg:#f7f7ef;--card:#fff;--line:#dfe7df;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.62}
+header{background:linear-gradient(135deg,var(--green),var(--dark));color:#fff;padding:34px 20px 30px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}header .wrap{padding:0}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:58px;height:58px;border-radius:14px;background:#fff}
+.brand b{font-size:30px;letter-spacing:.5px}.brand span{display:block;font-size:14px;opacity:.92;font-weight:650}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:26px 0 10px}.lead{font-size:18px;max-width:720px;margin:0;color:#eef8f0}
+main{padding:26px 0 44px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 28px rgba(0,60,30,.06)}
+h2{font-size:23px;line-height:1.25;margin:0 0 12px;color:var(--dark)}h3{font-size:18px;margin:20px 0 8px}
+p{margin:9px 0}ul,ol{margin:9px 0 9px 22px;padding:0}li{margin:6px 0}.small{font-size:14px;color:var(--muted)}
+.notice{border-left:6px solid var(--orange);background:#fff7ec}.danger{border-left:6px solid var(--red);background:#fff4f3}
+a{color:var(--dark);font-weight:750}.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:13px 18px;background:var(--green);color:#fff!important;font-weight:850;border:0;cursor:pointer;font-size:16px}
+.btn.orange{background:var(--orange);color:#241300!important}.btn.light{background:#e8f4eb;color:var(--dark)!important}
+label{display:block;font-weight:800;margin:14px 0 6px}input{width:100%;padding:14px;border:1.5px solid #cbd8ce;border-radius:14px;font-size:17px;background:#fff}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--dark)}
+footer{padding:26px 20px 40px;color:var(--muted);font-size:14px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:750}
+@media(max-width:640px){.card{padding:18px}th,td{padding:9px 6px}.btn{width:100%;text-align:center}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><img src="icon-192.png" alt=""><div><b>WAARI</b><span>Gestion de boutique</span></div></div>
+<h1>Supprimer mon compte WAARI</h1><p class="lead">Vous pouvez supprimer votre compte dans l’application, ou faire une demande depuis cette page si vous avez désinstallé WAARI ou perdu l’accès à votre appareil.</p>
+<div class="meta"><span class="pill">Sans mot de passe sur cette page</span><span class="pill">Suppression définitive</span></div></div></header>
+<main><div class="wrap">
+<section class="card danger"><h2>Avant de supprimer</h2>
+<p>La suppression efface le compte et les données associées : boutique, entreprises, produits, photos de produits dans la copie de secours, clients, fournisseurs, ventes, dettes, dépenses, devis, achats, inventaires et journal.</p>
+<p><b>Après suppression, WAARI ne pourra pas restaurer ces données.</b> Si vous voulez garder une copie, exportez d’abord votre sauvegarde depuis WAARI.</p>
+<p>Supprimer le compte WAARI n’annule pas automatiquement un abonnement Google Play. Si vous avez acheté l’abonnement dans l’application Android, annulez aussi le renouvellement dans Google Play : <b>Google Play → photo de profil → Paiements et abonnements → Abonnements → WAARI</b>.</p></section>
+
+<section class="card"><h2>Option 1 : dans WAARI</h2><ol>
+<li>Ouvrez WAARI avec internet.</li><li>Touchez <b>Plus</b>.</li><li>Dans <b>Compte et sauvegarde</b>, touchez <b>Supprimer mon compte définitivement</b>.</li>
+<li>Téléchargez d’abord votre sauvegarde si vous voulez la garder.</li><li>Écrivez votre mot de passe dans WAARI, puis <b>SUPPRIMER</b>.</li>
+<li>Confirmez une dernière fois.</li></ol>
+<p>L’autre appareil autorisé sera effacé lorsqu’il se reconnectera à internet.</p></section>
+
+<section class="card"><h2>Option 2 : demande sans l’application</h2>
+<p>Remplissez ces informations, puis envoyez la demande par WhatsApp ou e-mail. Elles restent sur cette page jusqu’à ce que vous touchiez un bouton d’envoi.</p>
+<label for="phone">Numéro de téléphone du compte WAARI</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="Exemple : +223 76 00 00 00">
+<label for="name">Votre nom</label><input id="name" autocomplete="name" placeholder="Nom utilisé dans WAARI">
+<label for="shop">Nom de la boutique</label><input id="shop" autocomplete="organization" placeholder="Nom de la boutique ou de l’entreprise">
+<div class="btns"><button class="btn" id="wa" type="button">Envoyer par WhatsApp</button><button class="btn orange" id="mail" type="button">Envoyer par e-mail</button></div>
+<p class="small" id="msg" role="status"></p>
+<p><b>N’écrivez jamais votre mot de passe dans la demande.</b> WAARI vérifiera que la demande vient bien du numéro du compte ou demandera une vérification proportionnée avant de supprimer.</p></section>
+
+<section class="card"><h2>Ce qui est supprimé et ce qui peut rester</h2>
+<ul>
+<li><b>Supprimés :</b> compte, mot de passe sous forme d’empreinte, copie de secours, données de boutique, parrainage, compteurs de l’assistant et miroir technique associé.</li>
+<li><b>Conservée temporairement :</b> une empreinte technique non lisible des anciens codes d’appareil, jusqu’à deux ans, uniquement pour empêcher un ancien appareil de recréer le compte supprimé avec une ancienne copie.</li>
+<li><b>Peuvent rester chez le prestataire de paiement :</b> les références de transaction nécessaires à la comptabilité, à la prévention de la fraude ou à la loi.</li>
+<li><b>Sur votre appareil :</b> après confirmation, désinstallez WAARI ou effacez ses données dans les réglages Android si vous aviez fait la demande sans ouvrir l’application.</li>
+</ul>
+<p>WAARI confirme la suppression après vérification. Si la demande ne peut pas être vérifiée, WAARI expliquera quelle vérification est nécessaire, sans demander le mot de passe par message.</p>
+<div class="btns"><a class="btn light" href="confidentialite.html">Lire la politique de confidentialité</a></div></section>
+</div></main><footer><div class="wrap">WAARI · DT e-commerce · Bamako, Mali · <a href="mailto:dianguinetraore295@gmail.com">dianguinetraore295@gmail.com</a> · WhatsApp +223 90 56 12 79</div></footer>
+<script>
+function demande(){var phone=document.getElementById('phone').value.trim();var name=document.getElementById('name').value.trim();var shop=document.getElementById('shop').value.trim();var msg=document.getElementById('msg');
+if(phone.replace(/\D/g,'').length<8){msg.textContent='Écrivez le numéro complet du compte WAARI.';document.getElementById('phone').focus();return null;}
+msg.textContent='';return 'Bonjour WAARI, je demande la suppression définitive de mon compte WAARI et des données associées.\n\nNuméro du compte : '+phone+'\nNom : '+(name||'non précisé')+'\nBoutique : '+(shop||'non précisée')+'\n\nJe comprends que cette suppression est définitive. Je n’envoie pas mon mot de passe.';}
+document.getElementById('wa').onclick=function(){var t=demande();if(t)location.href='https://wa.me/22390561279?text='+encodeURIComponent(t);};
+document.getElementById('mail').onclick=function(){var t=demande();if(t)location.href='mailto:dianguinetraore295@gmail.com?subject='+encodeURIComponent('Suppression de mon compte WAARI')+'&body='+encodeURIComponent(t);};
+</script></body></html>
