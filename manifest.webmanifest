@@ -1,20 +1,13 @@
 {
-  "name": "WAARI - Gestion de boutique",
+  "name": "WAARI",
   "short_name": "WAARI",
-  "description": "Stock, ventes, dettes et dépenses de votre boutique, même sans internet.",
+  "description": "WAARI : gestion de boutique, stock, ventes, dettes et caisse, sur téléphone, tablette et ordinateur.",
   "lang": "fr",
-  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f7f7ef",
-  "theme_color": "#007a33",
-  "categories": [
-    "business",
-    "productivity",
-    "finance"
-  ],
+  "background_color": "#043d22",
+  "theme_color": "#043d22",
   "icons": [
     {
       "src": "icon-192.png",
@@ -29,7 +22,7 @@
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
