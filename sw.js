@@ -1,5 +1,5 @@
 /* WAARI - mise a jour automatique + fonctionnement hors ligne */
-const CACHE = 'waari-cache-2026.12.30.102';
+const CACHE = 'waari-cache-2026.12.31.103';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
