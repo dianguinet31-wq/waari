@@ -1,5 +1,5 @@
 /* WAARI - mise a jour automatique + fonctionnement hors ligne */
-const CACHE = 'waari-cache-2026.12.31.103';
+const CACHE = 'waari-cache-2026.12.31.104';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,6 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith('/version.json')) {
-    /* Signal de version : toujours frais, jamais garde en copie. */
     event.respondWith(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
       .catch(() => new Response('{}', { status: 503, headers: { 'content-type': 'application/json' } })));
     return;
@@ -37,8 +36,6 @@ self.addEventListener('fetch', (event) => {
 
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isPage) {
-    /* Page : internet d'abord, donc la nouvelle version arrive tout de suite.
-       Sans internet : la derniere version gardee sur l'appareil s'ouvre. */
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
@@ -54,7 +51,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Autres fichiers du site : copie locale rapide, mise a jour en arriere-plan. */
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req, { ignoreSearch: true });
